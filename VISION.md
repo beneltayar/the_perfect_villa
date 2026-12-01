@@ -31,7 +31,7 @@ anything in each other's game.
 
 ```
               ┌────────────── Your Perfect Villa (personal goal) ──────────────┐
-              │   Rooms built with Villa Coins + every mini game's currency    │
+              │ Stages = Hub Upgrades: Villa Coins + every mini game's currency│
               └───────────────────────────────▲────────────────────────────────┘
                                               │
                             Villa Coins (global currency, gold-white)
@@ -42,14 +42,16 @@ anything in each other's game.
       └──────── cross-boosts (synergy matrix, §6) ──────────────────────┘
 ```
 
-- **Hub screen:** your villa, the **Hub Upgrades** (§8.1), the friends panel, and a
-  list of your unlocked mini games. One tap takes you into any of them.
+- **Hub screen:** your villa and its next stage (Hub Upgrade, §8.1), the friends
+  panel, and a list of your unlocked mini games. One tap takes you into any of them.
 - **Mini games:** each is a full small idle game with its own screen.
 - **Villa Coins:** the global currency. Every mini game converts part of its output
   into Villa Coins, and some actions pay them out directly.
-- **The Villa:** a list of rooms and features. Each costs Villa Coins *plus* currencies
-  from several mini games, so no single mini game can carry you. Finished rooms give
-  permanent bonuses.
+- **The Villa = the Hub Upgrades.** The villa is built in stages (rooms and features),
+  and each stage *is* a Hub Upgrade (§8.1). Each costs Villa Coins *plus* currencies
+  from several mini games, so no single mini game can carry you. Each stage multiplies
+  all income (×20 by default) and unlocks new gameplay. The last stage of Act I
+  completes the Perfect Villa.
 
 ## 4. Onboarding and unlock order
 
@@ -213,10 +215,10 @@ Offline progress starts out stingy and is upgraded over the course of the game:
 | Stage | Offline efficiency | Max offline time |
 |-------|--------------------|------------------|
 | Start | **1%** | **10 minutes** |
-| Mid-game (upgrades in several mini games and villa rooms) | grows step by step | grows step by step |
+| Mid-game (upgrades in several mini games and villa stages) | grows step by step | grows step by step |
 | Late Act I (fully upgraded) | **100%** | **72 hours** |
 
-- Offline upgrades are spread across mini games' global upgrades and villa rooms, so
+- Offline upgrades are spread across mini games' global upgrades and villa stages, so
   getting a better offline cap means progressing everywhere.
 - Offline time covers passive generators only; active mechanics and incoming boosts
   don't run offline.
@@ -238,8 +240,9 @@ The game must stay balanced as mini games are added from 4 up to 16.
    contributes about the (N−1)-th root of it, so adding mini games adds *sources*
    rather than *power*. It also means each new mini game becomes one more thing you
    have to keep up with.
-4. **The villa needs breadth.** Villa rooms need currencies from multiple mini games.
-   Later rooms need *every* unlocked one, so all of them stay relevant.
+4. **The villa needs breadth.** Villa stages (Hub Upgrades) need currencies from
+   multiple mini games. Later stages need *every* unlocked one, so all of them stay
+   relevant.
 5. **All tuning lives in config.** Every number is in data files. A **headless
    simulator** (a bot playing at different activity levels) checks that time to
    villa stays about the same at N = 4, 8 and 16.
@@ -258,9 +261,10 @@ rest of the balance is built around.
 - **Each Hub Upgrade multiplies all income by ×20.** This is the default and the main
   balancing knob, and it can differ per Hub Upgrade.
 - **Each one unlocks new gameplay:** new tiers inside mini games, the next mini game,
-  new villa rooms, and so on.
-- **Proposal:** Hub Upgrades are the villa's main construction stages, and the last one
-  of Act I completes the Perfect Villa.
+  and so on.
+- **Hub Upgrades are the villa's construction stages** (rooms and features). Buying
+  one builds that part of the villa, and the last one of Act I completes the Perfect
+  Villa.
 
 **The "era" model.** Era *n* is the stretch between buying Hub Upgrade *n* and Hub
 Upgrade *n+1*.
@@ -322,7 +326,7 @@ Progression is fully personal. The social layer has two parts, **viewing** and
   built mobile-first.
 - A deterministic tick-based simulation kept separate from rendering, so the headless
   balance simulator reuses the same code.
-- Content as data: mini games, tiers, upgrades, synergies, villa rooms and offline
+- Content as data: mini games, tiers, upgrades, synergies, villa stages (Hub Upgrades) and offline
   upgrades are defined in typed config files. Adding a friend means adding a config
   module plus that game's mechanic components.
 - The full game state runs and lives **on the client**. It saves locally all the time
@@ -339,7 +343,7 @@ three jobs:
 2. **Shared buffs and boosts.** It relays friend boosts, tracks presence (who's online),
    and records group buffs fired by achievements or playtime so every client can
    apply them.
-3. **Friend views.** It stores a small public summary per player (villa rooms, tiers,
+3. **Friend views.** It stores a small public summary per player (villa stages, tiers,
    achievements, recent events) that friends can read.
 
 Stack:
@@ -370,7 +374,7 @@ project.
 2. Otaku Shop tiers 1–2 plus the tutorial (proves out the template and onboarding).
 3. Casino, then Battlestation, then Gallery, each with its first tiers, plus the
    synergy matrix.
-4. Villa Coins, global upgrades, villa rooms, and offline progress with its upgrades.
+4. Villa Coins, global upgrades, villa stages (Hub Upgrades), and offline progress with its upgrades.
 5. The balance simulator and a first tuning pass.
 6. Google sign-in, cloud saves, friend views, friend boosts, group buffs.
 7. Playtest with the group, then add more tiers.
