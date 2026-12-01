@@ -591,3 +591,107 @@ main {
     opacity: 0;
   }
 }
+
+/* ---------- casino ---------- */
+.row.between.tight {
+  margin: 0;
+}
+.streak.hot {
+  border-color: #ff6a3d;
+  box-shadow: 0 0 16px #ff6a3d33;
+}
+.table-felt {
+  background: radial-gradient(ellipse at center, #1f5a3a, #123826);
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+}
+.hand-label {
+  width: 72px;
+  font-size: 0.8rem;
+  color: #d6f5e3;
+  flex-shrink: 0;
+}
+.cards {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.pcard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 44px;
+  padding: 0 4px;
+  background: #fbf8f1;
+  color: #1a1724;
+  border-radius: 6px;
+  font-weight: 700;
+  box-shadow: 0 2px 4px #0006;
+}
+.pcard.red {
+  color: #d22d3d;
+}
+.pcard.back {
+  background: #8a2a3a;
+  color: #f3d9de;
+  font-size: 1.6rem;
+}
+.hand-result {
+  min-height: 22px;
+  font-size: 0.9rem;
+  color: #fff;
+}
+.hand-result.win b,
+.hand-result.blackjack b {
+  color: var(--ok);
+}
+.hand-result.lose span,
+.hand-result.bust span {
+  color: #ffb3c0;
+}
+.seg.bets {
+  margin-top: 10px;
+}
+.seg.bets .seg-btn {
+  flex: 1;
+}
+.btn.deal {
+  font-size: 1rem;
+}
+.lounge.out {
+  border-color: #c98b5a;
+}
+.gen .btn.buy {
+  min-width: 96px;
+  flex-shrink: 0;
+}
+.boost-row {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+
+/* Same height while dealing or playing so the floor below never jumps. */
+.bj-controls {
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.bj-actions .btn {
+  min-height: 60px;
+  font-size: 1.05rem;
+}

@@ -45,7 +45,7 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'chips',
     icon: '🎰',
     tagline: 'The house always wins. Usually.',
-    playable: false,
+    playable: true,
   },
   {
     id: 'battlestation',

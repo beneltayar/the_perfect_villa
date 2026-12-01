@@ -20,8 +20,8 @@ export interface HubStage {
   unlockText: string;
 }
 
-// Stages 2+ use placeholder costs until their mini games exist and the
-// simulator can tune them.
+// Stage costs are tuned with `npm run sim` (target: stage 1 ≈ 2–3 min, stage 2 ≈ 25 min
+// of active play). Stages 3+ are placeholders until their mini games exist.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -41,20 +41,20 @@ export const HUB_STAGES: HubStage[] = [
     name: 'Pour the Foundations',
     icon: '🧱',
     desc: 'Concrete, rebar, and a lot of borrowed chips.',
-    cost: { villa: 2e5, sakura: 5e6, chips: 1e5 },
+    cost: { villa: 1e25, sakura: 3e22, chips: 1e21 },
     mult: 20,
     unlockGames: ['battlestation'],
     unlockTiers: { casino: 2 },
     offlineEff: 0.02,
     offlineCapSec: 30 * 60,
-    unlockText: "Benel's Battlestation · Casino: Smoke Lounge",
+    unlockText: "Casino: Smoke Lounge · Benel's Battlestation",
   },
   {
     id: 'walls',
     name: 'Raise the Walls',
     icon: '🏗️',
     desc: 'Load-bearing walls, hopefully.',
-    cost: { villa: 4e8, sakura: 1e10, chips: 2e8, bits: 1e7 },
+    cost: { villa: 1e40, sakura: 1e37, chips: 1e36, bits: 1e20 },
     mult: 20,
     unlockGames: ['gallery'],
     offlineEff: 0.03,
@@ -66,7 +66,7 @@ export const HUB_STAGES: HubStage[] = [
     name: 'Put on a Roof',
     icon: '🏠',
     desc: 'Finally, shelter from the rain.',
-    cost: { villa: 1e12, sakura: 3e13, chips: 5e11, bits: 3e10, inspiration: 1e9 },
+    cost: { villa: 1e55, sakura: 1e52, chips: 1e51, bits: 1e40, inspiration: 1e20 },
     mult: 20,
     offlineEff: 0.04,
     offlineCapSec: 2 * 3600,

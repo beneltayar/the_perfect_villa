@@ -1,5 +1,5 @@
 import { CURRENCIES, type CurrencyId } from '../content/roster';
-import { currentTutStep } from '../content/tutorial';
+import { ackTutorial, currentTutStep } from '../content/tutorial';
 import { fmt, fmtDuration, fmtPct } from '../engine/format';
 import { act, setUi, ui, useGame } from './store';
 
@@ -12,6 +12,11 @@ export function TutorialCard() {
     <div class="tutorial">
       <div class="tutorial-text">{step.text}</div>
       <div class="row gap">
+        {step.ack && (
+          <button class="btn small primary" onClick={() => act(ackTutorial)}>
+            Got it
+          </button>
+        )}
         {elsewhere && (
           <button class="btn small primary" onClick={() => setUi({ view: step.view! })}>
             Take me there

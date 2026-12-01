@@ -1,6 +1,7 @@
 import { D, Decimal } from './decimal';
 import type { CurrencyId, MinigameId } from '../content/roster';
 import { newOtaku, type OtakuState } from '../minigames/otaku/state';
+import { newCasino, type CasinoState } from '../minigames/casino/state';
 
 export const SAVE_VERSION = 1;
 
@@ -22,7 +23,7 @@ export interface GameState {
   tiers: Record<MinigameId, number>;
   /** Global upgrade levels by id. */
   globals: Record<string, number>;
-  games: { otaku: OtakuState };
+  games: { otaku: OtakuState; casino: CasinoState };
   tutorial: { step: number; skipped: boolean };
 }
 
@@ -40,7 +41,7 @@ export function newGame(now = Date.now()): GameState {
     unlocked: ['otaku'],
     tiers: { otaku: 1, casino: 0, battlestation: 0, gallery: 0 },
     globals: {},
-    games: { otaku: newOtaku() },
+    games: { otaku: newOtaku(), casino: newCasino() },
     tutorial: { step: 0, skipped: false },
   };
 }

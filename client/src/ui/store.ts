@@ -9,6 +9,7 @@ import { advance } from '../engine/tick';
 
 export type ViewId = 'hub' | MinigameId;
 export type OtakuTab = 'shelves' | 'upgrades' | 'global';
+export type CasinoTab = 'floor' | 'upgrades' | 'global';
 
 interface Toast {
   id: number;
@@ -19,13 +20,14 @@ interface Toast {
 export interface UiState {
   view: ViewId;
   otakuTab: OtakuTab;
+  casinoTab: CasinoTab;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', offline: null, toasts: [], rates: {} };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', offline: null, toasts: [], rates: {} };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());

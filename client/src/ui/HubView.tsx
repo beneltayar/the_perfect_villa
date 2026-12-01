@@ -3,7 +3,9 @@ import { CURRENCIES, ROSTER, gameOfCurrency, type CurrencyId } from '../content/
 import { D } from '../engine/decimal';
 import { fmt, fmtDuration, fmtPct } from '../engine/format';
 import { blockedCurrencies, buyStage, canBuyStage, nextStage, stageUnlocking } from '../engine/hub';
-import { globalIncomeMult, hubMult, offlineCapSec, offlineEff, villaRateMult } from '../engine/multipliers';
+import { globalIncomeMult, hubMult, importMult, offlineCapSec, offlineEff, villaRateMult } from '../engine/multipliers';
+import { getModules } from '../minigames/registry';
+import { metaOf } from '../content/roster';
 import { clearLocal, exportSave, importSave } from '../engine/save';
 import { newGame } from '../engine/state';
 import { Bar, tut } from './common';
@@ -109,6 +111,8 @@ export function HubView() {
         })}
       </div>
 
+      <Boosts />
+
       <h2>Stats</h2>
       <div class="card stats">
         <div>
@@ -139,6 +143,37 @@ export function HubView() {
 
       <SaveTools />
     </section>
+  );
+}
+
+/** Permanent cross-game boosts: who boosts whom, and by how much (VISION §6). */
+function Boosts() {
+  const s = useGame();
+  const playable = ROSTER.filter((m) => m.playable && s.unlocked.includes(m.id));
+  if (playable.length < 2) return null;
+  return (
+    <>
+      <h2>Boosts</h2>
+      <div class="card boosts">
+        <div class="muted small">Each mini game permanently boosts the others as it grows. Keep them all moving.</div>
+        {playable.map((target) => {
+          const sources = getModules()
+            .filter((m) => m.id !== target.id && s.unlocked.includes(m.id) && metaOf(m.id).playable)
+            .map((m) => ({ meta: metaOf(m.id), mult: m.exports?.(s)[target.id] ?? 1 }))
+            .filter((x) => x.mult > 1);
+          return (
+            <div key={target.id} class="boost-row">
+              <span>
+                {target.icon} <b>{target.friend}</b> gets ×{fmt(importMult(s, target.id))}
+              </span>
+              <span class="muted small">
+                {sources.length ? sources.map((x) => `${x.meta.icon} ×${x.mult.toFixed(2)}`).join(' · ') : 'nothing yet'}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
 

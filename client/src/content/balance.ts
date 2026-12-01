@@ -44,3 +44,14 @@ export function standardExport(lifetime: Decimal): number {
   if (lifetime.lte(EXPORT_REF)) return 1;
   return lifetime.div(EXPORT_REF).pow(EXPORT_ALPHA).toNumber();
 }
+
+/** Owning this many of one generator doubles its output (per milestone). Shared by all mini games. */
+export const MILESTONES = [25, 50, 100, 150, 200, 300, 400, 500, 650, 800, 1000];
+
+export function milestoneMult(owned: number): number {
+  let n = 0;
+  for (const m of MILESTONES) if (owned >= m) n++;
+  return 2 ** n;
+}
+
+export const nextMilestone = (owned: number): number | null => MILESTONES.find((m) => m > owned) ?? null;

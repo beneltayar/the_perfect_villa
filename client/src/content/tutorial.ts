@@ -8,6 +8,8 @@ export interface TutStep {
   targets: string[];
   view?: 'hub' | MinigameId;
   done(s: GameState): boolean;
+  /** Info step: shows a "Got it" button instead of waiting for an action. */
+  ack?: boolean;
 }
 
 export const TUTORIAL: TutStep[] = [
@@ -46,7 +48,34 @@ export const TUTORIAL: TutStep[] = [
     view: 'hub',
     done: (s) => s.hubLevel >= 1,
   },
+  {
+    id: 'casino-deal',
+    text: "Skuchi's Smoke & Chips Casino is open! Machines earn 🎲 Chips on their own. Deal a hand of blackjack: every hand you finish heats up your Hot Streak.",
+    targets: ['nav-casino', 'bj-deal'],
+    view: 'casino',
+    done: (s) => s.games.casino.handsPlayed >= 1,
+  },
+  {
+    id: 'casino-streak',
+    text: 'A hot streak multiplies all casino income, but it cools down. Play a hand between restocks to stay hot. Now buy a Blackjack Table.',
+    targets: ['buy-blackjack'],
+    view: 'casino',
+    done: (s) => s.games.casino.gens.blackjack >= 1,
+  },
+  {
+    id: 'synergy',
+    text: "The shop and the casino boost each other permanently: more 🌸 earned makes chips flow faster, and the other way round. Push both and neither one slows down. Check 'Boosts' in the Villa.",
+    targets: [],
+    done: () => false,
+    ack: true,
+  },
 ];
+
+/** Dismiss an info step. */
+export function ackTutorial(s: GameState): void {
+  if (TUTORIAL[s.tutorial.step]?.ack) s.tutorial.step++;
+  advanceTutorial(s);
+}
 
 /** Move the tutorial forward past any completed steps. */
 export function advanceTutorial(s: GameState): void {
@@ -55,5 +84,8 @@ export function advanceTutorial(s: GameState): void {
 
 export function currentTutStep(s: GameState): TutStep | null {
   if (s.tutorial.skipped) return null;
-  return TUTORIAL[s.tutorial.step] ?? null;
+  const step = TUTORIAL[s.tutorial.step];
+  if (!step) return null;
+  if (step.view && step.view !== 'hub' && !s.unlocked.includes(step.view)) return null;
+  return step;
 }

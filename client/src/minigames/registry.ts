@@ -1,10 +1,11 @@
 import type { MinigameId } from '../content/roster';
 import type { MinigameModule } from '../engine/types';
 import { otakuModule } from './otaku/logic';
+import { casinoModule } from './casino/logic';
 
 // A function (not a top-level constant) so import cycles resolve lazily.
 export function getModules(): MinigameModule[] {
-  return [otakuModule];
+  return [otakuModule, casinoModule];
 }
 
 export function getModule(id: MinigameId): MinigameModule | undefined {

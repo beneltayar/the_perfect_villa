@@ -3,8 +3,8 @@ import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
 import { incomeMult } from '../../engine/multipliers';
 import { spend } from '../../engine/wallet';
-import { standardExport } from '../../content/balance';
-import { CATS, HYPE, MILESTONES, PARTTIMER_DELAY, UPGRADES, type CatDef, type CatId, type UpgId } from './config';
+import { milestoneMult, standardExport } from '../../content/balance';
+import { CATS, HYPE, PARTTIMER_DELAY, UPGRADES, type CatDef, type CatId, type UpgId } from './config';
 
 const catDef = (id: CatId): CatDef => CATS.find((c) => c.id === id)!;
 const upgDef = (id: UpgId) => UPGRADES.find((u) => u.id === id)!;
@@ -13,13 +13,7 @@ export const tierOf = (s: GameState): number => s.tiers.otaku ?? 1;
 
 // ---------- derived values ----------
 
-export function milestoneMult(owned: number): number {
-  let n = 0;
-  for (const m of MILESTONES) if (owned >= m) n++;
-  return 2 ** n;
-}
-
-export const nextMilestone = (owned: number): number | null => MILESTONES.find((m) => m > owned) ?? null;
+export { milestoneMult, nextMilestone } from '../../content/balance';
 
 export function isHyped(s: GameState, id: CatId): boolean {
   const h = s.games.otaku.hype;

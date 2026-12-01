@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop (tiers 1–2), the villa hub, saves and offline progress are playable. Backend skeleton only.
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), villa stages 1–2, cross-game boosts, saves and offline progress are playable. Backend skeleton only.
 
 ## Core ideas
 

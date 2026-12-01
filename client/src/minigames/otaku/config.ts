@@ -24,9 +24,6 @@ export const CATS: CatDef[] = [
   { id: 'pillows', name: 'Body Pillows', icon: '🛏️', baseCost: 2.5e4, growth: 1.18, price: 500, rate: 0.4, stock: 10 },
 ];
 
-/** Owning this many shelves of a category doubles its revenue (per milestone). */
-export const MILESTONES = [25, 50, 100, 150, 200, 300, 400, 500, 650, 800, 1000];
-
 export type UpgId = 'parttimer' | 'tags' | 'shelves' | 'register' | 'forecast';
 
 export interface UpgDef {
