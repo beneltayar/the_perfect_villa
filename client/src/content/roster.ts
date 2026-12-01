@@ -1,0 +1,76 @@
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'gallery';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'inspiration';
+
+export interface CurrencyMeta {
+  id: CurrencyId;
+  name: string;
+  color: string;
+  icon: string;
+}
+
+export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
+  villa: { id: 'villa', name: 'Villa Coins', color: '#f4e7c3', icon: '🪙' },
+  sakura: { id: 'sakura', name: 'Sakura', color: '#ff7eb6', icon: '🌸' },
+  chips: { id: 'chips', name: 'Chips', color: '#f5c542', icon: '🎲' },
+  bits: { id: 'bits', name: 'Bits', color: '#3fd8f2', icon: '💾' },
+  inspiration: { id: 'inspiration', name: 'Inspiration', color: '#a78bfa', icon: '✨' },
+};
+
+export interface MinigameMeta {
+  id: MinigameId;
+  friend: string;
+  name: string;
+  currency: CurrencyId;
+  icon: string;
+  tagline: string;
+  /** False until the mini game is implemented. It still counts toward balance. */
+  playable: boolean;
+}
+
+/** Unlock order matters: this is the order players meet the mini games. */
+export const ROSTER: MinigameMeta[] = [
+  {
+    id: 'otaku',
+    friend: 'Iftach',
+    name: 'Otaku Shop',
+    currency: 'sakura',
+    icon: '🌸',
+    tagline: 'Manga, figures and questionable body pillows.',
+    playable: true,
+  },
+  {
+    id: 'casino',
+    friend: 'Skuchi',
+    name: 'Smoke & Chips Casino',
+    currency: 'chips',
+    icon: '🎰',
+    tagline: 'The house always wins. Usually.',
+    playable: false,
+  },
+  {
+    id: 'battlestation',
+    friend: 'Benel',
+    name: 'Battlestation',
+    currency: 'bits',
+    icon: '🖥️',
+    tagline: 'RGB adds FPS. Everyone knows this.',
+    playable: false,
+  },
+  {
+    id: 'gallery',
+    friend: 'Amit',
+    name: 'The Gallery',
+    currency: 'inspiration',
+    icon: '🎨',
+    tagline: 'Art is never finished, only sold.',
+    playable: false,
+  },
+];
+
+/** Number of designed mini games. Drives global-upgrade cost scaling (VISION §8). */
+export const MINIGAME_COUNT = ROSTER.length;
+
+export const metaOf = (id: MinigameId): MinigameMeta => ROSTER.find((m) => m.id === id)!;
+
+export const gameOfCurrency = (c: CurrencyId): MinigameMeta | undefined =>
+  ROSTER.find((m) => m.currency === c);

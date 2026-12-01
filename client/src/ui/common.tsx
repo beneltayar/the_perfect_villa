@@ -1,0 +1,52 @@
+import type { ComponentChildren } from 'preact';
+import { CURRENCIES, type CurrencyId } from '../content/roster';
+import { currentTutStep } from '../content/tutorial';
+import type { Decimal } from '../engine/decimal';
+import { fmt } from '../engine/format';
+import type { GameState } from '../engine/state';
+
+/** Returns ' tut-pulse' if the tutorial is pointing at this element. */
+export function tut(s: GameState, id: string): string {
+  const step = currentTutStep(s);
+  return step && step.targets.includes(id) ? ' tut-pulse' : '';
+}
+
+export function Amount({ cur, value, need }: { cur: CurrencyId; value: Decimal; need?: boolean }) {
+  const c = CURRENCIES[cur];
+  return (
+    <span class={'amount' + (need ? ' short' : '')} style={{ color: need ? undefined : c.color }}>
+      {c.icon} {fmt(value)}
+    </span>
+  );
+}
+
+export function BuyButton(props: {
+  onClick: () => void;
+  disabled: boolean;
+  cur: CurrencyId;
+  cost: Decimal;
+  label: ComponentChildren;
+  tutId?: string;
+  s: GameState;
+  wide?: boolean;
+}) {
+  const { onClick, disabled, cur, cost, label, tutId, s, wide } = props;
+  return (
+    <button
+      class={'btn buy' + (wide ? ' wide' : '') + (tutId ? tut(s, tutId) : '')}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <span class="buy-label">{label}</span>
+      <Amount cur={cur} value={cost} need={disabled} />
+    </button>
+  );
+}
+
+export function Bar({ pct, color, pulse }: { pct: number; color?: string; pulse?: boolean }) {
+  return (
+    <div class={'bar' + (pulse ? ' bar-pulse' : '')}>
+      <div class="bar-fill" style={{ width: `${Math.max(0, Math.min(100, pct * 100))}%`, background: color }} />
+    </div>
+  );
+}

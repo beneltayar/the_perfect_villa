@@ -1,0 +1,67 @@
+import { Decimal } from './decimal';
+import { newGame, type GameState } from './state';
+
+const KEY = 'perfect-villa:save:v1';
+
+function replacer(this: Record<string, unknown>, key: string, value: unknown): unknown {
+  // JSON.stringify calls Decimal#toJSON before the replacer, so check the raw holder value.
+  const raw = this[key];
+  if (raw instanceof Decimal) return { $d: raw.toString() };
+  return value;
+}
+
+function reviver(_key: string, value: unknown): unknown {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    const o = value as Record<string, unknown>;
+    if (typeof o.$d === 'string' && Object.keys(o).length === 1) return new Decimal(o.$d);
+  }
+  return value;
+}
+
+const isPlain = (x: unknown): x is Record<string, unknown> =>
+  !!x && typeof x === 'object' && !Array.isArray(x) && !(x instanceof Decimal);
+
+/** Fill fields missing from an older save with current defaults. */
+function mergeDefaults(def: unknown, loaded: unknown): unknown {
+  if (!isPlain(def) || !isPlain(loaded)) return loaded === undefined ? def : loaded;
+  const out: Record<string, unknown> = { ...loaded };
+  for (const k of Object.keys(def)) {
+    out[k] = k in loaded ? mergeDefaults(def[k], loaded[k]) : def[k];
+  }
+  return out;
+}
+
+export const serialize = (s: GameState): string => JSON.stringify(s, replacer);
+
+export function deserialize(str: string): GameState {
+  const raw = JSON.parse(str, reviver);
+  return mergeDefaults(newGame(), raw) as GameState;
+}
+
+export function saveLocal(s: GameState): void {
+  try {
+    localStorage.setItem(KEY, serialize(s));
+  } catch {
+    /* storage unavailable: the game still runs */
+  }
+}
+
+export function loadLocal(): GameState | null {
+  try {
+    const str = localStorage.getItem(KEY);
+    return str ? deserialize(str) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearLocal(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export const exportSave = (s: GameState): string => btoa(unescape(encodeURIComponent(serialize(s))));
+export const importSave = (str: string): GameState => deserialize(decodeURIComponent(escape(atob(str.trim()))));

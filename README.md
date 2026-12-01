@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** pre-production. Only the vision is written so far.
+- **Status:** early build. Otaku Shop (tiers 1–2), the villa hub, saves and offline progress are playable. Backend skeleton only.
 
 ## Core ideas
 
@@ -44,3 +44,15 @@ The other 12 slots are reserved. The balance model already assumes there will be
 - **Client:** TypeScript + Vite PWA. The game runs entirely on the client.
 - **Backend:** FastAPI + Supabase (Postgres, Google sign-in, Realtime). It only stores
   saves, relays boosts and group buffs, and serves friend views.
+
+## Running locally
+
+```powershell
+cd client
+npm install
+npm run dev      # http://localhost:5173 (also on your LAN, for testing on a phone)
+npm test         # unit tests
+npm run sim      # headless balance simulator
+```
+
+The backend (`server/`, `supabase/`) is a skeleton; see [server/README.md](server/README.md).

@@ -1,0 +1,148 @@
+import { useEffect, useState } from 'preact/hooks';
+import { OFFLINE_THRESHOLD_SEC, TICK_MS } from '../content/balance';
+import type { CurrencyId, MinigameId } from '../content/roster';
+import { advanceTutorial } from '../content/tutorial';
+import { hasGains, simulateOffline, type OfflineReport } from '../engine/offline';
+import { loadLocal, saveLocal } from '../engine/save';
+import { newGame, type GameState } from '../engine/state';
+import { advance } from '../engine/tick';
+
+export type ViewId = 'hub' | MinigameId;
+export type OtakuTab = 'shelves' | 'upgrades' | 'global';
+
+interface Toast {
+  id: number;
+  text: string;
+}
+
+/** Transient UI state (not saved). */
+export interface UiState {
+  view: ViewId;
+  otakuTab: OtakuTab;
+  offline: OfflineReport | null;
+  toasts: Toast[];
+  rates: Partial<Record<CurrencyId, number>>;
+}
+
+let state: GameState = newGame();
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', offline: null, toasts: [], rates: {} };
+
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+export function useGame(): GameState {
+  const [, setV] = useState(0);
+  useEffect(() => {
+    const l = () => setV((v) => v + 1);
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  }, []);
+  return state;
+}
+
+export const getState = (): GameState => state;
+
+/** Run a game action, then re-render. */
+export function act<T>(fn: (s: GameState) => T): T {
+  const r = fn(state);
+  advanceTutorial(state);
+  notify();
+  return r;
+}
+
+export function setUi(patch: Partial<UiState>): void {
+  Object.assign(ui, patch);
+  notify();
+}
+
+let toastId = 0;
+export function toast(text: string, ms = 4000): void {
+  const t = { id: ++toastId, text };
+  ui.toasts = [...ui.toasts, t];
+  notify();
+  setTimeout(() => {
+    ui.toasts = ui.toasts.filter((x) => x.id !== t.id);
+    notify();
+  }, ms);
+}
+
+export function replaceState(s: GameState): void {
+  state = s;
+  state.lastSeen = Date.now();
+  saveLocal(state);
+  notify();
+}
+
+export const saveNow = (): void => saveLocal(state);
+
+function runOffline(awaySec: number): void {
+  const rep = simulateOffline(state, awaySec);
+  if (awaySec >= 30 && hasGains(rep)) ui.offline = rep;
+  resetRates();
+}
+
+// ---------- income rates (EMA over lifetime earnings) ----------
+
+let rateSnap: Partial<Record<CurrencyId, number>> = {};
+let rateT = 0;
+function resetRates() {
+  rateSnap = {};
+  rateT = 0;
+}
+function updateRates(now: number) {
+  if (now - rateT < 1000) return;
+  const dt = rateT ? (now - rateT) / 1000 : 0;
+  rateT = now;
+  for (const c of Object.keys(state.lifetime) as CurrencyId[]) {
+    const v = state.lifetime[c].toNumber();
+    const prev = rateSnap[c];
+    rateSnap[c] = v;
+    if (prev === undefined || !dt) continue;
+    const r = Math.max(0, (v - prev) / dt);
+    const old = ui.rates[c];
+    ui.rates[c] = old === undefined ? r : old * 0.6 + r * 0.4;
+  }
+}
+
+// ---------- main loop ----------
+
+let started = false;
+export function startGame(): void {
+  if (started) return;
+  started = true;
+  const loaded = loadLocal();
+  state = loaded ?? newGame();
+  if (loaded) {
+    runOffline((Date.now() - state.lastSeen) / 1000);
+    if (ui.offline || state.hubLevel > 0 || state.tutorial.step >= 4) ui.view = 'hub';
+  }
+  state.lastSeen = Date.now();
+  advanceTutorial(state);
+
+  let last = Date.now();
+  let lastSave = last;
+  setInterval(() => {
+    const now = Date.now();
+    const dt = (now - last) / 1000;
+    last = now;
+    if (dt > OFFLINE_THRESHOLD_SEC) runOffline(dt);
+    else if (dt > 0) advance(state, dt);
+    state.lastSeen = now;
+    advanceTutorial(state);
+    updateRates(now);
+    if (now - lastSave > 10_000) {
+      lastSave = now;
+      saveLocal(state);
+    }
+    notify();
+  }, TICK_MS);
+
+  const persist = () => {
+    state.lastSeen = Date.now();
+    saveLocal(state);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') persist();
+  });
+  window.addEventListener('pagehide', persist);
+}
