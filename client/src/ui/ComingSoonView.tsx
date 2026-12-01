@@ -1,7 +1,7 @@
 import { HUB_STAGES } from '../content/hubStages';
 import { metaOf, type MinigameId } from '../content/roster';
 import { stageUnlocking } from '../engine/hub';
-import { setUi, useGame } from './store';
+import { go, useGame } from './store';
 
 export function ComingSoonView({ id }: { id: MinigameId }) {
   const s = useGame();
@@ -28,8 +28,8 @@ export function ComingSoonView({ id }: { id: MinigameId }) {
           </p>
         </>
       )}
-      <button class="btn" onClick={() => setUi({ view: 'hub' })}>
-        Back to the villa
+      <button class="btn" onClick={() => go('map')}>
+        Back to the map
       </button>
     </section>
   );

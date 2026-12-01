@@ -7,7 +7,7 @@ import { loadLocal, saveLocal } from '../engine/save';
 import { newGame, type GameState } from '../engine/state';
 import { advance } from '../engine/tick';
 
-export type ViewId = 'hub' | MinigameId;
+export type ViewId = 'map' | 'hub' | 'friends' | MinigameId;
 export type OtakuTab = 'shelves' | 'upgrades' | 'global';
 export type CasinoTab = 'floor' | 'upgrades' | 'global';
 
@@ -24,13 +24,17 @@ export interface UiState {
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
+  /** Recently visited mini games, most recent first (quick-switch in the nav bar). */
+  recent: MinigameId[];
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', offline: null, toasts: [], rates: {} };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', offline: null, toasts: [], rates: {}, recent: ['otaku'] };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
+/** Re-render after outside changes (network, auth). */
+export const refresh = notify;
 
 export function useGame(): GameState {
   const [, setV] = useState(0);
@@ -55,6 +59,18 @@ export function act<T>(fn: (s: GameState) => T): T {
 export function setUi(patch: Partial<UiState>): void {
   Object.assign(ui, patch);
   notify();
+}
+
+const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'gallery'];
+
+/** Navigate; entering a mini game puts it at the front of the quick-switch list. */
+export function go(view: ViewId): void {
+  if (GAME_VIEWS.includes(view)) {
+    const id = view as MinigameId;
+    ui.recent = [id, ...ui.recent.filter((r) => r !== id)].slice(0, 3);
+  }
+  setUi({ view });
+  window.scrollTo(0, 0);
 }
 
 let toastId = 0;

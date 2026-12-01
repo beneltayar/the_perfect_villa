@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     allowed_emails: str = ""
     cors_origins: str = "http://localhost:5173"
 
+    # Local development without Supabase: in-memory storage and "dev:<name>" bearer tokens.
+    dev_mode: bool = False
+
     # Friend boost rules (VISION §9).
     boost_mult: float = 2.0
     boost_minutes: int = 10

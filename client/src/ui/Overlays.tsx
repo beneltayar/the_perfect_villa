@@ -1,7 +1,9 @@
 import { CURRENCIES, type CurrencyId } from '../content/roster';
 import { ackTutorial, currentTutStep } from '../content/tutorial';
 import { fmt, fmtDuration, fmtPct } from '../engine/format';
-import { act, setUi, ui, useGame } from './store';
+import { act, go, setUi, ui, useGame } from './store';
+import { resolveCloudOffer, social } from '../net/sync';
+import { HUB_STAGES } from '../content/hubStages';
 
 export function TutorialCard() {
   const s = useGame();
@@ -18,7 +20,7 @@ export function TutorialCard() {
           </button>
         )}
         {elsewhere && (
-          <button class="btn small primary" onClick={() => setUi({ view: step.view! })}>
+          <button class="btn small primary" onClick={() => go(step.view!)}>
             Take me there
           </button>
         )}
@@ -75,6 +77,35 @@ export function Toasts() {
           {t.text}
         </div>
       ))}
+    </div>
+  );
+}
+
+export function CloudPrompt() {
+  const s = useGame();
+  const offer = social.cloudOffer;
+  if (!offer) return null;
+  const c = offer.state;
+  const stage = (st: typeof s) => (st.hubLevel > 0 ? HUB_STAGES[st.hubLevel - 1].name : 'Empty lot');
+  return (
+    <div class="modal-backdrop">
+      <div class="modal">
+        <h2>Two saves found</h2>
+        <p class="muted small">Your cloud save is newer than this device's. Which one do you want to keep?</p>
+        <div class="save-compare">
+          <button class="card" onClick={() => resolveCloudOffer(true)}>
+            <b>☁️ Cloud</b>
+            <span class="small">Stage {c.hubLevel}: {stage(c)}</span>
+            <span class="small muted">Played {fmtDuration(c.playTimeSec)}</span>
+          </button>
+          <button class="card" onClick={() => resolveCloudOffer(false)}>
+            <b>📱 This device</b>
+            <span class="small">Stage {s.hubLevel}: {stage(s)}</span>
+            <span class="small muted">Played {fmtDuration(s.playTimeSec)}</span>
+          </button>
+        </div>
+        <p class="muted small">The other one is overwritten.</p>
+      </div>
     </div>
   );
 }

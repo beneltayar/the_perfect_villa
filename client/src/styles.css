@@ -695,3 +695,154 @@ main {
   min-height: 60px;
   font-size: 1.05rem;
 }
+
+/* ---------- map ---------- */
+.town {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  /* The gaps between plots read as streets. */
+  background: #2b2838;
+  border: 1px solid var(--line);
+}
+.plot {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--c, var(--line));
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+}
+.plot-icon {
+  font-size: 1.7rem;
+}
+.plot-name {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.plot-sub {
+  font-size: 0.62rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.villa-plot {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  padding: 12px;
+  --c: #f4e7c3;
+  background: linear-gradient(#2a2140, var(--panel));
+}
+.villa-plot .plot-icon {
+  font-size: 2.4rem;
+}
+.villa-plot .plot-name {
+  font-size: 1rem;
+}
+.plot.locked {
+  opacity: 0.6;
+}
+.plot.soon {
+  opacity: 0.75;
+}
+.plot.empty {
+  background: transparent;
+  border: 1px dashed #2f4a3a;
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ---------- friends ---------- */
+.input {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 0 10px;
+  font: inherit;
+}
+.err {
+  color: var(--danger);
+}
+.account .small {
+  margin-top: 6px;
+}
+.buff-row {
+  padding: 4px 0;
+}
+.avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--panel2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #555;
+  border: 2px solid var(--panel);
+}
+.dot.on {
+  background: var(--ok);
+}
+.friend-main {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+.btn.boost {
+  min-width: 92px;
+}
+.friend-detail {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tiers .chip {
+  margin: 0 6px 0 0;
+}
+.save-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.save-compare .card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  margin: 0;
+}

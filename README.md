@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), villa stages 1–2, cross-game boosts, saves and offline progress are playable. Backend skeleton only.
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), villa stages 1–2, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Backend: cloud saves, friend views, high-five boosts and group buffs (FastAPI + Supabase, with an in-memory dev mode).
 
 ## Core ideas
 
@@ -55,4 +55,5 @@ npm test         # unit tests
 npm run sim      # headless balance simulator
 ```
 
-The backend (`server/`, `supabase/`) is a skeleton; see [server/README.md](server/README.md).
+Online features (cloud saves, friends, boosts) need the backend: see [server/README.md](server/README.md).
+Without it the game runs fully offline.

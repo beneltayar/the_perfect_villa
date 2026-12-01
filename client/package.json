@@ -12,6 +12,7 @@
     "sim": "tsx sim/run.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
     "break_infinity.js": "^2.0.0",
     "preact": "^10.24.3"
   },

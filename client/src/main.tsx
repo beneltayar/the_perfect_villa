@@ -1,9 +1,11 @@
 import { render } from 'preact';
 import { App } from './app';
 import { startGame } from './ui/store';
+import { startSync } from './net/sync';
 import './styles.css';
 
 startGame();
+startSync();
 
 if (import.meta.env.DEV) {
   // Debug handle for testing in the browser console.

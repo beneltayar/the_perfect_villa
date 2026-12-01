@@ -2,14 +2,15 @@ import { ACT1_STAGE_COUNT, HUB_STAGES } from '../content/hubStages';
 import { CURRENCIES, ROSTER, gameOfCurrency, type CurrencyId } from '../content/roster';
 import { D } from '../engine/decimal';
 import { fmt, fmtDuration, fmtPct } from '../engine/format';
-import { blockedCurrencies, buyStage, canBuyStage, nextStage, stageUnlocking } from '../engine/hub';
-import { globalIncomeMult, hubMult, importMult, offlineCapSec, offlineEff, villaRateMult } from '../engine/multipliers';
+import { blockedCurrencies, buyStage, canBuyStage, nextStage } from '../engine/hub';
+import { buffMult, globalIncomeMult, hubMult, importMult, offlineCapSec, offlineEff, villaRateMult } from '../engine/multipliers';
 import { getModules } from '../minigames/registry';
 import { metaOf } from '../content/roster';
 import { clearLocal, exportSave, importSave } from '../engine/save';
 import { newGame } from '../engine/state';
 import { Bar, tut } from './common';
-import { act, replaceState, setUi, toast, useGame } from './store';
+import { act, go, replaceState, toast, useGame } from './store';
+import { fireAchievement } from '../net/sync';
 
 export function HubView() {
   const s = useGame();
@@ -19,7 +20,10 @@ export function HubView() {
 
   const onBuy = () => {
     const st = act(buyStage);
-    if (st) toast(`${st.icon} ${st.name} built! All income ×${st.mult}. Unlocked: ${st.unlockText}`, 6000);
+    if (st) {
+      toast(`${st.icon} ${st.name} built! All income ×${st.mult}. Unlocked: ${st.unlockText}`, 6000);
+      fireAchievement(`villa_stage_${s.hubLevel}`);
+    }
   };
 
   return (
@@ -83,34 +87,6 @@ export function HubView() {
         <div class="card">🏰 You've built every stage in this version. More are coming!</div>
       )}
 
-      <h2>Mini games</h2>
-      <div class="game-list">
-        {ROSTER.map((m) => {
-          const unlocked = s.unlocked.includes(m.id);
-          const at = stageUnlocking(m.id);
-          return (
-            <button
-              key={m.id}
-              class={'card game-tile' + (unlocked ? '' : ' locked')}
-              style={{ '--c': CURRENCIES[m.currency].color }}
-              onClick={() => setUi({ view: m.id })}
-            >
-              <span class="big-icon">{unlocked ? m.icon : '🔒'}</span>
-              <span class="game-tile-text">
-                <span class="card-title">{unlocked ? `${m.friend}'s ${m.name}` : '???'}</span>
-                <span class="muted small">
-                  {!unlocked
-                    ? `Unlocks with villa stage ${at + 1}${at >= 0 ? `: ${HUB_STAGES[at].name}` : ''}`
-                    : m.playable
-                      ? m.tagline
-                      : 'Under construction: coming in the next update'}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
       <Boosts />
 
       <h2>Stats</h2>
@@ -118,6 +94,10 @@ export function HubView() {
         <div>
           <span>Villa multiplier</span>
           <b>×{fmt(hubMult(s))}</b>
+        </div>
+        <div>
+          <span>Friend & group boosts</span>
+          <b>×{buffMult(s).toFixed(2)}</b>
         </div>
         <div>
           <span>Global upgrades</span>
@@ -202,7 +182,7 @@ function SaveTools() {
     if (!confirm('Erase all progress on this device? This cannot be undone.')) return;
     clearLocal();
     replaceState(newGame());
-    setUi({ view: 'otaku' });
+    go('otaku');
   };
   return (
     <details class="card save-tools">
@@ -218,7 +198,7 @@ function SaveTools() {
           Reset
         </button>
       </div>
-      <div class="muted small">Saved on this device every 10 s. Cloud saves come with Google sign-in.</div>
+      <div class="muted small">Saved on this device every 10 s, and to the cloud when you're signed in (Friends tab).</div>
     </details>
   );
 }

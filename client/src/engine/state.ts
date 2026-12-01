@@ -7,6 +7,21 @@ export const SAVE_VERSION = 1;
 
 export type Wallet = Record<CurrencyId, Decimal>;
 
+/** A temporary multiplier from the social layer (friend high five or group buff). */
+export interface Buff {
+  id: string;
+  kind: 'friend' | 'group';
+  mult: number;
+  /** Wall-clock ms. */
+  expiresAt: number;
+  label: string;
+}
+
+export interface GameEvent {
+  t: number;
+  text: string;
+}
+
 export interface GameState {
   v: number;
   createdAt: number;
@@ -25,6 +40,15 @@ export interface GameState {
   globals: Record<string, number>;
   games: { otaku: OtakuState; casino: CasinoState };
   tutorial: { step: number; skipped: boolean };
+  buffs: Buff[];
+  /** Recent notable events, shown to friends. */
+  events: GameEvent[];
+  /** Cloud sync bookkeeping: save_version of the last save pushed or pulled. */
+  cloud: { lastSynced: number };
+}
+
+export function logEvent(s: GameState, text: string): void {
+  s.events = [{ t: s.lastSeen, text }, ...s.events].slice(0, 20);
 }
 
 const wallet = (): Wallet => ({ villa: D(0), sakura: D(0), chips: D(0), bits: D(0), inspiration: D(0) });
@@ -43,5 +67,8 @@ export function newGame(now = Date.now()): GameState {
     globals: {},
     games: { otaku: newOtaku(), casino: newCasino() },
     tutorial: { step: 0, skipped: false },
+    buffs: [],
+    events: [],
+    cloud: { lastSynced: 0 },
   };
 }

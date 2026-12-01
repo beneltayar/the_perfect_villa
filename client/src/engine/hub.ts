@@ -1,6 +1,6 @@
 import { HUB_STAGES, type HubStage } from '../content/hubStages';
 import { gameOfCurrency, type CurrencyId, type MinigameId } from '../content/roster';
-import type { GameState } from './state';
+import { logEvent, type GameState } from './state';
 import { canPay, pay } from './wallet';
 
 export const nextStage = (s: GameState): HubStage | undefined => HUB_STAGES[s.hubLevel];
@@ -22,6 +22,7 @@ export function buyStage(s: GameState): HubStage | null {
   const st = nextStage(s);
   if (!st || !canBuyStage(s) || !pay(s, st.cost)) return null;
   s.hubLevel += 1;
+  logEvent(s, `Built ${st.icon} ${st.name}`);
   for (const g of st.unlockGames ?? []) {
     if (!s.unlocked.includes(g)) s.unlocked.push(g);
     s.tiers[g] = Math.max(s.tiers[g] ?? 0, 1);

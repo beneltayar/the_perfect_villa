@@ -51,7 +51,7 @@ export const TUTORIAL: TutStep[] = [
   {
     id: 'casino-deal',
     text: "Skuchi's Smoke & Chips Casino is open! Machines earn 🎲 Chips on their own. Deal a hand of blackjack: every hand you finish heats up your Hot Streak.",
-    targets: ['nav-casino', 'bj-deal'],
+    targets: ['nav-map', 'map-casino', 'bj-deal'],
     view: 'casino',
     done: (s) => s.games.casino.handsPlayed >= 1,
   },
@@ -64,7 +64,7 @@ export const TUTORIAL: TutStep[] = [
   },
   {
     id: 'synergy',
-    text: "The shop and the casino boost each other permanently: more 🌸 earned makes chips flow faster, and the other way round. Push both and neither one slows down. Check 'Boosts' in the Villa.",
+    text: "The shop and the casino boost each other permanently: more 🌸 earned makes chips flow faster, and the other way round. Push both and neither one slows down. Check 'Boosts' in the Villa. Use the 🗺️ Map to move between buildings.",
     targets: [],
     done: () => false,
     ack: true,

@@ -1,5 +1,6 @@
 """Verify Supabase access tokens (Google sign-in happens in the client via Supabase Auth)."""
 
+import uuid
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -10,6 +11,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from .config import Settings, get_settings
 
 bearer = HTTPBearer(auto_error=False)
+
+DEV_PREFIX = "dev:"
 
 
 @dataclass
@@ -42,14 +45,25 @@ def _decode(token: str, settings: Settings) -> dict:
     )
 
 
+def _dev_user(token: str) -> User:
+    name = token[len(DEV_PREFIX) :].strip()[:40]
+    if not name:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Empty dev name")
+    uid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"perfect-villa-dev/{name.lower()}"))
+    return User(id=uid, email=f"{name.lower()}@dev.local", name=name, avatar_url=None)
+
+
 def current_user(
     creds: HTTPAuthorizationCredentials | None = Depends(bearer),
     settings: Settings = Depends(get_settings),
 ) -> User:
     if creds is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing token")
+    token = creds.credentials
+    if settings.dev_mode and token.startswith(DEV_PREFIX):
+        return _dev_user(token)
     try:
-        claims = _decode(creds.credentials, settings)
+        claims = _decode(token, settings)
     except jwt.PyJWTError as e:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, f"Invalid token: {e}") from e
 

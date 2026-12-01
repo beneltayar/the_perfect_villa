@@ -1,10 +1,12 @@
-import { ROSTER, type MinigameId } from './content/roster';
+import type { MinigameId } from './content/roster';
 import { OtakuView } from './minigames/otaku/OtakuView';
 import { CasinoView } from './minigames/casino/CasinoView';
 import { ComingSoonView } from './ui/ComingSoonView';
+import { FriendsView } from './ui/FriendsView';
 import { HubView } from './ui/HubView';
+import { MapView } from './ui/MapView';
 import { NavBar } from './ui/NavBar';
-import { OfflineModal, Toasts, TutorialCard } from './ui/Overlays';
+import { CloudPrompt, OfflineModal, Toasts, TutorialCard } from './ui/Overlays';
 import { TopBar } from './ui/TopBar';
 import { ui, useGame } from './ui/store';
 
@@ -12,10 +14,11 @@ function CurrentView() {
   const s = useGame();
   const v = ui.view;
   if (v === 'hub') return <HubView />;
-  const meta = ROSTER.find((m) => m.id === v)!;
+  if (v === 'map') return <MapView />;
+  if (v === 'friends') return <FriendsView />;
   if (v === 'otaku' && s.unlocked.includes('otaku')) return <OtakuView />;
   if (v === 'casino' && s.unlocked.includes('casino')) return <CasinoView />;
-  return <ComingSoonView id={meta.id as MinigameId} />;
+  return <ComingSoonView id={v as MinigameId} />;
 }
 
 export function App() {
@@ -28,6 +31,7 @@ export function App() {
       <TutorialCard />
       <Toasts />
       <OfflineModal />
+      <CloudPrompt />
       <NavBar />
     </div>
   );
