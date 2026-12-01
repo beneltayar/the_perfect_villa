@@ -15,9 +15,10 @@ that affect each other, so there is always something to do.
 1. **One friend, one mini game, one currency.** Each mini game has its own coloured
    currency, its own upgrades, and tiers that add new mechanics as it grows (for
    example, the casino's VIP floor).
-2. **Everything connects.** Playing a mini game actively boosts the others. That is
-   the reward for juggling several at once. Each mini game also sells a few global
-   upgrades.
+2. **Everything connects.** Within one mini game, prices grow faster than income
+   (×2 income → ×4 prices). Progress in the other mini games adds permanent boosts
+   that close that gap. Keep them all moving and you barely slow down; focus on one
+   and you hit a wall.
 3. **Busy, not idle-and-stare.** Offline progress starts at 1% for up to 10 minutes,
    and upgrades raise it to 100% for 72 hours.
 4. **Finite, but long.** Act I ends when you finish your villa, after a few weeks of

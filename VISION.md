@@ -20,7 +20,7 @@ anything in each other's game.
 | Pillar | What it means in practice |
 |--------|---------------------------|
 | **Always busy** | Short loops of 5 to 60 seconds. Something is always about to finish. Idle time is a fallback, not the plan. |
-| **Everything feeds everything** | No mini game stands alone. Playing one actively boosts the others, so juggling several at once pays off naturally (§6). |
+| **Everything feeds everything** | No mini game stands alone. Progress in one permanently boosts the others; a mini game on its own slows down, while progressing all of them keeps the pace up (§6). |
 | **Depth that keeps unfolding** | Each mini game keeps opening new internal mechanics as it progresses (e.g. the casino's VIP floor). It should still surprise you weeks in. |
 | **Personal** | Each mini game is an inside joke about a real friend. Its theme, names and flavour text come from that person. |
 | **Finite and long** | There is a clear end (the villa), reached in about 3 to 5 weeks of regular play. No infinite treadmill in Act I. |
@@ -170,21 +170,38 @@ balance contract (§8).
 
 ## 6. Synergies: why juggling pays
 
-There is no separate "play many games" multiplier. The reward for juggling comes from
-the boosts the mini games **naturally give each other**:
+There is no separate "play many games" multiplier, and boosts don't expire. The reward
+for juggling comes from the shape of the economy:
 
-- **Exports come from activity.** Most exports are produced by *active* play in the
-  source game: a won ranked match sends a wave of viewers to the shops; a high roller
-  leaving the VIP floor spends in the Otaku Shop; a finished exhibition sends
-  collectors to the casino. A mini game you neglect sends a trickle; one you play
-  actively sends a flood.
-- **Exports are short-lived.** Incoming boosts are timed buffs or temporary resources
-  (customers, visitors, high rollers) that you only get full value from if you go and
-  use them. That pulls you from game to game.
-- **Boosts chain.** If A boosts B and B boosts C, a good burst in A ripples through.
-  Planning those chains is part of the depth.
+- **One mini game alone slows down.** Inside a mini game, costs grow faster than the
+  income they buy. Roughly, **each ×2 of income makes prices ×4**. Push one game on
+  its own and it naturally grinds to a crawl.
+- **The other mini games make up the gap.** Progress in the other mini games grants
+  **permanent** boosts to this one's income (exports, plus their global upgrades). If
+  you progress them all together, those boosts add almost all of the missing factor.
+  The game's own ×2 times about ×1.97 from the others gives about **×3.95 income
+  against ×4 prices**, so you barely slow down.
+- **So being busy is the strategy.** A balanced player who keeps every mini game
+  moving keeps near-full speed. A player who neglects mini games hits a wall in the
+  ones they focus on. Over time, the best move is always "go push the game that's
+  lagging behind".
+- **Exports scale with the source's progress.** Each export is a permanent multiplier
+  that grows with the source mini game's progress (generators, tiers, upgrades). It is
+  not a timed buff.
 - **Every mini game must export to at least 2** others and **import from at least 1**.
   The matrix is a data table, so new mini games plug straight in.
+
+**Balance target (per mini game, per ×2 of its own income):**
+
+```
+own income      ×2
+prices          ×4
+other games    ×~1.97  (only if they progressed proportionally)
+net            ≈ ×3.95 income vs ×4 prices  → near-constant pace
+```
+
+The simulator (§8) checks this: a balanced bot should keep a near-flat time per
+upgrade, and a bot that plays only one game should slow down sharply.
 
 | From \ To      | Otaku Shop       | Casino           | Battlestation     | Gallery          | Villa   |
 |----------------|------------------|------------------|-------------------|------------------|---------|
@@ -196,7 +213,7 @@ the boosts the mini games **naturally give each other**:
 ### "Always busy" in general
 
 - **Ready alerts:** the hub shows a badge on any mini game with something to collect,
-  finish, restart, or an incoming boost about to expire.
+  finish or restart, and highlights the mini game that is lagging furthest behind.
 - **Short timers:** most actions finish within seconds to a few minutes. Long timers
   appear only on big milestone purchases.
 - **Short challenges:** "Win 3 ranked matches and restock 20 shelves in 10 minutes"
@@ -229,9 +246,11 @@ The game must stay balanced as mini games are added from 4 up to 16.
 2. **Price scaling grows with N.** Cost of the k-th level of a global upgrade:
    `cost = base × (g₀ + γ·N)^k`. Adding a mini game makes every global upgrade
    ramp more steeply, as intended.
-3. **Synergy is capped too.** The total incoming boost to any one mini game is
-   normalised by the number of exporters, so more mini games means more *sources*
-   rather than more *power*.
+3. **The cross-boost factor is split across exporters.** The ×~1.97 that the other
+   mini games give per step (§6) is divided among them. With N mini games each
+   contributes about the (N−1)-th root of it, so adding mini games adds *sources*
+   rather than *power*. It also means each new mini game becomes one more thing you
+   have to keep up with.
 4. **The villa needs breadth.** Villa rooms need currencies from multiple mini games.
    Later rooms need *every* unlocked one, so all of them stay relevant.
 5. **All tuning lives in config.** Every number is in data files. A **headless
