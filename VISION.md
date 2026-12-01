@@ -3,158 +3,222 @@
 ## 1. The pitch
 
 A group of 16 friends each get their own small idle game inside one big idle game.
-You play *Benel's* gaming rig, *Iftach's* anime shop, *Skuchi's* casino, *Amit's*
+You run *Iftach's* anime shop, *Skuchi's* casino, *Benel's* gaming rig, *Amit's*
 gallery, and eventually all 16. Every mini game makes its own currency. Each one also
-boosts the others and adds to a shared pool used to build **the Perfect Villa**.
-When the villa is done, the group has beaten Act I.
+boosts the others and adds to a global currency used to build **your Perfect Villa**.
+Finishing the villa completes Act I.
 
 The feel we want is *The Perfect Tower II*: you always have something to click, buy,
 start or collect. Progress in one place opens up progress somewhere else.
+
+Every player has their **own, separate progression and their own villa**. Friends
+can see each other's progress and send each other boosts, but they can't change
+anything in each other's game.
 
 ## 2. Design pillars
 
 | Pillar | What it means in practice |
 |--------|---------------------------|
 | **Always busy** | Short loops of 5 to 60 seconds. Something is always about to finish. Idle time is a fallback, not the plan. |
-| **Concurrency is king** | The best rewards go to players who keep several mini games running at once (see Momentum, §5). |
-| **Interconnected** | No mini game stands alone. Each one feeds at least two others and the global economy. |
+| **Everything feeds everything** | No mini game stands alone. Playing one actively boosts the others, so juggling several at once pays off naturally (§6). |
+| **Depth that keeps unfolding** | Each mini game keeps opening new internal mechanics as it progresses (e.g. the casino's VIP floor). It should still surprise you weeks in. |
 | **Personal** | Each mini game is an inside joke about a real friend. Its theme, names and flavour text come from that person. |
 | **Finite and long** | There is a clear end (the villa), reached in about 3 to 5 weeks of regular play. No infinite treadmill in Act I. |
-| **Together** | Your progress helps the group, and the group's progress helps you. Playing at the same time as friends pays off. |
+| **Together, lightly** | Single-player at its core. The social layer is view-only plus boosts. |
 | **Mobile-first** | Built for a phone held in one hand. Big tap targets, nothing that needs hover, fast to load as a PWA. |
 
 ## 3. Structure
 
 ```
-            ┌──────────────── The Perfect Villa (group goal) ────────────────┐
-            │   Rooms built with Villa Coins + every mini game's currency    │
-            └───────────────────────────────▲────────────────────────────────┘
-                                            │
-                          Villa Coins (global currency, gold-white)
-                                            │
-      ┌──────────────┬──────────────────────┼──────────────────────┬──────────────┐
-  Battlestation   Otaku Shop          Smoke & Chips             Gallery     … 12 more
-   (Bits)          (Sakura)             (Chips)              (Inspiration)
-      └──── cross-boosts (synergy matrix, §6) ──────────────────────┘
+              ┌────────────── Your Perfect Villa (personal goal) ──────────────┐
+              │   Rooms built with Villa Coins + every mini game's currency    │
+              └───────────────────────────────▲────────────────────────────────┘
+                                              │
+                            Villa Coins (global currency, gold-white)
+                                              │
+      ┌──────────────┬────────────────────────┼──────────────────────┬──────────────┐
+  Otaku Shop     Smoke & Chips           Battlestation            Gallery      … 12 more
+   (Sakura)        (Chips)                  (Bits)              (Inspiration)
+      └──────── cross-boosts (synergy matrix, §6) ──────────────────────┘
 ```
 
-- **Hub screen:** the villa, the group feed, and a quick view of every mini game
-  (status, ready-to-collect alerts). One tap takes you into any mini game.
+- **Hub screen:** your villa, the friends panel, and a quick view of every unlocked
+  mini game (status, ready-to-collect alerts). One tap takes you into any mini game.
 - **Mini games:** each is a full small idle game with its own screen.
 - **Villa Coins:** the global currency. Every mini game converts part of its output
   into Villa Coins, and some actions pay them out directly.
 - **The Villa:** a list of rooms and features. Each costs Villa Coins *plus* currencies
-  from several mini games, so no single mini game can carry you.
+  from several mini games, so no single mini game can carry you. Finished rooms give
+  permanent bonuses.
 
-## 4. Each mini game (template)
+## 4. Onboarding and unlock order
+
+Everyone gets the same experience, in the same order:
+
+| Order | Mini game | When it unlocks |
+|-------|-----------|-----------------|
+| 1 | **Iftach: Otaku Shop** | At the start, with a guided tutorial |
+| 2 | **Skuchi: Smoke & Chips Casino** | After a couple of minutes of progress, once the tutorial ends |
+| 3 | **Benel: Battlestation** | After more progress |
+| 4 | **Amit: The Gallery** | After more progress |
+| 5+ | Future friends | Later, at progress gates that keep getting further apart |
+
+Unlocks come from progress milestones (Villa Coins earned, mini-game levels, villa
+rooms), not from time spent. Each new mini game gets a short in-context tutorial, and
+its arrival should feel like an event.
+
+## 5. Each mini game (template)
 
 Every mini game follows the same contract so we can add new ones quickly:
 
 1. **Own currency** with a unique colour.
 2. **Generators:** buildings, tables, shelves and so on that produce passively.
    Prices rise geometrically.
-3. **An active mechanic:** something you tap, time or decide on that beats idle
-   output by a wide margin (target: active play gives 3 to 5 times idle output).
+3. **Active mechanics:** things you tap, time or decide on that beat idle output by a
+   wide margin (target: active play gives 3 to 5 times idle output).
 4. **Internal upgrades** paid in its own currency.
 5. **Global upgrades** paid in its own currency (e.g. *all output ×1.5*,
-   *Villa Coin conversion +10%*). Their prices grow steeply and scale with how many
-   mini games exist (§7).
+   *offline efficiency +5%*). Their prices grow steeply and scale with how many mini
+   games exist (§8).
 6. **Exports:** what it gives other mini games (§6).
-7. **Milestones** that count toward group rewards (§8).
-8. **An unlock cost** in Villa Coins. Only the player's own friend's mini game is free
-   at the start. Everyone starts with *their own* game.
+7. **Tiers:** stages *inside* each mini game. Each tier adds **new mechanics**, not just
+   bigger numbers. Every mini game should have at least 4 tiers in Act I, spread out
+   so each one keeps changing over the weeks.
+8. **Achievements** that can trigger group buffs (§9).
 
-### 4.1 Benel: Battlestation (gaming) · **Bits** · cyan
+### 5.1 Iftach: Otaku Shop (anime store) · **Sakura** · pink · *unlocks 1st*
 
-- **Generators:** PC parts (GPU, CPU, RAM, monitors), then a streaming setup, then
-  a pro gaming team.
-- **Active:** *Ranked Match*. A short tap or reaction challenge, about 20 seconds long.
-  Winning pays a burst of Bits and raises your rank. Each rank tier multiplies output.
-- **Internal upgrades:** overclocking, RGB (purely cosmetic, which is the joke),
-  better internet (fewer "lag" failures).
-- **Global upgrades:** *Overclock Everything*, which speeds up every mini game's
-  production cycles.
-- **Exports:** streams advertise the other mini games (more customers at the Otaku Shop
-  and Casino, more visitors at the Gallery).
-
-### 4.2 Iftach: Otaku Shop (anime store) · **Sakura** · pink
-
-- **Generators:** shelves (manga, figures, posters, body pillows), then imports from
-  Akihabara.
+- **Generators:** shelves (manga, figures, posters, body pillows).
 - **Active:** *Restock & Rush*. Customers queue up, and shelves empty and need
-  restocking by tap. Seasonal *Hype Events* (a new season drops) briefly multiply
-  demand for one category, so restock it fast.
-- **Gacha:** spend Sakura on figure pulls. Rare figures are permanent multipliers.
-  (This is a light, harmless gacha with no real money ever.)
+  restocking by tap.
+- **Tiers (new mechanics as you progress):**
+  1. *Corner Shop:* shelves, restocking, the customer queue. This is the tutorial.
+  2. *Hype Season:* seasonal anime drops multiply demand for one category for a
+     short time, so you shift stock to match.
+  3. *Gacha Counter:* spend Sakura on figure pulls. Rare figures are permanent
+     multipliers, and you can collect sets. (A light, harmless gacha with no real
+     money ever.)
+  4. *Akihabara Imports:* manage an import pipeline (choose orders, wait for the ship,
+     handle customs events).
+  5. *Convention Booth:* timed convention events with special customers and
+     cosplay contests.
 - **Global upgrades:** *Waifu Motivation* (all currencies ×1.5) and *Isekai Luck*
   (better rare-drop odds everywhere).
-- **Exports:** anime figures decorate the casino (more high rollers); fan art inspires
-  the Gallery.
+- **Exports:** figures decorate the casino (more high rollers); fan art inspires the
+  Gallery.
 
-### 4.3 Skuchi: Smoke & Chips Casino · **Chips** · gold
+### 5.2 Skuchi: Smoke & Chips Casino · **Chips** · gold · *unlocks 2nd*
 
-- **Generators:** slot machines, blackjack tables, roulette, then a VIP high-roller
-  room.
+- **Generators:** slot machines, blackjack tables, roulette.
 - **Active:** *Play the table*. Quick blackjack hands or roulette spins where you put
   part of your chips at risk. Decisions matter, and expected value goes up with
-  upgrades. A *Hot Streak* builds as you play fast.
-- **Smoke Lounge:** take a *smoke break*. A timed buff that lifts casino output. It must
-  be re-lit by tapping when it runs out, so it rewards checking in often.
+  upgrades.
+- **Tiers:**
+  1. *Back Room:* slots and the first blackjack table.
+  2. *Smoke Lounge:* a *smoke break* gives a timed buff to casino output, and you
+     re-light it by tapping, which rewards checking in often. Cigar types give
+     different buffs.
+  3. *Main Floor:* roulette, a pit boss, and table staffing (dealers have skills).
+  4. *VIP Floor:* high rollers with their own personalities and tells; private
+     poker games with bluff and fold decisions; a credit line you have to manage.
+  5. *Tournament Night:* scheduled poker tournaments with knockout rounds.
 - **Global upgrades:** *House Edge* (a global multiplier) and *Double or Nothing*
   (a gamble with any currency, offered a limited number of times).
 - **Exports:** high rollers spend their winnings in the other shops; the casino
   launders… er, *converts* other currencies into Villa Coins at a good rate.
 
-### 4.4 Amit: The Gallery (art) · **Inspiration** · violet
+### 5.3 Benel: Battlestation (gaming) · **Bits** · cyan · *unlocks 3rd*
 
-- **Generators:** easels and art students, then studios and art residencies.
+- **Generators:** PC parts (GPU, CPU, RAM, monitors).
+- **Active:** *Ranked Match*. A short tap or reaction challenge, about 20 seconds long.
+  Winning pays a burst of Bits and raises your rank. Each rank tier multiplies output.
+- **Tiers:**
+  1. *Bedroom Setup:* PC parts and ranked matches.
+  2. *Overclocking:* push parts for more output while managing heat; if you push too
+     hard, you throttle.
+  3. *Streaming:* a viewer count, chat events to react to, and sponsors to pick.
+  4. *Pro Team:* recruit players with stats, set lineups, play in leagues.
+  5. *LAN Tournaments:* bracket events with a big payout for whoever wins.
+- **Global upgrades:** *Overclock Everything*, which speeds up every mini game's
+  production cycles.
+- **Exports:** streams advertise the other mini games (more customers at the Otaku Shop
+  and Casino, more visitors at the Gallery).
+
+### 5.4 Amit: The Gallery (art) · **Inspiration** · violet · *unlocks 4th*
+
+- **Generators:** easels and art students.
 - **Active:** *Paint*. Hold, swipe or tap to finish canvases. Quality depends on how
   fast and accurately you play. Finished works can be **sold** for Inspiration or
   **hung** in the villa as permanent bonuses.
-- **Exhibitions:** timed events where you choose which works to show. Visitors (some
-  sent by other mini games) bring big payouts.
+- **Tiers:**
+  1. *Studio:* painting and selling.
+  2. *Exhibitions:* timed shows where you pick which works to display. Visitors (some
+     sent by other mini games) bring big payouts.
+  3. *Styles & Movements:* unlock art styles that combine into movements, which grant
+     set bonuses.
+  4. *Auction House:* collectors bid on your work in live auctions you run.
+  5. *Residencies:* sponsor artists who produce works on their own.
 - **Global upgrades:** *Muse*, which makes active bonuses last longer in every mini game.
 - **Exports:** paintings decorate the villa and the casino. Commissioned works
-  multiply other mini games' prestige.
+  multiply other mini games' output.
 
-### 4.5 Future slots (12)
+### 5.5 Future slots (12)
 
-Reserved for the rest of the group. Each one must follow the template above, declare
-its exports and imports, and fit the balance contract (§7).
+Reserved for the rest of the group. Each one must follow the template above (including
+at least 4 tiers with new mechanics), declare its exports and imports, and fit the
+balance contract (§8).
 
-## 5. "Always busy" mechanics
+## 6. Synergies: why juggling pays
 
-- **Momentum (the main concurrency mechanic):** every meaningful action in a mini game
-  (buying, finishing an active challenge, collecting) adds to that game's *Momentum*,
-  which then decays. Your **global multiplier = the number of mini games with active
-  Momentum**, on a curve (for example 1 hot game ×1, 2 ×1.3, 3 ×1.7, 4 ×2.2…).
-  Playing four mini games fast beats playing one for a long time.
+There is no separate "play many games" multiplier. The reward for juggling comes from
+the boosts the mini games **naturally give each other**:
+
+- **Exports come from activity.** Most exports are produced by *active* play in the
+  source game: a won ranked match sends a wave of viewers to the shops; a high roller
+  leaving the VIP floor spends in the Otaku Shop; a finished exhibition sends
+  collectors to the casino. A mini game you neglect sends a trickle; one you play
+  actively sends a flood.
+- **Exports are short-lived.** Incoming boosts are timed buffs or temporary resources
+  (customers, visitors, high rollers) that you only get full value from if you go and
+  use them. That pulls you from game to game.
+- **Boosts chain.** If A boosts B and B boosts C, a good burst in A ripples through.
+  Planning those chains is part of the depth.
+- **Every mini game must export to at least 2** others and **import from at least 1**.
+  The matrix is a data table, so new mini games plug straight in.
+
+| From \ To      | Otaku Shop       | Casino           | Battlestation     | Gallery          | Villa   |
+|----------------|------------------|------------------|-------------------|------------------|---------|
+| Otaku Shop     | –                | + high rollers   | + gacha luck      | + inspiration    | Coins   |
+| Casino         | + spending spree | –                | + bits burst      | + collectors     | Coins+  |
+| Battlestation  | + customers      | + customers      | –                 | + visitors       | Coins   |
+| Gallery        | + hype length    | + decor bonus    | + rank bonus      | –                | Decor   |
+
+### "Always busy" in general
+
 - **Ready alerts:** the hub shows a badge on any mini game with something to collect,
-  finish or restart.
+  finish, restart, or an incoming boost about to expire.
 - **Short timers:** most actions finish within seconds to a few minutes. Long timers
   appear only on big milestone purchases.
-- **Offline progress is capped and slower:** for example, offline output runs at 25%
-  of the rate for up to 4 hours (both numbers can be upgraded). It is enough that
-  returning feels good, but active play stays clearly better.
-- **Daily and short challenges:** "Win 3 ranked matches and restock 20 shelves in
-  10 minutes" style quests that cross mini games.
+- **Short challenges:** "Win 3 ranked matches and restock 20 shelves in 10 minutes"
+  style quests that cross mini games.
 
-## 6. Synergy matrix (exports and imports)
+## 7. Offline progress
 
-Every mini game must **export to at least 2** others and **import from at least 1**.
-This is a data table, not hard-coded, so new mini games plug straight in.
+Offline progress starts out stingy and is upgraded over the course of the game:
 
-| From \ To      | Battlestation | Otaku Shop    | Casino         | Gallery         | Villa   |
-|----------------|---------------|---------------|----------------|-----------------|---------|
-| Battlestation  | –             | + customers   | + customers    | + visitors      | Coins   |
-| Otaku Shop     | + gacha luck  | –             | + high rollers | + inspiration   | Coins   |
-| Casino         | + bits burst  | + spending    | –              | + collectors    | Coins+  |
-| Gallery        | + rank bonus  | + hype length | + decor bonus  | –               | Decor   |
+| Stage | Offline efficiency | Max offline time |
+|-------|--------------------|------------------|
+| Start | **1%** | **10 minutes** |
+| Mid-game (upgrades in several mini games and villa rooms) | grows step by step | grows step by step |
+| Late Act I (fully upgraded) | **100%** | **72 hours** |
 
-Synergy strength grows with the *source* mini game's progress, which gives players a
-reason to push every game instead of one favourite.
+- Offline upgrades are spread across mini games' global upgrades and villa rooms, so
+  getting a better offline cap means progressing everywhere.
+- Offline time covers passive generators only; active mechanics and incoming boosts
+  don't run offline.
+- When you come back you see a "while you were away" summary.
 
-## 7. Balance contract (designed for 16 mini games)
+## 8. Balance contract (designed for 16 mini games)
 
 The game must stay balanced as mini games are added from 4 up to 16.
 
@@ -165,9 +229,11 @@ The game must stay balanced as mini games are added from 4 up to 16.
 2. **Price scaling grows with N.** Cost of the k-th level of a global upgrade:
    `cost = base × (g₀ + γ·N)^k`. Adding a mini game makes every global upgrade
    ramp more steeply, as intended.
-3. **The villa needs breadth.** Villa rooms need currencies from multiple mini games.
+3. **Synergy is capped too.** The total incoming boost to any one mini game is
+   normalised by the number of exporters, so more mini games means more *sources*
+   rather than more *power*.
+4. **The villa needs breadth.** Villa rooms need currencies from multiple mini games.
    Later rooms need *every* unlocked one, so all of them stay relevant.
-4. **Unlock costs grow.** The n-th mini game you unlock costs `U₀ × u^n` Villa Coins.
 5. **All tuning lives in config.** Every number is in data files. A **headless
    simulator** (a bot playing at different activity levels) checks that time to
    villa stays about the same at N = 4, 8 and 16.
@@ -178,67 +244,90 @@ The game must stay balanced as mini games are added from 4 up to 16.
 
 Big numbers: use a big-number library (for example `break_infinity.js`) from day one.
 
-## 8. The group layer
+## 9. The social layer
 
-The game is single-player in its mechanics and social in its rewards.
+Progression is fully personal. The social layer has two parts, **viewing** and
+**boosts**:
 
-- **Group feed:** "Skuchi just bought the VIP room 🎰", "Amit finished the Library".
-- **Group milestones:** individual achievements (reaching a rank, unlocking all mini
-  games, X hours played this week) add to **group goals**. When a group goal is
-  reached, *everyone* gets a reward: a permanent multiplier, a currency gift, or a
-  cosmetic.
-- **Weekly group quest:** for example, "together, play 40 hours / win 500 ranked
-  matches". Rewards for the whole group push people to log in.
+- **View-only friend profiles:** look at any friend's villa, mini-game tiers,
+  achievements and recent activity ("Skuchi just opened the VIP Floor 🎰"). Nobody
+  can change another player's game.
 - **Friend boost (high five):** when two friends are online at once, each can press
   *Boost* on the other. Both get a temporary multiplier (for example ×2 for 10 minutes)
-  and the boost has a cooldown. Boosting the friend whose mini game you are playing
+  and the boost has a cooldown. Boosting the friend whose mini game you're playing
   gives a bonus ("you're playing Skuchi's casino *and* Skuchi is online").
-- **Shared villa vs. personal villa (open question, §11):** each player builds their own
-  villa, and a **group villa** advances as members finish rooms. Act I is won when the
-  *group* villa is done.
-- **Anti-grief:** no PvP and no stealing. Every interaction is positive-sum.
+- **Group buffs:** some individual achievements, and hours played, fire a **buff for
+  everyone in the group** (for example "Amit finished the Art Wing → everyone gets
+  ×1.5 Inspiration for 24 h", or "the group played 40 hours this week → +10% all
+  output for a week"). This is how one person's play helps everyone and pushes people
+  to log in. Buffs are temporary or small, so nobody is carried.
+- **No PvP and no stealing.** Every interaction is positive-sum.
 
-## 9. Acts
+## 10. Acts
 
-- **Act I: The Perfect Villa.** Build the villa with the 4 launch mini games, adding
-  friends as they are designed.
+- **Act I: The Perfect Villa.** Build your villa with the 4 launch mini games, adding
+  friends' mini games as they are designed.
 - **Act II and beyond:** new goals (for example *the Yacht*, *the Island*), new mini
-  games, maybe a prestige layer ("Renovation") that resets mini games for permanent
-  bonuses. We design these once Act I is fun.
+  games, new tiers for existing ones, maybe a prestige layer ("Renovation") that resets
+  mini games for permanent bonuses. We design these once Act I is fun.
 
-## 10. Technical direction (proposed)
+## 11. Technical direction
 
-- **Client:** TypeScript + Vite and a light UI framework (Preact or React), installable
-  as a PWA, built mobile-first.
-- **Game loop:** a deterministic tick-based simulation kept separate from rendering,
-  so the headless balance simulator reuses the same code.
-- **Content as data:** mini games, upgrades, synergies and villa rooms are defined in
-  typed config files. Adding a friend means adding a config module plus that game's
-  active-mechanic component.
-- **Saves:** local (IndexedDB) with automatic cloud sync.
-- **Backend (needed for the group layer):** a small hosted backend such as Supabase or
-  Firebase for accounts, cloud saves, the group feed, group goals, presence (who's
-  online) and friend boosts. Validate on the server where it's cheap. It's a friend
-  group, so we keep the anti-cheat light.
-- **Hosting:** a static host (for example GitHub Pages, Vercel or Netlify) plus that
-  backend.
+### Client (the source of truth for game state)
 
-## 11. Open questions
+- TypeScript + Vite and a light UI framework (Preact or React), installable as a PWA,
+  built mobile-first.
+- A deterministic tick-based simulation kept separate from rendering, so the headless
+  balance simulator reuses the same code.
+- Content as data: mini games, tiers, upgrades, synergies, villa rooms and offline
+  upgrades are defined in typed config files. Adding a friend means adding a config
+  module plus that game's mechanic components.
+- The full game state runs and lives **on the client**. It saves locally all the time
+  (IndexedDB) and pushes to the server on save/exit and every so often.
 
-- Per-player villas that feed a group villa, or one shared villa only?
-- Do you start with your *own* friend's mini game, or does everyone start with the
-  same one?
-- How much offline progress is right for the group's real schedules?
-- Which backend (Supabase or Firebase), and how do people sign in (magic link or
-  Google)?
+### Backend: Python (FastAPI) + Supabase
+
+The backend doesn't run the game and doesn't hold currencies authoritatively. It has
+three jobs:
+
+1. **Permanent save storage.** It stores each player's save blob (versioned) and
+   returns it on login or on a new device. Conflicts are resolved with last-write-wins
+   plus a timestamp and a save version check.
+2. **Shared buffs and boosts.** It relays friend boosts, tracks presence (who's online),
+   and records group buffs fired by achievements or playtime so every client can
+   apply them.
+3. **Friend views.** It stores a small public summary per player (villa rooms, tiers,
+   achievements, recent events) that friends can read.
+
+Stack:
+
+- **Supabase:** Postgres, **Auth with Google sign-in**, and Realtime where it helps
+  (presence and boost notifications).
+- **FastAPI:** a thin API for saves, boosts, group buffs and friend summaries. It checks
+  the Supabase JWT on each request and talks to Postgres.
+- Light anti-cheat only (it's a friend group): rate-limit boosts, sanity-check
+  summaries.
+
+### Hosting
+
+A static host for the client (for example GitHub Pages, Vercel or Netlify), a small
+container host for FastAPI (for example Fly.io or Render), and Supabase's hosted
+project.
+
+## 12. Open questions
+
 - Names, currencies and themes for the remaining 12 friends.
+- Exact tuning for the unlock gates and offline-upgrade curve. The simulator will
+  set these.
+- Which group buffs, and how strong. Keep them fun but not mandatory.
 
-## 12. First milestones
+## 13. First milestones
 
-1. Project scaffold, game loop, save system, a hub with 4 mini-game slots.
-2. One complete mini game (Battlestation) to prove out the template.
-3. The other three launch mini games plus the synergy matrix.
-4. Villa Coins, global upgrades, villa rooms, and the Momentum mechanic.
+1. Project scaffold (client + FastAPI + Supabase), game loop, local saves, a hub.
+2. Otaku Shop tiers 1–2 plus the tutorial (proves out the template and onboarding).
+3. Casino, then Battlestation, then Gallery, each with its first tiers, plus the
+   synergy matrix.
+4. Villa Coins, global upgrades, villa rooms, and offline progress with its upgrades.
 5. The balance simulator and a first tuning pass.
-6. Backend: accounts, cloud save, group feed, group goals, friend boost.
-7. Playtest with the group.
+6. Google sign-in, cloud saves, friend views, friend boosts, group buffs.
+7. Playtest with the group, then add more tiers.

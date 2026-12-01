@@ -1,8 +1,8 @@
 # The Perfect Villa
 
 A mobile-first web idle game built for our friend group. Each friend gets their own
-mini idle game, every mini game feeds the others, and the whole group works together
-toward one shared goal: building **the Perfect Villa**.
+mini idle game, every mini game feeds the others, and each player works toward their
+own goal: building **the Perfect Villa**.
 
 It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
@@ -13,23 +13,32 @@ that affect each other, so there is always something to do.
 ## Core ideas
 
 1. **One friend, one mini game, one currency.** Each mini game has its own coloured
-   currency and its own upgrades to spend it on.
-2. **Everything connects.** Mini games boost each other and the shared global currency.
-   Each one also sells a few global upgrades.
-3. **Busy, not idle-and-stare.** Active play beats waiting. You do best by juggling
-   several mini games at once.
-4. **Finite, but long.** Act I ends when the group finishes the Perfect Villa, after
-   a few weeks of play. Later acts can follow.
-5. **A group game.** When one person hits a milestone, the whole group gets a reward.
-   Friends who are online at the same time can boost each other.
+   currency, its own upgrades, and tiers that add new mechanics as it grows (for
+   example, the casino's VIP floor).
+2. **Everything connects.** Playing a mini game actively boosts the others. That is
+   the reward for juggling several at once. Each mini game also sells a few global
+   upgrades.
+3. **Busy, not idle-and-stare.** Offline progress starts at 1% for up to 10 minutes,
+   and upgrades raise it to 100% for 72 hours.
+4. **Finite, but long.** Act I ends when you finish your villa, after a few weeks of
+   play. Later acts can follow.
+5. **Single-player, social on the side.** Everyone has their own progression. Friends
+   can view each other's progress, send each other boosts while both are online, and
+   trigger buffs for the whole group through achievements.
 
-## Launch roster (4 of 16)
+## Launch roster (4 of 16), in unlock order
 
-| Friend  | Mini game              | Currency    | Colour |
-|---------|------------------------|-------------|--------|
-| Benel   | Battlestation (gaming) | Bits        | Cyan   |
-| Iftach  | Otaku Shop (anime)     | Sakura      | Pink   |
-| Skuchi  | Smoke & Chips Casino   | Chips       | Gold   |
-| Amit    | The Gallery (art)      | Inspiration | Violet |
+| # | Friend  | Mini game              | Currency    | Colour |
+|---|---------|------------------------|-------------|--------|
+| 1 | Iftach  | Otaku Shop (anime)     | Sakura      | Pink   |
+| 2 | Skuchi  | Smoke & Chips Casino   | Chips       | Gold   |
+| 3 | Benel   | Battlestation (gaming) | Bits        | Cyan   |
+| 4 | Amit    | The Gallery (art)      | Inspiration | Violet |
 
 The other 12 slots are reserved. The balance model already assumes there will be 16.
+
+## Stack
+
+- **Client:** TypeScript + Vite PWA. The game runs entirely on the client.
+- **Backend:** FastAPI + Supabase (Postgres, Google sign-in, Realtime). It only stores
+  saves, relays boosts and group buffs, and serves friend views.
