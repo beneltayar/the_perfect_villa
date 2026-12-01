@@ -42,8 +42,8 @@ anything in each other's game.
       └──────── cross-boosts (synergy matrix, §6) ──────────────────────┘
 ```
 
-- **Hub screen:** your villa, the friends panel, and a quick view of every unlocked
-  mini game (status, ready-to-collect alerts). One tap takes you into any mini game.
+- **Hub screen:** your villa, the **Hub Upgrades** (§8.1), the friends panel, and a
+  list of your unlocked mini games. One tap takes you into any of them.
 - **Mini games:** each is a full small idle game with its own screen.
 - **Villa Coins:** the global currency. Every mini game converts part of its output
   into Villa Coins, and some actions pay them out directly.
@@ -63,8 +63,7 @@ Everyone gets the same experience, in the same order:
 | 4 | **Amit: The Gallery** | After more progress |
 | 5+ | Future friends | Later, at progress gates that keep getting further apart |
 
-Unlocks come from progress milestones (Villa Coins earned, mini-game levels, villa
-rooms), not from time spent. Each new mini game gets a short in-context tutorial, and
+Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
 its arrival should feel like an event.
 
 ## 5. Each mini game (template)
@@ -173,35 +172,25 @@ balance contract (§8).
 There is no separate "play many games" multiplier, and boosts don't expire. The reward
 for juggling comes from the shape of the economy:
 
-- **One mini game alone slows down.** Inside a mini game, costs grow faster than the
-  income they buy. Roughly, **each ×2 of income makes prices ×4**. Push one game on
-  its own and it naturally grinds to a crawl.
+- **One mini game alone slows down.** Inside a mini game, prices grow faster than the
+  income they buy. For example, each ×2 of income might make prices ×4. Push one game
+  on its own and it naturally grinds down.
 - **The other mini games make up the gap.** Progress in the other mini games grants
-  **permanent** boosts to this one's income (exports, plus their global upgrades). If
-  you progress them all together, those boosts add almost all of the missing factor.
-  The game's own ×2 times about ×1.97 from the others gives about **×3.95 income
-  against ×4 prices**, so you barely slow down.
-- **So being busy is the strategy.** A balanced player who keeps every mini game
-  moving keeps near-full speed. A player who neglects mini games hits a wall in the
-  ones they focus on. Over time, the best move is always "go push the game that's
-  lagging behind".
+  **permanent** boosts to this one's income (exports, plus their global upgrades).
+  Progressing them together supplies most of the missing factor. In the example, the
+  other games add about ×1.97, so income grows ×3.95 against prices ×4 and the pace
+  barely drops. The numbers are only illustrative. Upgrades come in many sizes, so
+  real play will vary a lot.
+- **The rule that matters:** the boosts from other mini games are big enough that it's
+  worth switching to another mini game *before* the current one starts to feel slow.
+  That's the whole "stay busy" reward.
 - **Exports scale with the source's progress.** Each export is a permanent multiplier
   that grows with the source mini game's progress (generators, tiers, upgrades). It is
-  not a timed buff.
+  never a timed buff.
+- **No "game that's behind".** The game never tells you which mini game to play next.
+  How you rotate between them is up to you.
 - **Every mini game must export to at least 2** others and **import from at least 1**.
   The matrix is a data table, so new mini games plug straight in.
-
-**Balance target (per mini game, per ×2 of its own income):**
-
-```
-own income      ×2
-prices          ×4
-other games    ×~1.97  (only if they progressed proportionally)
-net            ≈ ×3.95 income vs ×4 prices  → near-constant pace
-```
-
-The simulator (§8) checks this: a balanced bot should keep a near-flat time per
-upgrade, and a bot that plays only one game should slow down sharply.
 
 | From \ To      | Otaku Shop       | Casino           | Battlestation     | Gallery          | Villa   |
 |----------------|------------------|------------------|-------------------|------------------|---------|
@@ -212,8 +201,6 @@ upgrade, and a bot that plays only one game should slow down sharply.
 
 ### "Always busy" in general
 
-- **Ready alerts:** the hub shows a badge on any mini game with something to collect,
-  finish or restart, and highlights the mini game that is lagging furthest behind.
 - **Short timers:** most actions finish within seconds to a few minutes. Long timers
   appear only on big milestone purchases.
 - **Short challenges:** "Win 3 ranked matches and restock 20 shelves in 10 minutes"
@@ -262,6 +249,43 @@ The game must stay balanced as mini games are added from 4 up to 16.
    - No one should finish in under about 10 days.
 
 Big numbers: use a big-number library (for example `break_infinity.js`) from day one.
+
+### 8.1 Hub Upgrades: the balance checkpoints
+
+Hub Upgrades are big, rare purchases made on the hub. They are the fixed points the
+rest of the balance is built around.
+
+- **Each Hub Upgrade multiplies all income by ×20.** This is the default and the main
+  balancing knob, and it can differ per Hub Upgrade.
+- **Each one unlocks new gameplay:** new tiers inside mini games, the next mini game,
+  new villa rooms, and so on.
+- **Proposal:** Hub Upgrades are the villa's main construction stages, and the last one
+  of Act I completes the Perfect Villa.
+
+**The "era" model.** Era *n* is the stretch between buying Hub Upgrade *n* and Hub
+Upgrade *n+1*.
+
+1. **Assumption:** when a player buys Hub Upgrade *n*, they also own (or quickly buy)
+   everything priced below it. After a ×20 jump in income, the older and cheaper
+   upgrades are easy to clean up.
+2. **Baseline:** that gives a known income at the start of each era:
+   `B(n) = B(n−1) × H(n) × E(n−1)`, where `H(n)` is the Hub Upgrade's multiplier
+   (×20) and `E(n−1)` is the product of every permanent multiplier available in the
+   previous era, from all mini games.
+3. **Pricing rule:** prices in era *n* are set relative to `B(n)`. Roughly, each era's
+   price curve is the previous era's curve scaled by the same jump
+   `S(n) = H(n) × E(n−1)`, with a length factor on top if later eras should run longer.
+   So every mini game gets a price jump in step with the income jump. The first
+   purchases of a new era take about as long as the first purchases of the last one.
+4. **Hub Upgrade price:** set from `B(n)` and the target length of era *n*, assuming
+   the player buys the era's content along the way.
+5. **Tuning:** to make an era faster or slower, change its `H(n)` or its length factor.
+   Nothing else needs to be re-derived, because everything inside an era is priced
+   relative to its baseline.
+
+**Pacing sketch for Act I (to be tuned in the simulator):** about 10–15 Hub Upgrades.
+The early eras last minutes (that's the tutorial and the first unlocks); the later
+eras last a day or more.
 
 ## 9. The social layer
 
