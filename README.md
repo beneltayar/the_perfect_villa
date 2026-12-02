@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), villa stages 1–2, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Backend: cloud saves, friend views, high-five boosts and group buffs (FastAPI + Supabase, with an in-memory dev mode).
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), villa stages 1–2, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
 
 ## Core ideas
 
@@ -42,8 +42,11 @@ The other 12 slots are reserved. The balance model already assumes there will be
 ## Stack
 
 - **Client:** TypeScript + Vite PWA. The game runs entirely on the client.
-- **Backend:** FastAPI + Supabase (Postgres, Google sign-in, Realtime). It only stores
-  saves, relays boosts and group buffs, and serves friend views.
+- **Backend:** Supabase only (Postgres, Google sign-in). No app server: the client calls
+  Postgres functions that store saves, relay boosts and group buffs, and serve friend views.
+  The rules live in [supabase/migrations](supabase/migrations) and are tested on PGlite
+  (`client/test/db.test.ts`).
+- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`.
 
 ## Running locally
 
@@ -55,5 +58,5 @@ npm test         # unit tests
 npm run sim      # headless balance simulator
 ```
 
-Online features (cloud saves, friends, boosts) need the backend: see [server/README.md](server/README.md).
-Without it the game runs fully offline.
+Online features (cloud saves, friends, boosts) need a Supabase project: see [DEPLOY.md](DEPLOY.md).
+Without one the game runs fully offline.

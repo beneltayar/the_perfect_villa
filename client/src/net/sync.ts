@@ -7,9 +7,8 @@ import { fmt } from '../engine/format';
 import { deserialize, serialize } from '../engine/save';
 import type { Buff, GameEvent, GameState } from '../engine/state';
 import { getState, refresh, replaceState, toast } from '../ui/store';
-import { api, ApiError } from './api';
-import { getAuth, initAuth, onAuthChange } from './auth';
-import { ONLINE_CONFIGURED } from './config';
+import { getAuth, getSupabase, initAuth, onAuthChange } from './auth';
+import { ONLINE_CONFIGURED, SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
 
 export interface FriendSummary {
   hubLevel?: number;
@@ -91,7 +90,7 @@ const isPristine = (s: GameState) => s.hubLevel === 0 && s.playTimeSec < 120;
 
 async function pullSave() {
   try {
-    const remote = await api<RemoteSave | null>('GET', '/me/save');
+    const remote = ((await rpc<RemoteSave[]>('get_save')) ?? [])[0] ?? null;
     const local = getState();
     if (!remote) {
       await pushSave();
@@ -120,13 +119,17 @@ export async function pushSave(keepalive = false): Promise<void> {
   const s = getState();
   const version = Date.now();
   try {
-    await api('PUT', '/me/save', { data: serialize(s), save_version: version }, { keepalive });
+    const ok = await rpc<boolean>('put_save', { p_data: serialize(s), p_version: version }, keepalive);
+    if (!ok) {
+      // The cloud has a newer save (another device): offer it instead of overwriting.
+      await pullSave();
+      return;
+    }
     s.cloud.lastSynced = version;
     social.lastSync = version;
     social.error = '';
   } catch (e) {
-    if (e instanceof ApiError && e.status === 409) await pullSave();
-    else fail(e);
+    fail(e);
   }
 }
 
@@ -176,12 +179,11 @@ export async function poll(): Promise<void> {
   if (!signedIn() || social.cloudOffer) return;
   try {
     const s = getState();
-    const [, friends, boosts, group] = await Promise.all([
-      api('PUT', '/me/summary', { summary: summary(s) }),
-      api<Friend[]>('GET', '/friends'),
-      api<BoostRow[]>('GET', '/me/boosts'),
-      api<GroupBuffRow[]>('GET', '/group-buffs'),
-    ]);
+    const { friends, boosts, group_buffs: group } = await rpc<{
+      friends: Friend[];
+      boosts: BoostRow[];
+      group_buffs: GroupBuffRow[];
+    }>('heartbeat', { p_summary: summary(s) });
     social.friends = friends;
     const buffs: Buff[] = [
       ...boosts.map((b) => ({
@@ -217,23 +219,48 @@ function announceNew(old: Buff[], next: Buff[]) {
 
 export async function sendBoost(friend: Friend): Promise<void> {
   try {
-    await api('POST', '/boosts', { to_user: friend.id });
+    await rpc('send_boost', { p_to: friend.id });
     toast(`🙌 High five sent to ${friend.name}!`);
     await poll();
   } catch (e) {
-    toast(e instanceof ApiError ? e.message : 'Could not send the boost');
+    toast(e instanceof RpcError ? e.message : 'Could not send the boost');
   }
 }
 
 /** Tell the group about an achievement; the server decides whether it fires a buff. */
 export function fireAchievement(id: string): void {
   if (!signedIn()) return;
-  api('POST', '/group-buffs', { achievement_id: id })
+  rpc('fire_group_buff', { p_achievement: id })
     .then(() => poll())
     .catch(() => undefined);
 }
 
 function fail(e: unknown) {
-  social.error = e instanceof ApiError ? `${e.status}: ${e.message}` : 'Server unreachable';
+  social.error = e instanceof RpcError ? e.message : 'Server unreachable';
   refresh();
+}
+
+// ---------- transport ----------
+
+export class RpcError extends Error {}
+
+/**
+ * Call a Postgres function through Supabase's REST endpoint. Plain fetch (not supabase-js)
+ * so the last save on pagehide can use `keepalive` and still arrive after the tab closes.
+ */
+async function rpc<T = unknown>(fn: string, args: Record<string, unknown> = {}, keepalive = false): Promise<T> {
+  const token = getAuth().token;
+  if (!token || !getSupabase()) throw new RpcError('Not signed in');
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
+    body: JSON.stringify(args),
+    keepalive,
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const msg: string = body?.message ?? res.statusText;
+    throw new RpcError(msg === 'Not in the group' ? `${getAuth().email} isn't on the group list yet` : msg);
+  }
+  return body as T;
 }

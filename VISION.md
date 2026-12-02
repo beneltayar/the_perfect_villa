@@ -332,7 +332,7 @@ Progression is fully personal. The social layer has two parts, **viewing** and
 - The full game state runs and lives **on the client**. It saves locally all the time
   (IndexedDB) and pushes to the server on save/exit and every so often.
 
-### Backend: Python (FastAPI) + Supabase
+### Backend: Supabase only
 
 The backend doesn't run the game and doesn't hold currencies authoritatively. It has
 three jobs:
@@ -348,18 +348,17 @@ three jobs:
 
 Stack:
 
-- **Supabase:** Postgres, **Auth with Google sign-in**, and Realtime where it helps
-  (presence and boost notifications).
-- **FastAPI:** a thin API for saves, boosts, group buffs and friend summaries. It checks
-  the Supabase JWT on each request and talks to Postgres.
+- **Supabase:** Postgres and **Auth with Google sign-in**. There's no app server: the
+  client calls a few Postgres functions (`SECURITY DEFINER`, behind row-level security)
+  that hold the rules for saves, boosts, group buffs and friend summaries. An
+  `allowed_emails` table keeps it to the group. (We started with FastAPI; it was dropped
+  because a free container host sleeps when idle and Supabase covers every job.)
 - Light anti-cheat only (it's a friend group): rate-limit boosts, sanity-check
   summaries.
 
 ### Hosting
 
-A static host for the client (for example GitHub Pages, Vercel or Netlify), a small
-container host for FastAPI (for example Fly.io or Render), and Supabase's hosted
-project.
+GitHub Pages for the client and Supabase's hosted project. Nothing else.
 
 ## 12. Open questions
 
@@ -370,7 +369,7 @@ project.
 
 ## 13. First milestones
 
-1. Project scaffold (client + FastAPI + Supabase), game loop, local saves, a hub.
+1. Project scaffold (client + Supabase), game loop, local saves, a hub.
 2. Otaku Shop tiers 1–2 plus the tutorial (proves out the template and onboarding).
 3. Casino, then Battlestation, then Gallery, each with its first tiers, plus the
    synergy matrix.

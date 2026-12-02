@@ -2,8 +2,8 @@ import { useState } from 'preact/hooks';
 import { ROSTER } from '../content/roster';
 import { fmtDuration } from '../engine/format';
 import { buffMult } from '../engine/multipliers';
-import { getAuth, signInDev, signInWithGoogle, signOut } from '../net/auth';
-import { DEV_AUTH, GOOGLE_CONFIGURED, ONLINE_CONFIGURED } from '../net/config';
+import { getAuth, signInWithGoogle, signOut } from '../net/auth';
+import { ONLINE_CONFIGURED } from '../net/config';
 import { sendBoost, social, type Friend } from '../net/sync';
 import { useGame } from './store';
 
@@ -33,29 +33,12 @@ export function FriendsView() {
 }
 
 function SignIn() {
-  const [name, setName] = useState('');
   return (
     <div class="card">
       <p>Sign in to back up your progress, see your friends' villas and high-five them for boosts.</p>
-      {GOOGLE_CONFIGURED && (
-        <button class="btn primary wide" onClick={() => void signInWithGoogle()}>
-          Sign in with Google
-        </button>
-      )}
-      {DEV_AUTH && (
-        <form
-          class="row gap"
-          onSubmit={(e) => {
-            e.preventDefault();
-            signInDev(name);
-          }}
-        >
-          <input class="input" placeholder="Dev name" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
-          <button class="btn" type="submit">
-            Dev sign-in
-          </button>
-        </form>
-      )}
+      <button class="btn primary wide" onClick={() => void signInWithGoogle()}>
+        Sign in with Google
+      </button>
     </div>
   );
 }

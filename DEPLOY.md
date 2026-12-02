@@ -1,18 +1,23 @@
 # Going online
 
 The game is at **https://beneltayar.github.io/the_perfect_villa/** (GitHub Pages, deployed by
-`.github/workflows/pages.yml`). Without the setup below it runs offline-only. Online play needs
-three free things: a Supabase project (database + Google sign-in), a Google OAuth client, and the
-API on Render (`render.yaml`).
+`.github/workflows/pages.yml`). Without the setup below it runs offline-only. Online play needs a
+Supabase project (database + Google sign-in) and a Google OAuth client. There's no app server.
 
 ## 1. Supabase project
 
 1. https://supabase.com → New project. Pick a region near the group. Keep **Data API** enabled.
-2. **SQL Editor** → paste `supabase/migrations/20261202000000_init.sql` → Run.
-3. Note from **Project Settings → API Keys**:
-   - Project URL (`https://<ref>.supabase.co`)
-   - The **anon / publishable** key (public, goes in the client)
-   - The **service_role** key from the *Legacy API keys* tab (secret, goes only on Render)
+2. Schema: the Supabase GitHub integration applies `supabase/migrations/` on every push to `main`
+   (check **Integrations → GitHub** for the run log). Without it, run each migration file in the SQL editor, oldest first.
+3. Still in the SQL editor, add the group (lowercase Gmail addresses):
+   ```sql
+   insert into public.allowed_emails (email) values
+     ('you@gmail.com'), ('friend@gmail.com');
+   ```
+   Add more later the same way. Anyone else can sign in but can't do anything.
+4. **Authentication → Sign In / Providers → Email**: turn it off (only Google is used).
+5. Note from **Project Settings → API Keys**: the Project URL (`https://<ref>.supabase.co`) and
+   the **anon / publishable** key. Both are public by design; the database rules protect the data.
 
 ## 2. Google sign-in
 
@@ -26,27 +31,20 @@ API on Render (`render.yaml`).
    - Site URL: `https://beneltayar.github.io/the_perfect_villa/`
    - Redirect URLs: `https://beneltayar.github.io/the_perfect_villa/**` and `http://localhost:5173/**`
 
-## 3. API on Render
+## 3. Point the client at it
 
-1. https://render.com → sign in with GitHub → **New → Blueprint** → pick `the_perfect_villa`.
-2. Fill in when asked:
-   - `SUPABASE_URL`: the project URL
-   - `SUPABASE_SERVICE_ROLE_KEY`: the legacy service_role key
-   - `ALLOWED_EMAILS`: the group's Gmail addresses, comma-separated
-3. When it's live, open `https://<service>.onrender.com/health`; it should return `{"status": "ok", "dev_mode": false}`.
-
-The free plan sleeps after ~15 minutes idle; the first request after that takes ~30–60 s.
-The game keeps working meanwhile and syncs once the API wakes up.
-
-## 4. Point the client at it
-
-Set three repository variables (Settings → Secrets and variables → Actions → **Variables**), or:
+Set two repository variables (Settings → Secrets and variables → Actions → **Variables**), or:
 
 ```powershell
-gh variable set VITE_API_URL --body "https://<service>.onrender.com"
 gh variable set VITE_SUPABASE_URL --body "https://<ref>.supabase.co"
 gh variable set VITE_SUPABASE_ANON_KEY --body "<anon key>"
 gh workflow run pages.yml
 ```
 
-After the deploy, the Friends tab shows **Sign in with Google**.
+After the deploy, the Friends tab shows **Sign in with Google**. For local dev, put the same two
+values in `client/.env.local`.
+
+## Changing the database later
+
+Add a new file under `supabase/migrations/` (never edit one that has shipped) and push to `main`;
+the GitHub integration applies it. Tuning knobs for boosts are in the `public.rules` table.
