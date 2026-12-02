@@ -3,7 +3,7 @@ import { CURRENCIES, ROSTER, gameOfCurrency, type CurrencyId } from '../content/
 import { D } from '../engine/decimal';
 import { fmt, fmtDuration, fmtPct } from '../engine/format';
 import { blockedCurrencies, buyStage, canBuyStage, nextStage } from '../engine/hub';
-import { buffMult, globalIncomeMult, hubMult, importMult, offlineCapSec, offlineEff, villaRateMult } from '../engine/multipliers';
+import { buffMult, globalIncomeMult, hubMult, importMult, offlineCapSec, offlineEff, signInVillaMult, villaRateMult } from '../engine/multipliers';
 import { getModules } from '../minigames/registry';
 import { metaOf } from '../content/roster';
 import { clearLocal, exportSave, importSave } from '../engine/save';
@@ -107,6 +107,12 @@ export function HubView() {
           <span>Villa Coin conversion</span>
           <b>×{villaRateMult(s).toFixed(2)}</b>
         </div>
+        {signInVillaMult() > 1 && (
+          <div>
+            <span>Signed-in bonus (included above)</span>
+            <b>×{signInVillaMult()}</b>
+          </div>
+        )}
         <div>
           <span>Offline efficiency</span>
           <b>{fmtPct(offlineEff(s))}</b>

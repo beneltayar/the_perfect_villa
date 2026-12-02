@@ -36,6 +36,9 @@ function SignIn() {
   return (
     <div class="card">
       <p>Sign in to back up your progress, see your friends' villas and high-five them for boosts.</p>
+      <p class="small">
+        🪙 Signed-in players earn <b>×1.2 Villa Coins</b>.
+      </p>
       <button class="btn primary wide" onClick={() => void signInWithGoogle()}>
         Sign in with Google
       </button>

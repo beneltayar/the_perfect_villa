@@ -1,7 +1,7 @@
 import type { MinigameId } from '../content/roster';
 import { ALL_GLOBALS } from '../content/globals';
 import { HUB_STAGES } from '../content/hubStages';
-import { FRIEND_BOOST_CAP, OFFLINE } from '../content/balance';
+import { FRIEND_BOOST_CAP, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
 import { getModules } from '../minigames/registry';
 import type { GameState } from './state';
 import { globalLevel } from './globals';
@@ -47,8 +47,15 @@ export function incomeMult(s: GameState, game: MinigameId): number {
   return hubMult(s) * globalIncomeMult(s) * importMult(s, game) * buffMult(s);
 }
 
+/** Set by the sync layer; not saved, so it only applies while signed in on this device. */
+let signedIn = false;
+export const setSignedIn = (v: boolean): void => {
+  signedIn = v;
+};
+export const signInVillaMult = (): number => (signedIn ? SIGNED_IN_VILLA_MULT : 1);
+
 export function villaRateMult(s: GameState): number {
-  let m = 1;
+  let m = signInVillaMult();
   for (const g of ALL_GLOBALS) {
     if (g.effect.kind === 'villaRate') m *= g.effect.mult ** globalLevel(s, g.id);
   }

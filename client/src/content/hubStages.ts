@@ -20,7 +20,7 @@ export interface HubStage {
   unlockText: string;
 }
 
-// Stage costs are tuned with `npm run sim` (target: stage 1 ≈ 2–3 min, stage 2 ≈ 25 min
+// Stage costs are tuned with `npm run sim` (target: stage 1 ≈ 5 min active / 10 min semi-idle, stage 2 ≈ 30 min
 // of active play). Stages 3+ are placeholders until their mini games exist.
 export const HUB_STAGES: HubStage[] = [
   {
@@ -28,7 +28,7 @@ export const HUB_STAGES: HubStage[] = [
     name: 'Clear the Lot',
     icon: '🚜',
     desc: 'Bulldoze the weeds. Every villa starts with dirt.',
-    cost: { villa: 400, sakura: 4000 },
+    cost: { villa: 30000, sakura: 100000 },
     mult: 20,
     unlockGames: ['casino'],
     unlockTiers: { otaku: 2 },

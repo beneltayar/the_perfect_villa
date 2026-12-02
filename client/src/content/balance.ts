@@ -10,6 +10,9 @@ export const OFFLINE_THRESHOLD_SEC = 3;
 /** Fraction of every mini-game income that also becomes Villa Coins. */
 export const VILLA_RATE = 0.05;
 
+/** Signing in (cloud saves, friends) multiplies Villa Coin income. */
+export const SIGNED_IN_VILLA_MULT = 1.2;
+
 /** Offline progress: 1% for 10 min at the start, up to 100% for 72h (VISION §7). */
 export const OFFLINE = {
   baseEff: 0.01,
