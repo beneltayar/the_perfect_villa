@@ -22,17 +22,21 @@ export const OFFLINE = {
 };
 
 /**
- * Global upgrade cost: base × (g0 + γ·N)^level, where N = number of mini games.
- * Each added mini game makes every global upgrade ramp more steeply (VISION §8).
+ * Global upgrade cost: base × growth^level.
+ *
+ * Power upgrades ("all income ×1.5") feed back into themselves: with N mini games each selling
+ * one, every ×growth of income buys N more levels. Keeping that loop below break-even needs
+ * growth to rise exponentially with N (a linear rule ran away once the third game opened), so:
+ * growth = 1.5^(N·STEEP_K). Utility upgrades (offline) don't feed back and stay gentle.
  */
-const CURVES: Record<CostCurveId, { g0: number; gamma: number }> = {
-  steep: { g0: 6, gamma: 1 }, // power upgrades
-  gentle: { g0: 3, gamma: 0.5 }, // utility upgrades (offline, etc.)
+const STEEP_K = Number((globalThis as { STEEP_K?: number }).STEEP_K ?? 2);
+const GROWTH: Record<CostCurveId, number> = {
+  steep: 1.5 ** (MINIGAME_COUNT * STEEP_K),
+  gentle: 3 + 0.5 * MINIGAME_COUNT,
 };
 
 export function globalCost(base: number, level: number, curve: CostCurveId): Decimal {
-  const c = CURVES[curve];
-  return D(base).mul(D(c.g0 + c.gamma * MINIGAME_COUNT).pow(level));
+  return D(base).mul(D(GROWTH[curve]).pow(level));
 }
 
 /**

@@ -54,7 +54,7 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'bits',
     icon: '🖥️',
     tagline: 'RGB adds FPS. Everyone knows this.',
-    playable: false,
+    playable: true,
   },
   {
     id: 'gallery',

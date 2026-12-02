@@ -69,6 +69,15 @@ export const TUTORIAL: TutStep[] = [
     done: () => false,
     ack: true,
   },
+  {
+    id: 'bs-floppy',
+    text: "Villa stage 2 opened Benel's Battlestation! Parts plug into the motherboard's coloured sockets. Buy a Floppy Drive and plug it into the yellow IDE socket.",
+    targets: ['nav-map', 'map-battlestation', 'bs-buy-floppy', 'bs-plug'],
+    view: 'battlestation',
+    done: (s) =>
+      s.games.battlestation.bench > 0 ||
+      s.games.battlestation.items.some((i) => i.placed && i.id !== 'breadboard' && i.id !== 'potato'),
+  },
 ];
 
 /** Dismiss an info step. */

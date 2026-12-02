@@ -10,6 +10,7 @@ import { advance } from '../engine/tick';
 export type ViewId = 'map' | 'hub' | 'friends' | MinigameId;
 export type OtakuTab = 'shelves' | 'upgrades' | 'global';
 export type CasinoTab = 'floor' | 'upgrades' | 'global';
+export type BsTab = 'build' | 'upgrades' | 'global';
 
 interface Toast {
   id: number;
@@ -21,15 +22,19 @@ export interface UiState {
   view: ViewId;
   otakuTab: OtakuTab;
   casinoTab: CasinoTab;
+  bsTab: BsTab;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
   /** Recently visited mini games, most recent first (quick-switch in the nav bar). */
   recent: MinigameId[];
+  /** Battlestation: the part in your hand (ghost on the workbench) and the selected placed part. */
+  bsHold: { uid: number; rot: number; x: number; y: number } | null;
+  bsSel: number;
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', offline: null, toasts: [], rates: {}, recent: ['otaku'] };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());

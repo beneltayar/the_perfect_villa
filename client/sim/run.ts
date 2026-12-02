@@ -8,7 +8,7 @@ import { advance } from '../src/engine/tick';
 import { buyStage, canBuyStage, nextStage } from '../src/engine/hub';
 import { HUB_STAGES } from '../src/content/hubStages';
 import { buyGlobal, globalCostOf, globalLevel, globalsFor, isMaxed } from '../src/engine/globals';
-import { importMult, incomeMult } from '../src/engine/multipliers';
+import { globalIncomeMult, importMult, incomeMult } from '../src/engine/multipliers';
 import { fmt, fmtDuration } from '../src/engine/format';
 import type { Decimal } from '../src/engine/decimal';
 import type { CurrencyId } from '../src/content/roster';
@@ -16,6 +16,9 @@ import { CATS, UPGRADES } from '../src/minigames/otaku/config';
 import * as otaku from '../src/minigames/otaku/logic';
 import { CASINO_UPGRADES, GENS } from '../src/minigames/casino/config';
 import * as casino from '../src/minigames/casino/logic';
+import { BS_UPGRADES, PARTS, partDef } from '../src/minigames/battlestation/config';
+import * as bs from '../src/minigames/battlestation/logic';
+import { DX, DY, opposite } from '../src/minigames/battlestation/shapes';
 
 interface Bot {
   name: string;
@@ -56,11 +59,19 @@ function options(s: GameState): Option[] {
         out.push({ label: `casino:upg:${u.id}`, cur: 'chips', cost: casino.upgradeCost(u.id, c.upg[u.id]), buy: () => casino.buyUpgrade(s, u.id) });
     }
   }
-  for (const game of ['otaku', 'casino'] as const) {
+  if (s.unlocked.includes('battlestation')) {
+    const b = s.games.battlestation;
+    if (!bs.benchMaxed(s)) out.push({ label: 'bs:bench', cur: 'bits', cost: bs.benchCost(s), buy: () => bs.buyBench(s) });
+    for (const u of BS_UPGRADES) {
+      if (u.tier <= bs.tierOf(s) && b.upg[u.id] < u.max)
+        out.push({ label: `bs:upg:${u.id}`, cur: 'bits', cost: bs.upgradeCost(s, u.id), buy: () => bs.buyUpgrade(s, u.id) });
+    }
+  }
+  for (const game of ['otaku', 'casino', 'battlestation'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
-        out.push({ label: `global:${g.id}`, cur: g.currency, cost: globalCostOf(g, globalLevel(s, g.id)), buy: () => buyGlobal(s, g.id) });
+        out.push({ label: `global:${g.id}`, cur: g.currency, cost: globalCostOf(g, globalLevel(s, g.id), s), buy: () => buyGlobal(s, g.id) });
     }
   }
   return out;
@@ -72,6 +83,57 @@ function playHand(s: GameState) {
   while (h.phase === 'player') {
     if (casino.handValue(h.player).total < 17) casino.hit(s);
     else casino.stand(s);
+  }
+}
+
+/** Board sockets a part would cover without plugging into (wasted). */
+function blocked(s: GameState, id: string, x: number, y: number, rot: number): number {
+  const L = bs.layout(s);
+  const sh = bs.shapeOf(id, rot);
+  const plugs = new Set(sh.ports.map((p) => `${p.x},${p.y},${p.d}`));
+  let n = 0;
+  for (const [cx, cy] of sh.cells) {
+    for (let d = 0; d < 4; d++) {
+      const bx = x + cx + DX[d];
+      const by = y + cy + DY[d];
+      if (L.sockets.has(`${bx},${by},${opposite(d as 0)}`) && !plugs.has(`${cx},${cy},${d}`)) n++;
+    }
+  }
+  return n;
+}
+
+/** Sell the whole rig and rebuild it greedily from the refunded budget (parts are fully refundable). */
+function rebuild(s: GameState): void {
+  const b = s.games.battlestation;
+  for (const it of [...b.items]) bs.sellItem(s, it.uid);
+  const { w, h } = bs.benchSize(s);
+  const boards = PARTS.filter((p) => p.kind === 'board' && bs.isUnlocked(s, p) && s.currencies.bits.gte(bs.priceOf(s, p))).sort((a, c) => c.power - a.power);
+  for (const bd of boards) {
+    const spot = bs.findSpot(s, bd.id, 0, w / 2 - bs.shapeOf(bd.id, 0).w / 2, h / 2 - bs.shapeOf(bd.id, 0).h / 2);
+    if (!spot) continue;
+    const it = bs.buyPart(s, bd.id)!;
+    bs.placeItem(s, it.uid, spot.x, spot.y, spot.rot);
+    break;
+  }
+  if (!bs.boardItem(s)) return;
+  for (let i = 0; i < 80; i++) {
+    const base = bs.rigPower(s);
+    let best: { id: string; x: number; y: number; rot: number; power: number; cost: number } | null = null;
+    for (const p of PARTS) {
+      if (p.kind === 'board' || !bs.isUnlocked(s, p) || s.currencies.bits.lt(bs.priceOf(s, p))) continue;
+      const spots = bs.validSpots(s, p.id);
+      if (!spots.length) continue;
+      const cands = p.kind === 'cooler' ? spots : [spots.sort((a, c) => blocked(s, p.id, a.x, a.y, a.rot) - blocked(s, p.id, c.x, c.y, c.rot))[0]];
+      for (const sp of cands) {
+        b.items.push({ uid: -1, id: p.id, paid: bs.priceOf(s, p), placed: true, ...sp });
+        const power = bs.rigPower(s);
+        b.items.pop();
+        if (!best || power > best.power * 1.0001 || (power >= best.power * 0.9999 && p.price < best.cost)) best = { id: p.id, ...sp, power, cost: p.price };
+      }
+    }
+    if (!best || best.power <= base * 1.001) break;
+    const it = bs.buyPart(s, best.id)!;
+    bs.placeItem(s, it.uid, best.x, best.y, best.rot);
   }
 }
 
@@ -87,6 +149,9 @@ function run(bot: Bot, maxSec: number) {
   const firsts = new Set<string>();
   const stamp = (msg: string) => log.push(`${fmtDuration(t).padStart(8)}  ${msg}`);
   otaku.restock(s, 'manga');
+  let nextRebuild = 0;
+  let rebuildBits = 0;
+  let lastModels = -1;
 
   while (t < maxSec) {
     if (bot.active && s.unlocked.includes('casino') && t >= nextHand) {
@@ -102,7 +167,7 @@ function run(bot: Bot, maxSec: number) {
       }
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
-        stamp(`HUB ${s.hubLevel}: ${st.name}  (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -121,6 +186,21 @@ function run(bot: Bot, maxSec: number) {
         }
       }
     }
+    // Rebuild the rig when there's meaningfully more to spend (or a new part model arrived).
+    if (s.unlocked.includes('battlestation') && t >= nextRebuild) {
+      const worth = s.games.battlestation.items.reduce((a, i) => a + i.paid.toNumber(), s.currencies.bits.toNumber());
+      if (worth > rebuildBits * 1.5) {
+        const models = PARTS.filter((p) => bs.isUnlocked(s, p)).length;
+        rebuild(s);
+        rebuildBits = worth;
+        const top = bs.placed(s).map((i) => partDef(i.id).name);
+        if (models !== lastModels) {
+          lastModels = models;
+          stamp(`rig: ${fmt(bs.bitsRate(s))} 💾/s · bench ${bs.benchSize(s).w}×${bs.benchSize(s).h} · ${top.join(', ')}`);
+        }
+      }
+      nextRebuild = t + Math.max(bot.checkEvery, 20);
+    }
     advance(s, dt);
     t += dt;
     if (t % 300 === 0) {
@@ -128,7 +208,7 @@ function run(bot: Bot, maxSec: number) {
       const need = st
         ? (Object.entries(st.cost) as [CurrencyId, number][]).map(([c, v]) => `${c} ${fmt(s.currencies[c])}/${fmt(v)}`).join(' ')
         : 'done';
-      stamp(`next stage: ${need} | imports otaku ×${importMult(s, 'otaku').toFixed(2)} casino ×${importMult(s, 'casino').toFixed(2)}`);
+      stamp(`next stage: ${need} | imports otaku ×${importMult(s, 'otaku').toFixed(2)} casino ×${importMult(s, 'casino').toFixed(2)}` + (s.unlocked.includes('battlestation') ? ` bs ×${fmt(incomeMult(s, 'battlestation'))} (glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))} bitsExp ${bs.exportMult(s).toFixed(1)}) rig ${fmt(bs.rigPower(s))}` : ''));
     }
   }
   return { s, log };
@@ -150,6 +230,6 @@ for (const bot of bots) {
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench}`,
   );
 }

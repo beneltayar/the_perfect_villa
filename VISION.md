@@ -130,20 +130,33 @@ Every mini game follows the same contract so we can add new ones quickly:
 
 ### 5.3 Benel: Battlestation (gaming) · **Bits** · cyan · *unlocks 3rd*
 
-- **Generators:** PC parts (GPU, CPU, RAM, monitors).
-- **Active:** *Ranked Match*. A short tap or reaction challenge, about 20 seconds long.
-  Winning pays a burst of Bits and raises your rank. Each rank tier multiplies output.
+A PC-building puzzle instead of a generator list.
+
+- **Workbench:** a grid that starts at 3×3 and is bought up to 16×16 with Bits.
+- **Motherboard:** one per rig. Its edges carry coloured sockets: CPU, RAM, PCIe, IDE,
+  M.2 and fan headers. Later boards have funky shapes, holes (a hole ringed by four CPU
+  sockets fits the 4-plug *Monolith*), corner tabs and CPU+fan pockets.
+- **Parts:** polyomino shapes with plugs. A part fits only where *every* plug sits on a
+  matching socket, so a 2×2 CPU with two plugs needs two CPU sockets side by side, which
+  could instead hold two 1×1 CPUs. PCIe is shared by GPUs, FPGAs and network cards.
+- **Output:** compute × (1 + memory) × (1 + graphics) × (1 + storage) × FPGAs × bus speed,
+  so a balanced rig beats a lopsided one. Network cards amplify the Battlestation's
+  exports to the other mini games.
+- **Economy:** parts are fully refunded when sold, so rebuilding is free; the bench,
+  upgrades and globals are the real sinks. New parts arrive as lifetime Bits grow.
+  Prices are in units of the rig's income when the game opened, because by then the
+  other games' exports already multiply it enormously.
 - **Tiers:**
-  1. *Bedroom Setup:* PC parts and ranked matches.
-  2. *Overclocking:* push parts for more output while managing heat; if you push too
-     hard, you throttle.
-  3. *Streaming:* a viewer count, chat events to react to, and sponsors to pick.
-  4. *Pro Team:* recruit players with stats, set lineups, play in leagues.
-  5. *LAN Tournaments:* bracket events with a big payout for whoever wins.
-- **Global upgrades:** *Overclock Everything*, which speeds up every mini game's
-  production cycles.
-- **Exports:** streams advertise the other mini games (more customers at the Otaku Shop
-  and Casino, more visitors at the Gallery).
+  1. *Garage Build:* 4 motherboards, CPUs, RAM, GPUs, drives, FPGA, LAN card.
+  2. *Overclocking (villa stage 3):* fans and coolers on fan headers multiply the CPUs and
+     GPUs they touch, so placement matters beyond the sockets. Server Blade, Mainframe
+     Backplane and the 14×14 Quantum Lattice.
+  3. Ideas for later: *Streaming* (viewers, sponsors), *LAN Tournaments*.
+- **Upgrades:** BIOS Overclock (compute), RGB Lighting (bonus per distinct part model),
+  Thermal Paste (cooler strength).
+- **Global upgrades:** Mechanical Keyboard (all income), Crypto Miner (Villa Coins),
+  Wake-on-LAN (offline efficiency), UPS Battery (offline time).
+- **Exports:** Benel's rig runs everyone's spreadsheets: Otaku Shop, Casino, Gallery.
 
 ### 5.4 Amit: The Gallery (art) · **Inspiration** · violet · *unlocks 4th*
 
@@ -232,9 +245,11 @@ The game must stay balanced as mini games are added from 4 up to 16.
    together aim at a fixed total power curve. With N mini games, each one's global
    upgrades are worth about 1/N of that budget, so adding games doesn't stack into a
    runaway.
-2. **Price scaling grows with N.** Cost of the k-th level of a global upgrade:
-   `cost = base × (g₀ + γ·N)^k`. Adding a mini game makes every global upgrade
-   ramp more steeply, as intended.
+2. **Price scaling grows with N, exponentially.** Cost of the k-th level of a power
+   global ("all income ×1.5"): `cost = base × 1.5^(N·K)^k` (K = 2). Each game sells one, so
+   every ×growth of income buys N more ×1.5s; growth must rise exponentially with N to keep
+   that loop below break-even. (The first rule, `(g₀ + γ·N)^k`, ran away as soon as the
+   third mini game opened.) Utility globals (offline) don't feed back and stay gentle.
 3. **The cross-boost factor is split across exporters.** The ×~1.97 that the other
    mini games give per step (§6) is divided among them. With N mini games each
    contributes about the (N−1)-th root of it, so adding mini games adds *sources*

@@ -153,7 +153,7 @@ function Boosts() {
                 {target.icon} <b>{target.friend}</b> gets ×{fmt(importMult(s, target.id))}
               </span>
               <span class="muted small">
-                {sources.length ? sources.map((x) => `${x.meta.icon} ×${x.mult.toFixed(2)}`).join(' · ') : 'nothing yet'}
+                {sources.length ? sources.map((x) => `${x.meta.icon} ×${x.mult < 100 ? x.mult.toFixed(2) : fmt(x.mult)}`).join(' · ') : 'nothing yet'}
               </span>
             </div>
           );

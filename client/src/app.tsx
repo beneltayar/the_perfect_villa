@@ -1,6 +1,7 @@
 import type { MinigameId } from './content/roster';
 import { OtakuView } from './minigames/otaku/OtakuView';
 import { CasinoView } from './minigames/casino/CasinoView';
+import { BattlestationView } from './minigames/battlestation/BattlestationView';
 import { ComingSoonView } from './ui/ComingSoonView';
 import { FriendsView } from './ui/FriendsView';
 import { HubView } from './ui/HubView';
@@ -18,6 +19,7 @@ function CurrentView() {
   if (v === 'friends') return <FriendsView />;
   if (v === 'otaku' && s.unlocked.includes('otaku')) return <OtakuView />;
   if (v === 'casino' && s.unlocked.includes('casino')) return <CasinoView />;
+  if (v === 'battlestation' && s.unlocked.includes('battlestation')) return <BattlestationView />;
   return <ComingSoonView id={v as MinigameId} />;
 }
 
