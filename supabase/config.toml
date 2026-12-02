@@ -1,0 +1,2 @@
+# Supabase CLI / GitHub integration config. Migrations live in ./migrations.
+project_id = "the_perfect_villa"
