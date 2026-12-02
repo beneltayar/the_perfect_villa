@@ -1,0 +1,25 @@
+# Render blueprint for the Perfect Villa API (the client is on GitHub Pages).
+# Render → New → Blueprint → pick this repo. It asks for the `sync: false` values.
+services:
+  - type: web
+    name: perfect-villa-api
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths: ['server/**']
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.12.8'
+      - key: CORS_ORIGINS
+        value: https://beneltayar.github.io
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false

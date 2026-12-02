@@ -24,6 +24,8 @@ Tests: `.venv\Scripts\python -m pytest`
 
 ## Production setup
 
+Step-by-step hosting guide (Supabase, Google, Render, GitHub Pages): [../DEPLOY.md](../DEPLOY.md).
+
 1. Create a Supabase project.
 2. Auth → Providers → **Google**: enable it with a Google OAuth client
    (Google Cloud Console → Credentials → OAuth client ID, type "Web application",
