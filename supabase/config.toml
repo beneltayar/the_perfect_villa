@@ -1,2 +1,2 @@
-# Supabase CLI / GitHub integration config. Migrations live in ./migrations.
+# Supabase CLI / GitHub integration config. Migrations in ./migrations are applied on push to main.
 project_id = "the_perfect_villa"
