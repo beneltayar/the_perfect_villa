@@ -1708,7 +1708,7 @@ main {
   border-radius: 2px;
   background: #a3e635;
 }
-.boost,
+.tile-boost,
 .gain {
   position: absolute;
   left: 2px;
@@ -1945,7 +1945,7 @@ main {
   position: relative;
   margin-bottom: 8px;
 }
-.lounge {
+.bar-floor {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 96px));
   justify-content: center;

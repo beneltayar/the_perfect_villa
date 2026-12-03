@@ -231,7 +231,7 @@ function BarTab() {
       </div>
       <div class="muted small pad">{picked ? `Pick a couch for them. A ${picked.color < 0 ? 'VIP couch' : `${COLORS[picked.color].name.toLowerCase()} couch`} pays ×${picked.color < 0 ? MATCH_MULT * VIP_MULT : MATCH_MULT}.` : 'Tap someone at the door, then a couch.'}</div>
       <div class="lounge-wrap">
-        <div class="lounge">
+        <div class="bar-floor">
           <SchneiderCouch />
           {seatIds(s).map((id) => {
             const c = occupant(s, id);

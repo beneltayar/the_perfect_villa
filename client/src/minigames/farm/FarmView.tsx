@@ -425,7 +425,7 @@ function Field() {
               )}
               {ripe && <span class="ripe-spark">✦</span>}
               {thirsty && <span class="thirst">💧</span>}
-              {t.crop && boost > 1.01 && <span class="boost">×{boost < 10 ? boost.toFixed(1) : fmt(boost)}</span>}
+              {t.crop && boost > 1.01 && <span class="tile-boost">×{boost < 10 ? boost.toFixed(1) : fmt(boost)}</span>}
               {gain !== undefined && gain > 1.005 && (
                 <span class={'gain' + (isBest(previews, gain) ? ' best' : '')}>+{gain >= 11 ? fmt((gain - 1) * 100) : Math.round((gain - 1) * 100)}%</span>
               )}
