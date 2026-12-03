@@ -1,5 +1,5 @@
 import type { MinigameId } from '../content/roster';
-import { buyGlobal, globalCostOf, globalLevel, globalsFor, isMaxed, maxLevelOf } from '../engine/globals';
+import { buyGlobal, globalCostOf, globalLevel, globalsFor, isMaxed } from '../engine/globals';
 import { BuyButton } from './common';
 import { act, useGame } from './store';
 
@@ -13,7 +13,6 @@ export function GlobalTab({ game, blurb }: { game: MinigameId; blurb: string }) 
         const level = globalLevel(s, g.id);
         const maxed = isMaxed(s, g);
         const cost = globalCostOf(g, level);
-        const max = maxLevelOf(s, g);
         return (
           <div class="card upgrade global" key={g.id}>
             <div class="card-head">
@@ -23,15 +22,14 @@ export function GlobalTab({ game, blurb }: { game: MinigameId; blurb: string }) 
                   {g.name}{' '}
                   <span class="count">
                     Lv {level}
-                    {max !== undefined ? `/${max}` : ''}
+                    {g.maxLevel !== undefined ? `/${g.maxLevel}` : ''}
                   </span>
                 </div>
                 <div class="muted small">{g.desc}</div>
-                {g.maxLevelPerStage && <div class="muted small">Max level +{g.maxLevelPerStage} with every villa stage.</div>}
               </div>
             </div>
             {maxed ? (
-              <div class="maxed">{g.maxLevelPerStage ? 'MAX for now · build the next villa stage' : 'MAX'}</div>
+              <div class="maxed">MAX</div>
             ) : (
               <BuyButton
                 s={s}

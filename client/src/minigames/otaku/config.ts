@@ -122,7 +122,6 @@ export const OTAKU_GLOBALS: GlobalUpgradeDef[] = [
     base: 1500,
     curve: 'steep',
     maxLevel: 20,
-    maxLevelPerStage: 10,
     tier: 1,
     effect: { kind: 'incomeAll', mult: 1.5 },
   },

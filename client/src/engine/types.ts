@@ -21,8 +21,6 @@ export interface GlobalUpgradeDef {
   base: number;
   curve: CostCurveId;
   maxLevel?: number;
-  /** The cap rises by this much with every villa stage built. */
-  maxLevelPerStage?: number;
   /** Mini-game tier required before it shows up. */
   tier: number;
   effect: GlobalEffect;

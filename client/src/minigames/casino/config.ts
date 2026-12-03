@@ -96,7 +96,6 @@ export const CASINO_GLOBALS: GlobalUpgradeDef[] = [
     base: 3e4,
     curve: 'steep',
     maxLevel: 20,
-    maxLevelPerStage: 10,
     tier: 1,
     effect: { kind: 'incomeAll', mult: 1.5 },
   },

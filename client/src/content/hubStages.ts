@@ -20,8 +20,8 @@ export interface HubStage {
   unlockText: string;
 }
 
-// Stage costs are tuned with `npm run sim` (target: stage 1 ≈ 5 min active / 10 min semi-idle, stage 2 ≈ 30 min
-// of active play). Stages 3+ are placeholders until their mini games exist.
+// Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
+// stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -54,7 +54,7 @@ export const HUB_STAGES: HubStage[] = [
     name: 'Raise the Walls',
     icon: '🏗️',
     desc: 'Load-bearing walls, hopefully.',
-    cost: { villa: 2e32, sakura: 3e28, chips: 1e28, bits: 5e23 },
+    cost: { villa: 2e29, sakura: 2e25, chips: 3e25, bits: 3e22 },
     mult: 20,
     unlockGames: ['influencer'],
     unlockTiers: { battlestation: 2 },
@@ -67,7 +67,7 @@ export const HUB_STAGES: HubStage[] = [
     name: 'Put on a Roof',
     icon: '🏠',
     desc: 'Finally, shelter from the rain.',
-    cost: { villa: 3e58, sakura: 5e50, chips: 3e49, bits: 7e49, followers: 2e54 },
+    cost: { villa: 5e35, sakura: 1e30, chips: 2e31, bits: 3e29, followers: 1e28 },
     mult: 20,
     unlockGames: ['gallery'],
     unlockTiers: { influencer: 2 },

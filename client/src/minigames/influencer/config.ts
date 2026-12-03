@@ -5,7 +5,7 @@ import type { GlobalUpgradeDef } from '../../engine/types';
  * output-1 celeb for a typical player when the hub opens (villa stage 3). Fixed, so a player
  * who arrives stronger simply signs the big names sooner.
  */
-export const FOLLOWER_UNIT = 3e21;
+export const FOLLOWER_UNIT = 3e19;
 
 export type NicheId = 'fitness' | 'food' | 'gaming' | 'fashion' | 'music' | 'pets';
 
@@ -68,8 +68,8 @@ const TIER2: Row[] = [
 
 const celeb = (r: Row, i: number, tier: number): CelebDef => {
   const [id, name, icon, niche, fame, flavor] = r;
-  // Steep while the hub is new (other games' boosts pour in), gentler once they settle.
-  const levelCost = 10 * 1e4 ** Math.min(i, 6) * 100 ** Math.max(0, i - 6);
+  // Each name costs ×100 more and earns ×10 more: levels on the last star pay for the next one.
+  const levelCost = 10 * 100 ** i;
   return {
     id,
     name,
@@ -93,14 +93,14 @@ export const celebDef = (id: string): CelebDef => CELEBS.find((c) => c.id === id
 /** Seats you start with, and the price (in units) of each one after that, by tier. */
 export const START_SEATS = 2;
 export const SEAT_COSTS: { cost: number; tier: number }[] = [
+  { cost: 1e5, tier: 1 },
   { cost: 1e9, tier: 1 },
-  { cost: 1e17, tier: 1 },
-  { cost: 1e27, tier: 1 },
-  { cost: 1e33, tier: 1 },
-  { cost: 1e38, tier: 2 },
-  { cost: 1e40, tier: 2 },
-  { cost: 1e42, tier: 2 },
-  { cost: 1e44, tier: 2 },
+  { cost: 1e15, tier: 1 },
+  { cost: 1e21, tier: 1 },
+  { cost: 1e26, tier: 2 },
+  { cost: 1e28, tier: 2 },
+  { cost: 1e30, tier: 2 },
+  { cost: 1e32, tier: 2 },
 ];
 
 /** A celeb earns ×(1 + SYNERGY) for every other seated celeb in the same niche ("collabs"). */
@@ -138,8 +138,8 @@ export const IRIT_UPGRADES: InflUpgDef[] = [
   { id: 'hashtags', name: 'Hashtag Game', icon: '#️⃣', desc: 'Trending bonus +1× per level.', base: 1e6, growth: 1e4, max: 5, tier: 1 },
   { id: 'collab', name: 'Collab Network', icon: '🤝', desc: 'Same-niche collab bonus +10% per partner, per level.', base: 1e8, growth: 1000, max: 8, tier: 1 },
   { id: 'presence', name: 'Stage Presence', icon: '🎙️', desc: 'Going live earns +1× per level.', base: 1e10, growth: 1e4, max: 5, tier: 1 },
-  { id: 'bluecheck', name: 'Blue Check', icon: '✔️', desc: 'Verified. Every celeb earns ×2 per level.', base: 1e38, growth: 1000, max: 10, tier: 2 },
-  { id: 'manager', name: 'Talent Manager', icon: '🧑‍💼', desc: 'Re-seats your best lineup by herself whenever the trend changes.', base: 1e37, growth: 1, max: 1, tier: 2 },
+  { id: 'bluecheck', name: 'Blue Check', icon: '✔️', desc: 'Verified. Every celeb earns ×2 per level.', base: 1e26, growth: 1000, max: 10, tier: 2 },
+  { id: 'manager', name: 'Talent Manager', icon: '🧑‍💼', desc: 'Re-seats your best lineup by herself whenever the trend changes.', base: 1e25, growth: 1, max: 1, tier: 2 },
 ];
 
 export const TIER_NAMES: Record<number, string> = {
