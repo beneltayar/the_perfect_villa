@@ -248,6 +248,7 @@ function BarTab() {
                 onClick={() => tapSeat(id)}
               >
                 <span class="couch-back" />
+                {isVipSeat(id) && <span class="couch-vip">VIP</span>}
                 {c ? (
                   <span class={'sitter' + (sh ? ' shake' : '')} key={sh}>
                     <span class="sitter-face">{c.phase === 'smoke' ? '😌' : face(c)}</span>

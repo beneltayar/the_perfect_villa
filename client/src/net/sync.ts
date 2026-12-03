@@ -4,7 +4,7 @@
  */
 import { HUB_STAGES } from '../content/hubStages';
 import { fmt } from '../engine/format';
-import { deserialize, serialize } from '../engine/save';
+import { deserialize, saveLocal, serialize } from '../engine/save';
 import type { Buff, GameEvent, GameState } from '../engine/state';
 import { getState, refresh, replaceState, toast } from '../ui/store';
 import { setSignedIn } from '../engine/multipliers';
@@ -88,6 +88,9 @@ function stopLoopTimerOnly() {
 
 // ---------- saves ----------
 
+/** The cloud copy is this same save (same start time) and hasn't been played further than this device. */
+const sameSaveNotAhead = (cloud: GameState, local: GameState) => cloud.createdAt === local.createdAt && cloud.playTimeSec <= local.playTimeSec + 1;
+
 /** A fresh device with barely any progress just takes the cloud save. */
 const isPristine = (s: GameState) => s.hubLevel === 0 && s.playTimeSec < 120;
 
@@ -105,6 +108,11 @@ async function pullSave() {
     }
     const state = deserialize(remote.data);
     state.cloud.lastSynced = remote.save_version;
+    if (sameSaveNotAhead(state, local)) {
+      // Our own earlier upload (e.g. the last one before the tab closed): this device is at least as far along.
+      await pushSave();
+      return;
+    }
     if (isPristine(local)) {
       replaceState(state);
       toast('☁️ Loaded your cloud save');
@@ -121,14 +129,19 @@ export async function pushSave(keepalive = false): Promise<void> {
   if (!signedIn() || social.cloudOffer) return;
   const s = getState();
   const version = Date.now();
+  // Remember the upload before sending it: the last one goes out as the tab closes, and the
+  // answer never arrives. Otherwise the next launch mistakes it for another device's save.
+  const before = s.cloud.lastSynced;
+  s.cloud.lastSynced = version;
+  saveLocal(s);
   try {
     const ok = await rpc<boolean>('put_save', { p_data: serialize(s), p_version: version }, keepalive);
     if (!ok) {
       // The cloud has a newer save (another device): offer it instead of overwriting.
+      s.cloud.lastSynced = before;
       await pullSave();
       return;
     }
-    s.cloud.lastSynced = version;
     social.lastSync = version;
     social.error = '';
   } catch (e) {

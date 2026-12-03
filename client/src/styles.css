@@ -1979,6 +1979,21 @@ main {
   border-radius: 10px 10px 4px 4px;
   background: color-mix(in srgb, var(--c) 55%, #1a1724);
 }
+.couch-vip {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 6%;
+  height: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #3b2a05;
+  pointer-events: none;
+}
 .couch.fits {
   animation: dot-pulse 1s ease-in-out infinite;
 }
