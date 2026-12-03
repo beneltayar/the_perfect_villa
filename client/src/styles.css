@@ -1001,20 +1001,8 @@ main {
 .actions.holding {
   border-color: var(--accent);
 }
-.bin-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
-.bin-item {
-  border: 1px solid var(--pc);
-  background: color-mix(in srgb, var(--pc) 18%, transparent);
-  color: inherit;
-  border-radius: 999px;
-  padding: 6px 10px;
-  font: inherit;
-  font-size: 13px;
+.use-btn {
+  background: color-mix(in srgb, var(--accent) 22%, var(--panel2));
 }
 .supplier-title {
   margin-top: 10px;

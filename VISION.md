@@ -137,15 +137,17 @@ A PC-building puzzle instead of a generator list.
 - **Workbench:** a grid that starts at 3×3 and is bought up to 16×16 with Bits.
 - **Motherboard:** one per rig. Its edges carry coloured sockets: CPU, RAM, PCIe, IDE,
   M.2 and fan headers. Later boards have funky shapes, holes (a hole ringed by four CPU
-  sockets fits the 4-plug *Monolith*), corner tabs and CPU+fan pockets.
+  sockets fits the 3-plug *Tri-Core Trident*, then the 4-plug *Monolith*), corner tabs and
+  CPU+fan pockets.
 - **Parts:** polyomino shapes with plugs. A part fits only where *every* plug sits on a
   matching socket, so a 2×2 CPU with two plugs needs two CPU sockets side by side, which
   could instead hold two 1×1 CPUs. PCIe is shared by GPUs, FPGAs and network cards.
 - **Output:** compute × (1 + memory) × (1 + graphics) × (1 + storage) × FPGAs × bus speed,
   so a balanced rig beats a lopsided one. Network cards amplify the Battlestation's
   exports to the other mini games.
-- **Economy:** parts are fully refunded when sold, so rebuilding is free; the bench,
-  upgrades and globals are the real sinks. New parts arrive as lifetime Bits grow.
+- **Economy:** parts can't be sold. An unplugged part stays yours, and the Supplier
+  offers *Use* instead of *Buy* until it's plugged back in, so every purchase is a real
+  choice. New parts arrive as lifetime Bits grow.
   Prices are fixed (written in units of a typical player's opening income), so a player
   who arrives stronger blazes through the early catalogue: progress elsewhere is never
   punished by higher prices here.

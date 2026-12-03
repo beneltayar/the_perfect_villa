@@ -25,7 +25,7 @@ export interface PartDef {
    * nic: + export power · cooler: touching CPUs/GPUs ×(1 + power) · board: bus ×power
    */
   power: number;
-  /** Price in units (see BITS_UNIT). Fully refunded when sold. */
+  /** Price in units (see BITS_UNIT). Parts can't be sold. */
   price: number;
   /** Lifetime Bits (in units) needed before the supplier stocks it. */
   unlock: number;
@@ -121,6 +121,9 @@ export const PARTS: PartDef[] = [
   { id: 'eatx', name: 'E-ATX Donut', kind: 'board', icon: '🍩', tier: 1, power: 2.2e0, price: 1e10, unlock: 5e9,
     art: ['.ccff..', 'r#####p', 'r#####p', '.##c##.', 'm#####.', '.#####p', '.ii.f..'],
     flavor: 'A socket in the middle. Who designed this?' },
+  { id: 'trident', name: 'Tri-Core Trident', kind: 'cpu', icon: '🔱', tier: 1, power: 20, price: 2e10, unlock: 1e10,
+    art: ['c#c', '.c.'],
+    flavor: 'Plugs in on three sides. Loves a pocket.' },
   { id: 'quadcore', name: 'Quad Squad', kind: 'cpu', icon: '🟦', tier: 1, power: 30, price: 4e10, unlock: 2e10,
     art: ['##', '##', 'cc'],
     flavor: 'Four cores in a trench coat.' },

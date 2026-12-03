@@ -150,9 +150,13 @@ export function findSpot(s: GameState, id: string, rot = 0, nx = 0, ny = 0): { x
 
 // ---------- owning parts ----------
 
+/** Parts can't be sold: a spare copy has to be used before another can be bought, and the free starter parts come one each. */
+export const canBuy = (s: GameState, def: PartDef): boolean =>
+  isUnlocked(s, def) && !spareOf(s, def.id) && !(def.price === 0 && ownedCount(s, def.id) > 0);
+
 export function buyPart(s: GameState, id: string): Item | null {
   const def = partDef(id);
-  if (!isUnlocked(s, def)) return null;
+  if (!canBuy(s, def)) return null;
   const cost = priceOf(s, def);
   if (!spend(s, 'bits', cost)) return null;
   const b = bs(s);
@@ -181,17 +185,10 @@ export function unplug(s: GameState, uid: number): void {
 }
 
 /** Sell for a full refund. */
-export function sellItem(s: GameState, uid: number): boolean {
-  const it = itemByUid(s, uid);
-  if (!it) return false;
-  unplug(s, uid);
-  bs(s).items = bs(s).items.filter((i) => i.uid !== uid);
-  s.currencies.bits = s.currencies.bits.add(it.paid);
-  return true;
-}
-
 export const ownedCount = (s: GameState, id: string): number => bs(s).items.filter((i) => i.id === id).length;
 export const binItems = (s: GameState): Item[] => bs(s).items.filter((i) => !i.placed);
+/** An owned copy of this part that isn't plugged in (use it before buying another). */
+export const spareOf = (s: GameState, id: string): Item | undefined => bs(s).items.find((i) => i.id === id && !i.placed);
 
 // ---------- stats & income ----------
 

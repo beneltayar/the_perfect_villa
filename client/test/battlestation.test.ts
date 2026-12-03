@@ -9,8 +9,8 @@ import {
   placeItem,
   rigPower,
   rigStats,
-  sellItem,
   shapeOf,
+  spareOf,
   unplug,
   validSpots,
 } from '../src/minigames/battlestation/logic';
@@ -117,20 +117,31 @@ describe('workbench', () => {
 });
 
 describe('buying and selling', () => {
-  it('refunds exactly what was paid, and unplugging the board unplugs everything', () => {
+  it('makes you use an unplugged spare before buying another, and unplugging the board unplugs everything', () => {
     const s = benchWith('atx');
     s.currencies.bits = D(partDef('dualcore').price * BITS_UNIT * 4);
-    const before = s.currencies.bits;
     const it = buyPart(s, 'dualcore')!;
-    expect(s.currencies.bits.lt(before)).toBe(true);
+    expect(buyPart(s, 'dualcore')).toBeNull(); // the first one is still a spare
     const spot = validSpots(s, 'dualcore')[0];
     expect(placeItem(s, it.uid, spot.x, spot.y, spot.rot)).toBe(true);
     expect(rigStats(s).compute).toBe(partDef('dualcore').power);
     unplug(s, 1);
     expect(s.games.battlestation.items.every((i) => !i.placed)).toBe(true);
     expect(rigPower(s)).toBe(0);
-    sellItem(s, it.uid);
-    expect(s.currencies.bits.eq(before)).toBe(true);
+    expect(spareOf(s, 'dualcore')?.uid).toBe(it.uid);
+    expect(buyPart(s, 'dualcore')).toBeNull();
+  });
+
+  it('gives the free starter parts once each', () => {
+    const s = benchWith('atx');
+    expect(buyPart(s, 'potato')).not.toBeNull();
+    expect(buyPart(s, 'potato')).toBeNull();
+  });
+
+  it('fits the three-plug CPU into three-sided pockets', () => {
+    expect(validSpots(benchWith('breadboard'), 'trident')).toEqual([]);
+    expect(validSpots(benchWith('eatx'), 'trident').length).toBeGreaterThan(0);
+    expect(validSpots(benchWith('blade'), 'trident').length).toBeGreaterThan(0);
   });
 
   it('cooling boosts the CPUs it touches', () => {

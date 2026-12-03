@@ -11,7 +11,6 @@ import {
   benchCost,
   benchMaxed,
   benchSize,
-  binItems,
   bitsRate,
   buyBench,
   buyPart,
@@ -30,8 +29,8 @@ import {
   priceOf,
   rgbMult,
   rigStats,
-  sellItem,
   shapeOf,
+  spareOf,
   tierOf,
   units,
   unplug,
@@ -120,7 +119,6 @@ function BuildTab() {
       <Bench />
       <ActionBar />
       <BenchUpgrade />
-      <PartsBin />
       <Supplier />
     </>
   );
@@ -148,10 +146,11 @@ function HowItWorks() {
       <ul class="small">
         <li>The motherboard's edges have coloured sockets. Every plug on a part must sit on a socket of the same colour.</li>
         <li>Buy a part from the Supplier, drag it onto the bench (or tap where it should go), rotate it, then plug it in.</li>
+        <li>Output = 🧠 Compute × 🟢 Memory × 🎮 Graphics × 💽 Storage × 🧩 FPGA × 🚌 Bus. A balanced rig beats a lopsided one.</li>
         <li>
-          Output = 🧠 Compute × 🟢 Memory × 🎮 Graphics × 💽 Storage × 🧩 FPGA × 🚌 Bus. A balanced rig beats a lopsided one.
+          Parts are yours for good: they can't be sold. An unplugged part waits in the Supplier list with a Use button. A bigger bench fits
+          bigger boards.
         </li>
-        <li>Selling refunds the full price, so rebuild as often as you like. A bigger bench fits bigger boards.</li>
       </ul>
       <div class="ports-legend">
         {Object.values(PORT_META).map((p) => (
@@ -198,7 +197,12 @@ function startHold(s: GameState, it: Item, near?: { x: number; y: number }) {
   setUi({
     bsHold: spot
       ? { uid: it.uid, ...spot }
-      : { uid: it.uid, rot: it.rot, x: Math.max(0, Math.floor((w - sh.w) / 2)), y: Math.max(0, Math.floor((h - sh.h) / 2)) },
+      : {
+          uid: it.uid,
+          rot: it.rot,
+          x: Math.max(0, Math.floor((w - sh.w) / 2)),
+          y: Math.max(0, Math.floor((h - sh.h) / 2)),
+        },
     bsSel: 0,
   });
 }
@@ -301,8 +305,16 @@ function Piece(props: {
         return (
           <div
             key={`c${cx},${cy}`}
-            class={'pc ' + def.kind + cls + (edge(0) ? ' en' : '') + (edge(1) ? ' ee' : '') + (edge(2) ? ' es' : '') + (edge(3) ? ' ew' : '')}
-            style={{ left: pct(x + cx, w), top: pct(y + cy, h), width: `calc(${pct(1, w)} + 0.6px)`, height: `calc(${pct(1, h)} + 0.6px)`, '--pc': color }}
+            class={
+              'pc ' + def.kind + cls + (edge(0) ? ' en' : '') + (edge(1) ? ' ee' : '') + (edge(2) ? ' es' : '') + (edge(3) ? ' ew' : '')
+            }
+            style={{
+              left: pct(x + cx, w),
+              top: pct(y + cy, h),
+              width: `calc(${pct(1, w)} + 0.6px)`,
+              height: `calc(${pct(1, h)} + 0.6px)`,
+              '--pc': color,
+            }}
           />
         );
       })}
@@ -377,7 +389,10 @@ function ActionBar() {
           </span>
           <span class={'small ' + (fit.ok ? 'ok' : 'err')}>{fit.ok ? '✅ Fits' : `❌ ${fit.reason}`}</span>
         </div>
-        <div class="muted small">Drag on the bench to move it. Plugs: {[...new Set(shapeOf(held.id, 0).ports.map((p) => PORT_META[p.t].name))].join(', ') || 'none'}</div>
+        <div class="muted small">
+          Drag on the bench to move it. Plugs:{' '}
+          {[...new Set(shapeOf(held.id, 0).ports.map((p) => PORT_META[p.t].name))].join(', ') || 'none'}
+        </div>
         <div class="row gap">
           <button class="btn" onClick={rotate}>
             ⟳ Rotate
@@ -405,7 +420,7 @@ function ActionBar() {
           </button>
         </div>
         <button class="btn small ghost" onClick={() => setUi({ bsHold: null })}>
-          Put it in the parts bin
+          Put it away
         </button>
       </div>
     );
@@ -453,23 +468,12 @@ function ActionBar() {
           >
             ⏏ {isBoard && others > 0 ? `Unplug all (${others + 1})` : 'Unplug'}
           </button>
-          <button
-            class="btn danger"
-            onClick={() =>
-              act((st) => {
-                sellItem(st, sel.uid);
-                setUi({ bsSel: 0 });
-              })
-            }
-          >
-            Sell +{fmt(sel.paid)} 💾
-          </button>
         </div>
-        {isBoard && others > 0 && <div class="muted small">Unplugging or selling the board moves every part to the parts bin.</div>}
+        {isBoard && others > 0 && <div class="muted small">Unplugging the board unplugs every part on it.</div>}
       </div>
     );
   }
-  return <div class="muted small pad">Tap a part on the bench to move, unplug or sell it.</div>;
+  return <div class="muted small pad">Tap a part on the bench to move or unplug it.</div>;
 }
 
 function BenchUpgrade() {
@@ -488,29 +492,15 @@ function BenchUpgrade() {
             {w}×{h} → {next.w}×{next.h}. Bigger boards need room.
           </div>
         </div>
-        <BuyButton s={s} cur="bits" cost={cost} disabled={s.currencies.bits.lt(cost)} onClick={() => act(buyBench)} label="Expand" tutId="bs-bench" />
-      </div>
-    </div>
-  );
-}
-
-function PartsBin() {
-  const s = useGame();
-  const bin = binItems(s).filter((i) => i.uid !== ui.bsHold?.uid);
-  if (!bin.length) return null;
-  return (
-    <div class="card bin">
-      <div class="card-title">📦 Parts bin</div>
-      <div class="muted small">Owned but not plugged in. Tap one to place it.</div>
-      <div class="bin-items">
-        {bin.map((it) => {
-          const def = partDef(it.id);
-          return (
-            <button key={it.uid} class="bin-item" style={{ '--pc': KIND_META[def.kind].color }} onClick={() => startHold(s, it)}>
-              {def.icon} {def.name}
-            </button>
-          );
-        })}
+        <BuyButton
+          s={s}
+          cur="bits"
+          cost={cost}
+          disabled={s.currencies.bits.lt(cost)}
+          onClick={() => act(buyBench)}
+          label="Expand"
+          tutId="bs-bench"
+        />
       </div>
     </div>
   );
@@ -540,7 +530,8 @@ function statText(s: GameState, def: PartDef): string {
 
 function Supplier() {
   const s = useGame();
-  const avail = PARTS.filter((p) => isUnlocked(s, p) && (p.price > 0 || ownedCount(s, p.id) === 0));
+  // Free starter parts come one each: list them only while there's a spare to use.
+  const avail = PARTS.filter((p) => isUnlocked(s, p) && (p.price > 0 || ownedCount(s, p.id) === 0 || spareOf(s, p.id)));
   const next = nextUnlock(s);
   return (
     <>
@@ -550,7 +541,12 @@ function Supplier() {
         if (!parts.length) return null;
         return (
           <div key={k} class="supplier-group">
-            <div class="kind-title" style={{ color: KIND_META[k].color === '#1f6f4a' ? '#4ade80' : KIND_META[k].color }}>
+            <div
+              class="kind-title"
+              style={{
+                color: KIND_META[k].color === '#1f6f4a' ? '#4ade80' : KIND_META[k].color,
+              }}
+            >
               {KIND_META[k].name}
             </div>
             {parts.map((p) => (
@@ -564,7 +560,9 @@ function Supplier() {
           🔒 Next delivery arrives at {fmt(units(next.unlock))} 💾 earned in total (now {fmt(s.lifetime.bits)}).
         </div>
       )}
-      {tierOf(s) < 2 && <div class="card muted small">🔒 Overclocking (fans, coolers and bigger boards) arrives with the villa's third stage.</div>}
+      {tierOf(s) < 2 && (
+        <div class="card muted small">🔒 Overclocking (fans, coolers and bigger boards) arrives with the villa's third stage.</div>
+      )}
     </>
   );
 }
@@ -573,6 +571,7 @@ function PartCard({ p }: { p: PartDef }) {
   const s = useGame();
   const cost = priceOf(s, p);
   const owned = ownedCount(s, p.id);
+  const spare = spareOf(s, p.id);
   const isNew = !s.games.battlestation.seen.includes(p.id);
   return (
     <div class="card part">
@@ -581,31 +580,50 @@ function PartCard({ p }: { p: PartDef }) {
         <div class="grow">
           <div class="card-title">
             {p.icon} {p.name} {owned > 0 && <span class="count">×{owned}</span>} {isNew && <span class="chip hot">NEW</span>}
+            {spare && <span class="chip">unplugged</span>}
           </div>
-          <div class="small" style={{ color: KIND_META[p.kind].color === '#1f6f4a' ? '#4ade80' : KIND_META[p.kind].color }}>
+          <div
+            class="small"
+            style={{
+              color: KIND_META[p.kind].color === '#1f6f4a' ? '#4ade80' : KIND_META[p.kind].color,
+            }}
+          >
             {statText(s, p)}
           </div>
           <div class="muted small">{p.flavor}</div>
         </div>
       </div>
-      <BuyButton
-        s={s}
-        wide
-        cur="bits"
-        cost={cost}
-        tutId={`bs-buy-${p.id}`}
-        disabled={s.currencies.bits.lt(cost)}
-        onClick={() =>
-          act((st) => {
-            const it = buyPart(st, p.id);
-            if (it) {
-              startHold(st, it);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          })
-        }
-        label="Buy & place"
-      />
+      {spare ? (
+        <button
+          class={'btn wide use-btn' + tut(s, `bs-buy-${p.id}`)}
+          disabled={ui.bsHold?.uid === spare.uid}
+          onClick={() => {
+            startHold(s, spare);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          {ui.bsHold?.uid === spare.uid ? '✋ In your hand' : '🔧 Use'}
+        </button>
+      ) : (
+        <BuyButton
+          s={s}
+          wide
+          cur="bits"
+          cost={cost}
+          tutId={`bs-buy-${p.id}`}
+          disabled={s.currencies.bits.lt(cost)}
+          onClick={() =>
+            act((st) => {
+              const it = buyPart(st, p.id);
+              if (it) {
+                startHold(st, it);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            })
+          }
+          label="Buy & place"
+        />
+      )}
     </div>
   );
 }
@@ -622,7 +640,13 @@ function ShapeMini({ shape, kind }: { shape: Shape; kind: PartKind }) {
         <div
           key={`${x},${y}`}
           class="sm-cell"
-          style={{ left: pct(x + pad, w), top: pct(y + pad, h), width: pct(1, w), height: pct(1, h), background: KIND_META[kind].color }}
+          style={{
+            left: pct(x + pad, w),
+            top: pct(y + pad, h),
+            width: pct(1, w),
+            height: pct(1, h),
+            background: KIND_META[kind].color,
+          }}
         />
       ))}
       {shape.ports.map((p, i) => (
@@ -660,7 +684,15 @@ function UpgradesTab() {
             {maxed ? (
               <div class="maxed">MAX</div>
             ) : (
-              <BuyButton s={s} wide cur="bits" cost={cost} disabled={s.currencies.bits.lt(cost)} onClick={() => act((st) => buyUpgrade(st, u.id))} label="Upgrade" />
+              <BuyButton
+                s={s}
+                wide
+                cur="bits"
+                cost={cost}
+                disabled={s.currencies.bits.lt(cost)}
+                onClick={() => act((st) => buyUpgrade(st, u.id))}
+                label="Upgrade"
+              />
             )}
           </div>
         );
@@ -669,4 +701,3 @@ function UpgradesTab() {
     </>
   );
 }
-

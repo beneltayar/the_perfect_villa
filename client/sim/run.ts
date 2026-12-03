@@ -117,25 +117,30 @@ function blocked(s: GameState, id: string, x: number, y: number, rot: number): n
   return n;
 }
 
-/** Sell the whole rig and rebuild it greedily from the refunded budget (parts are fully refundable). */
+/**
+ * Unplug the whole rig and rebuild it greedily. Parts can't be sold, so owned spares go in first
+ * (free) and new parts are only bought when they cost at most half the Bits on hand.
+ */
 function rebuild(s: GameState): void {
-  const b = s.games.battlestation;
-  for (const it of [...b.items]) bs.sellItem(s, it.uid);
+  for (const it of bs.placed(s)) if (it.placed) bs.unplug(s, it.uid);
+  const affordable = (p: (typeof PARTS)[number]) => !!bs.spareOf(s, p.id) || (bs.canBuy(s, p) && bs.priceOf(s, p).lte(s.currencies.bits.div(2)));
   const { w, h } = bs.benchSize(s);
-  const boards = PARTS.filter((p) => p.kind === 'board' && bs.isUnlocked(s, p) && s.currencies.bits.gte(bs.priceOf(s, p))).sort((a, c) => c.power - a.power);
+  const boards = PARTS.filter((p) => p.kind === 'board' && affordable(p)).sort((a, c) => c.power - a.power);
   for (const bd of boards) {
     const spot = bs.findSpot(s, bd.id, 0, w / 2 - bs.shapeOf(bd.id, 0).w / 2, h / 2 - bs.shapeOf(bd.id, 0).h / 2);
     if (!spot) continue;
-    const it = bs.buyPart(s, bd.id)!;
+    const it = bs.spareOf(s, bd.id) ?? bs.buyPart(s, bd.id)!;
     bs.placeItem(s, it.uid, spot.x, spot.y, spot.rot);
     break;
   }
   if (!bs.boardItem(s)) return;
+  const b = s.games.battlestation;
   for (let i = 0; i < 80; i++) {
     const base = bs.rigPower(s);
-    let best: { id: string; x: number; y: number; rot: number; power: number; cost: number } | null = null;
+    let best: { id: string; x: number; y: number; rot: number; power: number; spare: boolean } | null = null;
     for (const p of PARTS) {
-      if (p.kind === 'board' || !bs.isUnlocked(s, p) || s.currencies.bits.lt(bs.priceOf(s, p))) continue;
+      if (p.kind === 'board' || !affordable(p)) continue;
+      const spare = !!bs.spareOf(s, p.id);
       const spots = bs.validSpots(s, p.id);
       if (!spots.length) continue;
       const cands = p.kind === 'cooler' ? spots : [spots.sort((a, c) => blocked(s, p.id, a.x, a.y, a.rot) - blocked(s, p.id, c.x, c.y, c.rot))[0]];
@@ -143,11 +148,11 @@ function rebuild(s: GameState): void {
         b.items.push({ uid: -1, id: p.id, paid: bs.priceOf(s, p), placed: true, ...sp });
         const power = bs.rigPower(s);
         b.items.pop();
-        if (!best || power > best.power * 1.0001 || (power >= best.power * 0.9999 && p.price < best.cost)) best = { id: p.id, ...sp, power, cost: p.price };
+        if (!best || power > best.power * 1.0001 || (power >= best.power * 0.9999 && spare && !best.spare)) best = { id: p.id, ...sp, power, spare };
       }
     }
     if (!best || best.power <= base * 1.001) break;
-    const it = bs.buyPart(s, best.id)!;
+    const it = bs.spareOf(s, best.id) ?? bs.buyPart(s, best.id)!;
     bs.placeItem(s, it.uid, best.x, best.y, best.rot);
   }
 }
@@ -210,7 +215,7 @@ function run(bot: Bot, maxSec: number) {
     }
     // Rebuild the rig when there's meaningfully more to spend (or a new part model arrived).
     if (s.unlocked.includes('battlestation') && t >= nextRebuild) {
-      const worth = s.games.battlestation.items.reduce((a, i) => a + i.paid.toNumber(), s.currencies.bits.toNumber());
+      const worth = s.currencies.bits.toNumber();
       if (worth > rebuildBits * 1.5) {
         const models = PARTS.filter((p) => bs.isUnlocked(s, p)).length;
         rebuild(s);
