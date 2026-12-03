@@ -21,7 +21,8 @@ export interface HubStage {
 }
 
 // Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
-// stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h.
+// stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
+// stage 7 ≈ 8.5 / 18 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -95,10 +96,23 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Trees, a lawn, and a suspicious number of cabbage beds.',
     cost: { villa: 1e71, sakura: 1e49, chips: 1e49, bits: 3e51, followers: 5e62, inspiration: 5e62, cabbage: 1e58 },
     mult: 20,
+    unlockGames: ['shisha'],
     unlockTiers: { farm: 2 },
     offlineEff: 0.06,
     offlineCapSec: 4 * 3600,
-    unlockText: 'Farm: Brassica Empire',
+    unlockText: "Farm: Brassica Empire · Schneider's Shisha Bar",
+  },
+  {
+    id: 'terrace',
+    name: 'Build the Terrace',
+    icon: '🌅',
+    desc: 'Somewhere to sit, sip and watch the sunset. Schneider already moved in.',
+    cost: { villa: 2e83, sakura: 2e57, chips: 3e57, bits: 2e59, followers: 5e72, inspiration: 1e72, cabbage: 3e76, puffs: 3e65 },
+    mult: 20,
+    unlockTiers: { shisha: 2 },
+    offlineEff: 0.07,
+    offlineCapSec: 5 * 3600,
+    unlockText: 'Shisha Bar: VIP Nights',
   },
 ];
 

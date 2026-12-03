@@ -66,6 +66,7 @@ Everyone gets the same experience, in the same order:
 | 4 | **Irit: Influencer Hub** | Villa stage 3 |
 | 5 | **Amit: The Gallery** | Villa stage 4 |
 | 6 | **Eli: Cabbage Farm** | Villa stage 5 |
+| 7 | **Schneider: Shisha Bar** | Villa stage 6 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -244,7 +245,30 @@ A PC-building puzzle instead of a generator list.
   efficiency), Root Cellar (offline time). No "all income" global, like the Gallery.
 - **Exports:** everyone in the villa eats better: the standard lifetime export.
 
-### 5.7 Future slots (10)
+### 5.7 Schneider: Shisha Bar (lounge rush) · **Puffs** · smoke grey · *unlocks 7th*
+
+- **Core loop:** a lounge-rush game in the style of the old waitress games. Customers
+  queue at the door, each wearing a colour. Tap one, then a couch: their own colour pays
+  ×2. Seated, they ask for a flavour; pick it at the counter and tap them to serve.
+  While they smoke they pay every second; when they leave they tip. Anyone left waiting
+  too long walks out. Customers arrive a little faster than the couches free up, so the
+  door is always busy.
+- **Upgrades:** Comfy Cushions (customers stay longer), Charm School (bigger tips),
+  waiters (each seats or serves someone every 4 seconds, picking matching colours, also
+  offline), more couches, Premium Coals (the endless sink: +10% per bag, doubling at
+  milestones), shisha types (pipes: each new one multiplies everything) and tastes
+  (flavours: each one pays ×100 more; customers order from your newest three or four).
+- **Tiers:**
+  1. *Corner Lounge* (villa stage 6): six flavours, four pipes, 12 couches, 3 waiters.
+  2. *VIP Nights* (villa stage 7): four flavours, two pipes, more couches and waiters,
+     gold VIP couches (VIPs pay ×10 but are twice as impatient), Famous Lounge (×2 per
+     level).
+  3. Later ideas: live music nights, mixed-flavour orders, a rooftop.
+- **Global upgrades:** Neon Sign (Villa Coins), Late Night License (offline efficiency),
+  Coal Stockpile (offline time). No "all income" global.
+- **Exports:** the standard lifetime export.
+
+### 5.8 Future slots (9)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the

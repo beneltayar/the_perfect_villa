@@ -107,6 +107,13 @@ export const TUTORIAL: TutStep[] = [
     view: 'farm',
     done: (s) => s.games.farm.harvests > 0,
   },
+  {
+    id: 'shisha-serve',
+    text: "Villa stage 6 opened Schneider's Shisha Bar! Tap a customer at the door, then a couch (their own colour pays double). Then pick the flavour they want at the counter and tap them to serve it.",
+    targets: ['nav-map', 'map-shisha', 'shisha-door'],
+    view: 'shisha',
+    done: (s) => s.games.shisha.customers.some((c) => c.phase === 'smoke') || s.games.shisha.served > 0,
+  },
 ];
 
 /** Dismiss an info step. */

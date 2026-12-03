@@ -3,6 +3,7 @@
  *   npm run sim            (default 90 minutes)
  *   npm run sim -- 180     (minutes)
  */
+import { writeFileSync } from 'node:fs';
 import { newGame, type GameState } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { buyStage, canBuyStage, nextStage } from '../src/engine/hub';
@@ -25,6 +26,8 @@ import { AMIT_UPGRADES, ARTS } from '../src/minigames/gallery/config';
 import * as gal from '../src/minigames/gallery/logic';
 import { FARM_UPGRADES, VARIETIES } from '../src/minigames/farm/config';
 import * as farm from '../src/minigames/farm/logic';
+import { FLAVORS, PIPES, SHISHA_UPGRADES } from '../src/minigames/shisha/config';
+import * as shisha from '../src/minigames/shisha/logic';
 
 interface Bot {
   name: string;
@@ -116,13 +119,107 @@ function options(s: GameState): Option[] {
     }
     out.push({ label: 'farm:eli', cur: 'cabbage', cost: farm.eatCost(s, 1), buy: () => farm.feedEli(s, 1) });
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm'] as const) {
+  if (s.unlocked.includes('shisha')) {
+    const b = s.games.shisha;
+    for (const f of FLAVORS) {
+      if (!shisha.isLearned(s, f.id) && shisha.isAvailable(s, f)) out.push({ label: `bar:learn:${f.id}`, cur: 'puffs', cost: shisha.learnCost(f), buy: () => shisha.learn(s, f.id) });
+    }
+    const tier = shisha.tierOf(s);
+    const pipe = shisha.nextPipe(s);
+    if (pipe && pipe.tier <= tier) out.push({ label: 'bar:pipe', cur: 'puffs', cost: pipe.cost, buy: () => shisha.buyPipe(s) });
+    const seat = shisha.nextSeat(s);
+    if (seat && seat.tier <= tier) out.push({ label: 'bar:seat', cur: 'puffs', cost: seat.cost, buy: () => shisha.buySeat(s) });
+    const vip = shisha.nextVip(s);
+    if (vip && tier >= 2) out.push({ label: 'bar:vip', cur: 'puffs', cost: vip, buy: () => shisha.buyVip(s) });
+    const waiter = shisha.nextWaiter(s);
+    if (waiter && waiter.tier <= tier) out.push({ label: 'bar:waiter', cur: 'puffs', cost: waiter.cost, buy: () => shisha.hireWaiter(s) });
+    for (const u of SHISHA_UPGRADES) {
+      if (shisha.upgradeShown(s, u.id) && b.upg[u.id] < u.max)
+        out.push({ label: `bar:upg:${u.id}`, cur: 'puffs', cost: shisha.upgradeCost(u.id, b.upg[u.id]), buy: () => shisha.buyUpgrade(s, u.id) });
+    }
+    out.push({ label: 'bar:coal', cur: 'puffs', cost: shisha.coalCost(s, 1), buy: () => shisha.buyCoal(s, 1) });
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
         out.push({ label: `global:${g.id}`, cur: g.currency, cost: globalCostOf(g, globalLevel(s, g.id)), buy: () => buyGlobal(s, g.id) });
     }
   }
+  return out;
+}
+
+type Tally = Record<string, { own: number; can: number }>;
+
+/**
+ * Distinct things you have at least one of (`own`), or don't have yet but could buy right now (`can`):
+ * each shelf, machine, part model, celeb, design, variety, villa stage, and level 1 of every local or
+ * global upgrade (frames, seats, land, bench and sprinklers count as upgrades).
+ */
+function tally(s: GameState): Tally {
+  const out: Tally = {};
+  const add = (game: string, owned: boolean, cur: CurrencyId, cost: Decimal | null, shown = true) => {
+    const t = (out[game] ??= { own: 0, can: 0 });
+    if (owned) t.own++;
+    else if (shown && cost && s.currencies[cur].gte(cost)) t.can++;
+  };
+  const o = s.games.otaku;
+  for (const c of CATS) add('otaku', o.shelves[c.id].owned > 0, 'sakura', otaku.shelfCost(s, c.id, 1), otaku.isCatAvailable(s, c.id));
+  for (const u of UPGRADES) add('otaku', o.upg[u.id] > 0, 'sakura', otaku.upgradeCost(u.id, 0), u.tier <= otaku.tierOf(s));
+  if (s.unlocked.includes('casino')) {
+    const c = s.games.casino;
+    for (const g of GENS) add('casino', c.gens[g.id] > 0, 'chips', casino.genCost(s, g.id, 1), casino.isGenAvailable(s, g.id));
+    for (const u of CASINO_UPGRADES) add('casino', c.upg[u.id] > 0, 'chips', casino.upgradeCost(u.id, 0), u.tier <= casino.tierOf(s));
+  }
+  if (s.unlocked.includes('battlestation')) {
+    const b = s.games.battlestation;
+    for (const p of PARTS) add('battlestation', b.items.some((i) => i.id === p.id), 'bits', bs.priceOf(s, p), bs.canBuy(s, p));
+    add('battlestation', b.bench > 0, 'bits', bs.benchCost(s, 0));
+    for (const u of BS_UPGRADES) add('battlestation', b.upg[u.id] > 0, 'bits', bs.upgradeCost(s, u.id, 0), u.tier <= bs.tierOf(s));
+  }
+  if (s.unlocked.includes('influencer')) {
+    const f = s.games.influencer;
+    for (const c of CELEBS) add('influencer', infl.isSigned(s, c.id), 'followers', infl.signCost(c), infl.isAvailable(s, c));
+    const seat = infl.nextSeat(s);
+    add('influencer', f.seatsBought > 0, 'followers', seat?.cost ?? null, !!seat && seat.tier <= infl.tierOf(s));
+    for (const u of IRIT_UPGRADES) add('influencer', f.upg[u.id] > 0, 'followers', infl.upgradeCost(u.id, 0), u.tier <= infl.tierOf(s));
+  }
+  if (s.unlocked.includes('gallery')) {
+    const g = s.games.gallery;
+    for (const a of ARTS) add('gallery', gal.isLearned(s, a.id), 'inspiration', gal.learnCost(a), gal.isAvailable(s, a));
+    const fr = gal.nextFrame(s);
+    add('gallery', g.frames.length > 1, 'inspiration', fr?.cost ?? null, !!fr && fr.tier <= gal.tierOf(s));
+    for (const u of AMIT_UPGRADES) add('gallery', g.upg[u.id] > 0, 'inspiration', gal.upgradeCost(u.id, 0), u.tier <= gal.tierOf(s));
+  }
+  if (s.unlocked.includes('farm')) {
+    const f = s.games.farm;
+    for (const v of VARIETIES) add('farm', farm.isLearned(s, v.id), 'cabbage', farm.learnCost(v), farm.isAvailable(s, v));
+    const land = farm.nextLand(s);
+    add('farm', f.land > 0, 'cabbage', land?.cost ?? null, !!land && land.tier <= farm.tierOf(s));
+    const spr = farm.nextSprinkler(s);
+    add('farm', f.sprinklers > 0, 'cabbage', spr?.cost ?? null, farm.sprinklersUnlocked(s));
+    add('farm', f.eli > 0, 'cabbage', farm.eatCost(s, 1));
+    for (const u of FARM_UPGRADES) add('farm', f.upg[u.id] > 0, 'cabbage', farm.upgradeCost(u.id, 0), farm.upgradeShown(s, u.id));
+  }
+  if (s.unlocked.includes('shisha')) {
+    const b = s.games.shisha;
+    const tier = shisha.tierOf(s);
+    for (const f of FLAVORS) add('shisha', shisha.isLearned(s, f.id), 'puffs', shisha.learnCost(f), shisha.isAvailable(s, f));
+    PIPES.slice(1).forEach((p, i) => add('shisha', b.pipe > i, 'puffs', shisha.nextPipe(s)?.i === i + 1 ? shisha.nextPipe(s)!.cost : null, p.tier <= tier));
+    const seat = shisha.nextSeat(s);
+    add('shisha', b.seats > 2, 'puffs', seat?.cost ?? null, !!seat && seat.tier <= tier);
+    add('shisha', b.vipSeats > 0, 'puffs', shisha.nextVip(s), tier >= 2);
+    const waiter = shisha.nextWaiter(s);
+    add('shisha', b.waiters > 0, 'puffs', waiter?.cost ?? null, !!waiter && waiter.tier <= tier);
+    add('shisha', b.coal > 0, 'puffs', shisha.coalCost(s, 1));
+    for (const u of SHISHA_UPGRADES) add('shisha', b.upg[u.id] > 0, 'puffs', shisha.upgradeCost(u.id, 0), shisha.upgradeShown(s, u.id));
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha'] as const) {
+    if (!s.unlocked.includes(game)) continue;
+    for (const g of globalsFor(s, game)) add('global', globalLevel(s, g.id) > 0, g.currency, globalCostOf(g, 0));
+  }
+  HUB_STAGES.forEach((_, i) => add('villa', i < s.hubLevel, 'villa', null));
+  if (canBuyStage(s)) out.villa.can++;
   return out;
 }
 
@@ -263,12 +360,15 @@ function run(bot: Bot, maxSec: number) {
   const log: string[] = [];
   const firsts = new Set<string>();
   const stamp = (msg: string) => log.push(`${fmtDuration(t).padStart(8)}  ${msg}`);
+  const samples: { t: number; items: Tally }[] = [];
+  const stages: { t: number; name: string }[] = [];
   otaku.restock(s, 'manga');
   let nextRebuild = 0;
   let rebuildBits = 0;
   let lastModels = -1;
   let paintFreeAt = 0;
   let nextTend = 0;
+  let nextBar = 0;
 
   while (t < maxSec) {
     if (bot.active && s.unlocked.includes('casino') && t >= nextHand) {
@@ -298,13 +398,16 @@ function run(bot: Bot, maxSec: number) {
           paintFreeAt = t + best.drawing.strokes.length * (bot.active ? 4 : 8);
         }
       }
+      // Run the bar: the active player handles one customer every 1.5s, the semi-idle one a few per check.
+      if (!bot.active && s.unlocked.includes('shisha')) for (let k = 0; k < 4; k++) shisha.waiterAct(s);
       if (s.unlocked.includes('farm') && t >= nextTend) {
         tendFarm(s);
         nextTend = t + (bot.active ? 5 : 0);
       }
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
-        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stages.push({ t, name: st.name });
+        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))}, bar ×${fmt(incomeMult(s, 'shisha'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -320,6 +423,8 @@ function run(bot: Bot, maxSec: number) {
         if (pick.label.startsWith('infl:')) infl.seatBest(s);
         if (pick.label.startsWith('farm:learn') || pick.label === 'farm:land' || pick.label.startsWith('farm:upg:basket') || pick.label.startsWith('farm:upg:drill'))
           stamp(`${pick.label} (${fmt(farm.fieldRate(s))} 🥬/s tended, eli ${s.games.farm.eli}, ${s.games.farm.sprinklers} spr, farm boost ×${fmt(incomeMult(s, 'farm'))})`);
+        if (pick.label.startsWith('bar:learn') || pick.label === 'bar:pipe' || pick.label === 'bar:waiter' || pick.label === 'bar:vip')
+          stamp(`${pick.label} (${fmt(shisha.fullBarRate(s))} 💨/s full, ${s.games.shisha.seats}+${s.games.shisha.vipSeats} seats, ${s.games.shisha.waiters} waiters, served ${s.games.shisha.served} lost ${s.games.shisha.lost}, bar boost ×${fmt(incomeMult(s, 'shisha'))})`);
         if (pick.label.startsWith('gal:learn') || pick.label === 'gal:frame')
           stamp(`${pick.label} (${fmt(gal.inspirationRate(s))} ✨/s, ${s.games.gallery.frames.length} frames, gallery boost ×${fmt(incomeMult(s, 'gallery'))})`);
         if (pick.label.startsWith('infl:sign') || pick.label === 'infl:seat')
@@ -345,6 +450,11 @@ function run(bot: Bot, maxSec: number) {
       }
       nextRebuild = t + Math.max(bot.checkEvery, 20);
     }
+    if (bot.active && s.unlocked.includes('shisha') && t >= nextBar) {
+      shisha.waiterAct(s);
+      nextBar = t + 1.5;
+    }
+    if (t % 60 === 0) samples.push({ t, items: tally(s) });
     advance(s, dt);
     t += dt;
     if (t % 300 === 0) {
@@ -355,7 +465,7 @@ function run(bot: Bot, maxSec: number) {
       stamp(`next stage: ${need} | imports otaku ×${importMult(s, 'otaku').toFixed(2)} casino ×${importMult(s, 'casino').toFixed(2)}` + (s.unlocked.includes('battlestation') ? ` bs ×${fmt(incomeMult(s, 'battlestation'))} (glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))} bitsExp ${bs.exportMult(s).toFixed(1)}) rig ${fmt(bs.rigPower(s))}` : ''));
     }
   }
-  return { s, log };
+  return { s, log, samples, stages };
 }
 
 declare const process: { argv: string[] };
@@ -369,11 +479,16 @@ const bots: Bot[] = [
   { name: 'active (checks every 1s, hand every 5s)', checkEvery: 1, active: true, handEvery: 5 },
   { name: 'semi-idle (checks every 30s, no hands)', checkEvery: 30, active: false, handEvery: Infinity },
 ];
+// `npm run sim -- 900 chart out.json`: also write an item-count timeline per bot.
+const chartAt = process.argv.indexOf('chart');
+const chart: unknown[] = [];
 for (const bot of bots) {
-  const { s, log } = run(bot, minutes * 60);
+  const { s, log, samples, stages } = run(bot, minutes * 60);
+  chart.push({ bot: bot.name, samples, stages });
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests} puffs=${fmt(s.lifetime.puffs)} seats=${s.games.shisha.seats}+${s.games.shisha.vipSeats} waiters=${s.games.shisha.waiters} pipe=${s.games.shisha.pipe} coal=${s.games.shisha.coal} barUpg=${JSON.stringify(s.games.shisha.upg)} menu=${s.games.shisha.learned.join(',')} served=${s.games.shisha.served} lost=${s.games.shisha.lost}`,
   );
 }
+if (chartAt > 0) writeFileSync(process.argv[chartAt + 1], JSON.stringify(chart));

@@ -5,6 +5,7 @@ import { BS_GLOBALS } from '../minigames/battlestation/config';
 import { INFL_GLOBALS } from '../minigames/influencer/config';
 import { GAL_GLOBALS } from '../minigames/gallery/config';
 import { FARM_GLOBALS } from '../minigames/farm/config';
+import { SHISHA_GLOBALS } from '../minigames/shisha/config';
 
 /** Every global upgrade from every mini game. */
-export const ALL_GLOBALS: GlobalUpgradeDef[] = [...OTAKU_GLOBALS, ...CASINO_GLOBALS, ...BS_GLOBALS, ...INFL_GLOBALS, ...GAL_GLOBALS, ...FARM_GLOBALS];
+export const ALL_GLOBALS: GlobalUpgradeDef[] = [...OTAKU_GLOBALS, ...CASINO_GLOBALS, ...BS_GLOBALS, ...INFL_GLOBALS, ...GAL_GLOBALS, ...FARM_GLOBALS, ...SHISHA_GLOBALS];

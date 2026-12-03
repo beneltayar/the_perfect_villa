@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -16,6 +16,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   followers: { id: 'followers', name: 'Followers', color: '#ff8a65', icon: '👥' },
   inspiration: { id: 'inspiration', name: 'Inspiration', color: '#a78bfa', icon: '✨' },
   cabbage: { id: 'cabbage', name: 'Cabbages', color: '#86d65a', icon: '🥬' },
+  puffs: { id: 'puffs', name: 'Puffs', color: '#94a3b8', icon: '💨' },
 };
 
 export interface MinigameMeta {
@@ -83,6 +84,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'cabbage',
     icon: '🥬',
     tagline: 'Grown with love. Eaten immediately.',
+    playable: true,
+  },
+  {
+    id: 'shisha',
+    friend: 'Schneider',
+    name: 'Shisha Bar',
+    currency: 'puffs',
+    icon: '💨',
+    tagline: 'Pull up a cushion. Stay a while.',
     playable: true,
   },
 ];

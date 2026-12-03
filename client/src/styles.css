@@ -1882,3 +1882,303 @@ main {
     transform: translateY(-4px) scale(1) rotate(8deg);
   }
 }
+
+/* ---------- Schneider's Shisha Bar ---------- */
+.door {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 58px;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, #2a1f3a, #1c1726);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+.door-label {
+  font-size: 1.4rem;
+  flex: none;
+}
+.guest {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: conic-gradient(var(--c) calc(var(--p) * 360deg), #ffffff18 0);
+  animation: pop-in 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.guest-face {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1a1724;
+  font-size: 1.5rem;
+}
+.guest.picked {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 0 0 3px #fff, 0 6px 14px #0008;
+}
+.guest-crown {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+}
+.lounge-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+.lounge {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 96px));
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: #241c2e;
+  background-image: radial-gradient(#ffffff08 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid var(--line);
+}
+.couch {
+  position: relative;
+  aspect-ratio: 1 / 1.1;
+  padding: 0;
+  border-radius: 14px 14px 10px 10px;
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 28%, #1a1724);
+  cursor: pointer;
+  overflow: visible;
+}
+.couch.vip {
+  box-shadow: 0 0 10px #f5c54266;
+}
+.couch-back {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 6%;
+  height: 26%;
+  border-radius: 10px 10px 4px 4px;
+  background: color-mix(in srgb, var(--c) 55%, #1a1724);
+}
+.couch.fits {
+  animation: dot-pulse 1s ease-in-out infinite;
+}
+.couch.match {
+  box-shadow: 0 0 0 3px #fff, 0 0 14px var(--c);
+}
+.couch-free {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: #fff;
+}
+.sitter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop-in 0.25s ease-out;
+}
+.sitter.shake {
+  animation: shake 0.35s ease-in-out;
+}
+.sitter-face {
+  font-size: 1.7rem;
+  margin-top: 6px;
+}
+.sitter-hookah {
+  position: absolute;
+  right: -2px;
+  bottom: 6px;
+  width: 48%;
+}
+.order-bubble {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  padding: 1px 5px;
+  border-radius: 10px 10px 10px 2px;
+  background: #fff;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px #0007;
+  animation: bubble-bob 1.2s ease-in-out infinite;
+}
+.couch-bar {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: #0007;
+}
+.couch-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #e5e7eb;
+  transition: width 0.1s linear;
+}
+.couch.order .couch-bar i {
+  background: #4ade80;
+}
+.couch.order .couch-bar i.low {
+  background: #f87171;
+  animation: dot-pulse 0.5s ease-in-out infinite;
+}
+.couch-match {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  font-size: 0.7rem;
+  color: #fff;
+}
+.hookah-svg {
+  display: block;
+  overflow: visible;
+}
+.hookah-svg .smoke circle {
+  animation: smoke 2.2s ease-out infinite;
+}
+.hookah-svg .smoke circle:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.hookah-svg .smoke circle:nth-child(3) {
+  animation-delay: 1.4s;
+}
+.hookah-svg .ember {
+  animation: dot-pulse 1.4s ease-in-out infinite;
+  transform-origin: 20px 12.6px;
+}
+.counter {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: #3a2a1c;
+  border: 1px solid #5a4028;
+  box-shadow: inset 0 -4px 0 #0004;
+}
+.flavor-btn {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 80px;
+  height: 70px;
+  padding: 4px 8px 0;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #0003;
+  cursor: pointer;
+}
+.flavor-btn .hookah-svg {
+  height: 100%;
+  margin: 0 auto;
+}
+.flavor-btn.active {
+  border-color: var(--accent);
+  background: #ffffff1a;
+  transform: translateY(-3px);
+}
+.flavor-icon {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 1.1rem;
+}
+.flavor-big {
+  font-size: 1.8rem;
+  width: 40px;
+  text-align: center;
+}
+.pipe-thumb {
+  width: 64px;
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #241c2e;
+}
+.seat-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    0 2px 0 #000a,
+    0 0 6px #000a;
+  animation: line-pop 1.1s ease-out forwards;
+  z-index: 3;
+}
+.seat-pop.good {
+  color: #bef264;
+}
+.seat-pop.tip {
+  color: #fde047;
+}
+.seat-pop.bad {
+  color: #fca5a5;
+}
+.schneider-says {
+  animation: slidein 0.3s ease-out, fade-late 3.5s forwards;
+}
+@keyframes smoke {
+  0% {
+    transform: translate(0, 6px) scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(3px, -10px) scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes bubble-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+@keyframes fade-late {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hookah-svg .smoke circle,
+  .order-bubble,
+  .couch.fits {
+    animation: none;
+  }
+}

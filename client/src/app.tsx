@@ -5,6 +5,7 @@ import { BattlestationView } from './minigames/battlestation/BattlestationView';
 import { InfluencerView } from './minigames/influencer/InfluencerView';
 import { GalleryView } from './minigames/gallery/GalleryView';
 import { FarmView } from './minigames/farm/FarmView';
+import { ShishaView } from './minigames/shisha/ShishaView';
 import { ComingSoonView } from './ui/ComingSoonView';
 import { FriendsView } from './ui/FriendsView';
 import { HubView } from './ui/HubView';
@@ -26,6 +27,7 @@ function CurrentView() {
   if (v === 'influencer' && s.unlocked.includes('influencer')) return <InfluencerView />;
   if (v === 'gallery' && s.unlocked.includes('gallery')) return <GalleryView />;
   if (v === 'farm' && s.unlocked.includes('farm')) return <FarmView />;
+  if (v === 'shisha' && s.unlocked.includes('shisha')) return <ShishaView />;
   return <ComingSoonView id={v as MinigameId} />;
 }
 
