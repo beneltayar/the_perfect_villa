@@ -19,6 +19,8 @@ import * as casino from '../src/minigames/casino/logic';
 import { BS_UPGRADES, PARTS, partDef } from '../src/minigames/battlestation/config';
 import * as bs from '../src/minigames/battlestation/logic';
 import { DX, DY, opposite } from '../src/minigames/battlestation/shapes';
+import { CELEBS, IRIT_UPGRADES } from '../src/minigames/influencer/config';
+import * as infl from '../src/minigames/influencer/logic';
 
 interface Bot {
   name: string;
@@ -67,7 +69,20 @@ function options(s: GameState): Option[] {
         out.push({ label: `bs:upg:${u.id}`, cur: 'bits', cost: bs.upgradeCost(s, u.id), buy: () => bs.buyUpgrade(s, u.id) });
     }
   }
-  for (const game of ['otaku', 'casino', 'battlestation'] as const) {
+  if (s.unlocked.includes('influencer')) {
+    const f = s.games.influencer;
+    for (const c of CELEBS) {
+      if (infl.isSigned(s, c.id)) out.push({ label: `infl:lvl:${c.id}`, cur: 'followers', cost: infl.levelCost(s, c.id, 1), buy: () => infl.levelUp(s, c.id, 1) });
+      else if (infl.isAvailable(s, c)) out.push({ label: `infl:sign:${c.id}`, cur: 'followers', cost: infl.signCost(c), buy: () => infl.sign(s, c.id) });
+    }
+    const seat = infl.nextSeat(s);
+    if (seat && seat.tier <= infl.tierOf(s)) out.push({ label: 'infl:seat', cur: 'followers', cost: seat.cost, buy: () => infl.buySeat(s) });
+    for (const u of IRIT_UPGRADES) {
+      if (u.tier <= infl.tierOf(s) && f.upg[u.id] < u.max)
+        out.push({ label: `infl:upg:${u.id}`, cur: 'followers', cost: infl.upgradeCost(u.id, f.upg[u.id]), buy: () => infl.buyUpgrade(s, u.id) });
+    }
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
@@ -165,9 +180,13 @@ function run(bot: Bot, maxSec: number) {
       if (bot.active && casino.tierOf(s) >= 2 && s.games.casino.cigar.t <= 0) {
         if (!casino.lightCigar(s, 'cuban')) casino.lightCigar(s, 'cigarillo');
       }
+      if (s.unlocked.includes('influencer')) {
+        infl.seatBest(s);
+        if (bot.active) infl.goLive(s);
+      }
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
-        stamp(`HUB ${s.hubLevel}: ${st.name}  (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -180,6 +199,9 @@ function run(bot: Bot, maxSec: number) {
         if (!pick) break;
         pick.buy();
         const key = pick.label.split(':').slice(0, 2).join(':');
+        if (pick.label.startsWith('infl:')) infl.seatBest(s);
+        if (pick.label.startsWith('infl:sign') || pick.label === 'infl:seat')
+          stamp(`${pick.label} (${fmt(infl.followersRate(s))} 👥/s, ${s.games.influencer.seats.length} seats)`);
         if (!firsts.has(key)) {
           firsts.add(key);
           if (!key.startsWith('global')) stamp(`first ${pick.label}`);
@@ -230,6 +252,6 @@ for (const bot of bots) {
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')}`,
   );
 }

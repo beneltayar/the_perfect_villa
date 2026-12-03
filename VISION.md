@@ -3,8 +3,9 @@
 ## 1. The pitch
 
 A group of 16 friends each get their own small idle game inside one big idle game.
-You run *Iftach's* anime shop, *Skuchi's* casino, *Benel's* gaming rig, *Amit's*
-gallery, and eventually all 16. Every mini game makes its own currency. Each one also
+You run *Iftach's* anime shop, *Skuchi's* casino, *Benel's* gaming rig, *Irit's*
+influencer hub, *Amit's* gallery, and eventually all 16. Every mini game makes its own
+currency. Each one also
 boosts the others and adds to a global currency used to build **your Perfect Villa**.
 Finishing the villa completes Act I.
 
@@ -37,8 +38,8 @@ anything in each other's game.
                             Villa Coins (global currency, gold-white)
                                               │
       ┌──────────────┬────────────────────────┼──────────────────────┬──────────────┐
-  Otaku Shop     Smoke & Chips           Battlestation            Gallery      … 12 more
-   (Sakura)        (Chips)                  (Bits)              (Inspiration)
+  Otaku Shop     Smoke & Chips      Battlestation    Influencer Hub     Gallery  … 11 more
+   (Sakura)        (Chips)            (Bits)          (Followers)   (Inspiration)
       └──────── cross-boosts (synergy matrix, §6) ──────────────────────┘
 ```
 
@@ -62,8 +63,9 @@ Everyone gets the same experience, in the same order:
 | 1 | **Iftach: Otaku Shop** | At the start, with a guided tutorial |
 | 2 | **Skuchi: Smoke & Chips Casino** | After a couple of minutes of progress, once the tutorial ends |
 | 3 | **Benel: Battlestation** | After more progress |
-| 4 | **Amit: The Gallery** | After more progress |
-| 5+ | Future friends | Later, at progress gates that keep getting further apart |
+| 4 | **Irit: Influencer Hub** | Villa stage 3 |
+| 5 | **Amit: The Gallery** | Villa stage 4 |
+| 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
 its arrival should feel like an event.
@@ -157,9 +159,34 @@ A PC-building puzzle instead of a generator list.
   Thermal Paste (cooler strength).
 - **Global upgrades:** Mechanical Keyboard (all income), Crypto Miner (Villa Coins),
   Wake-on-LAN (offline efficiency), UPS Battery (offline time).
-- **Exports:** Benel's rig runs everyone's spreadsheets: Otaku Shop, Casino, Gallery.
+- **Exports:** Benel's rig runs everyone's spreadsheets: every other mini game.
 
-### 5.4 Amit: The Gallery (art) · **Inspiration** · violet · *unlocks 4th*
+### 5.4 Irit: Influencer Hub (social media) · **Followers** · coral · *unlocks 4th*
+
+- **Celebs:** a talent agency of made-up people, from nobodies (*Your Cousin Avi*,
+  212 followers) to megastars. Sign each one once; they keep their level forever.
+  Every name is a much bigger deal than the last.
+- **Seats:** only seated celebs post and earn. You start with 2 seats and buy more.
+  Signing a better celeb means deciding who leaves a seat; benched celebs keep their
+  levels and can come back.
+- **Levels:** each celeb levels up separately (×2 at 25, 50, 100…).
+- **Niches and the feed:** every celeb has a niche (fitness, food, gaming, fashion,
+  music, pets). Seated celebs in the same niche collab for +25% each. One niche
+  trends at a time (×3) and the feed moves on every 2½ minutes, so the best lineup
+  keeps changing. A ✨ Best lineup button reseats it in one tap.
+- **Active:** *Go live*: ×3 for 30 seconds, every 2 minutes.
+- **Irit's upgrades:** Ring Light (all celebs), Hashtag Game (trend bonus), Collab
+  Network (niche bonus), Stage Presence (live bonus).
+- **Tiers:**
+  1. *Micro-influencers:* 12 nobodies, up to 6 seats.
+  2. *Blue Check (villa stage 4):* real-feeling celebrities (still made up), up to 10
+     seats, Blue Check (×2 per level), and a Talent Manager who reseats the best lineup
+     whenever the trend changes.
+- **Global upgrades:** Sponsored Posts (all income, capped at 20 levels), Merch Drop
+  (Villa Coins), Fan Club (offline efficiency), Scheduled Posts (offline time).
+- **Exports:** a shoutout from Irit boosts every other mini game.
+
+### 5.5 Amit: The Gallery (art) · **Inspiration** · violet · *unlocks 5th*
 
 - **Generators:** easels and art students.
 - **Active:** *Paint*. Hold, swipe or tap to finish canvases. Quality depends on how
@@ -177,7 +204,7 @@ A PC-building puzzle instead of a generator list.
 - **Exports:** paintings decorate the villa and the casino. Commissioned works
   multiply other mini games' output.
 
-### 5.5 Future slots (12)
+### 5.6 Future slots (11)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the
@@ -208,12 +235,13 @@ for juggling comes from the shape of the economy:
 - **Every mini game must export to at least 2** others and **import from at least 1**.
   The matrix is a data table, so new mini games plug straight in.
 
-| From \ To      | Otaku Shop       | Casino           | Battlestation     | Gallery          | Villa   |
-|----------------|------------------|------------------|-------------------|------------------|---------|
-| Otaku Shop     | –                | + high rollers   | + gacha luck      | + inspiration    | Coins   |
-| Casino         | + spending spree | –                | + bits burst      | + collectors     | Coins+  |
-| Battlestation  | + customers      | + customers      | –                 | + visitors       | Coins   |
-| Gallery        | + hype length    | + decor bonus    | + rank bonus      | –                | Decor   |
+| From \ To      | Otaku Shop       | Casino           | Battlestation     | Influencer Hub   | Gallery          | Villa   |
+|----------------|------------------|------------------|-------------------|------------------|------------------|---------|
+| Otaku Shop     | –                | + high rollers   | + gacha luck      | + cosplay posts  | + inspiration    | Coins   |
+| Casino         | + spending spree | –                | + bits burst      | + VIP guests     | + collectors     | Coins+  |
+| Battlestation  | + customers      | + customers      | –                 | + stream setup   | + visitors       | Coins   |
+| Influencer Hub | + shoutouts      | + shoutouts      | + shoutouts       | –                | + shoutouts      | Coins   |
+| Gallery        | + hype length    | + decor bonus    | + rank bonus      | + photo ops      | –                | Decor   |
 
 ### "Always busy" in general
 
@@ -246,19 +274,18 @@ The game must stay balanced as mini games are added from 4 up to 16.
    together aim at a fixed total power curve. With N mini games, each one's global
    upgrades are worth about 1/N of that budget, so adding games doesn't stack into a
    runaway.
-2. **Global prices never jump.** Cost of the k-th level: `base × (g₀ + γ·N)^k`, with N
-   the roster size (fixed), so opening a new mini game never re-prices old upgrades and
-   deep progress in one game keeps buying globals. Power globals and exports both feed
-   income back into itself; the loop is kept below break-even by the export exponent
-   (§8.3), not by making globals steeper. (A steep `1.5^(2N)` rule was tried and walled
-   off players who had gone far in the first games.) Each new mini game with an uncapped
-   "all income ×1.5" global adds to the loop, so check it in the simulator; the Gallery's
-   will likely need a level cap.
-3. **The cross-boost factor is split across exporters.** The ×~1.97 that the other
-   mini games give per step (§6) is divided among them. With N mini games each
-   contributes about the (N−1)-th root of it, so adding mini games adds *sources*
-   rather than *power*. It also means each new mini game becomes one more thing you
-   have to keep up with.
+2. **Global prices never jump.** Cost of the k-th level: `base × 10^k` (power) or
+   `base × 5^k` (utility), fixed numbers, so neither opening nor adding a mini game ever
+   re-prices upgrades a player is already climbing, and deep progress in one game keeps
+   buying globals. (A steep `1.5^(2N)` rule was tried and walled off players who had gone
+   far in the first games.) Power globals and exports both feed income back into itself.
+   Only the first two games' "all income ×1.5" globals are uncapped; every later game's
+   is capped (20 levels), and the simulator must show the loop staying below break-even
+   whenever a game is added.
+3. **Exports have a fixed strength per source.** Each export grows as lifetime^(1/12).
+   It never weakens when a new mini game arrives (that would undo progress), so each
+   new game adds one more source. Keeping the total in check is the job of the capped
+   globals in rule 2, and of re-pricing villa stages with the simulator.
 4. **The villa needs breadth.** Villa stages (Hub Upgrades) need currencies from
    multiple mini games. Later stages need *every* unlocked one, so all of them stay
    relevant.

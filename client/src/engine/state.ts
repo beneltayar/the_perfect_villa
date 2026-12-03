@@ -3,6 +3,7 @@ import type { CurrencyId, MinigameId } from '../content/roster';
 import { newOtaku, type OtakuState } from '../minigames/otaku/state';
 import { newCasino, type CasinoState } from '../minigames/casino/state';
 import { newBattle, type BattleState } from '../minigames/battlestation/state';
+import { newInfluencer, type InflState } from '../minigames/influencer/state';
 
 export const SAVE_VERSION = 1;
 
@@ -39,7 +40,7 @@ export interface GameState {
   tiers: Record<MinigameId, number>;
   /** Global upgrade levels by id. */
   globals: Record<string, number>;
-  games: { otaku: OtakuState; casino: CasinoState; battlestation: BattleState };
+  games: { otaku: OtakuState; casino: CasinoState; battlestation: BattleState; influencer: InflState };
   tutorial: { step: number; skipped: boolean };
   buffs: Buff[];
   /** Recent notable events, shown to friends. */
@@ -52,7 +53,7 @@ export function logEvent(s: GameState, text: string): void {
   s.events = [{ t: s.lastSeen, text }, ...s.events].slice(0, 20);
 }
 
-const wallet = (): Wallet => ({ villa: D(0), sakura: D(0), chips: D(0), bits: D(0), inspiration: D(0) });
+const wallet = (): Wallet => ({ villa: D(0), sakura: D(0), chips: D(0), bits: D(0), followers: D(0), inspiration: D(0) });
 
 export function newGame(now = Date.now()): GameState {
   return {
@@ -64,9 +65,9 @@ export function newGame(now = Date.now()): GameState {
     lifetime: wallet(),
     hubLevel: 0,
     unlocked: ['otaku'],
-    tiers: { otaku: 1, casino: 0, battlestation: 0, gallery: 0 },
+    tiers: { otaku: 1, casino: 0, battlestation: 0, influencer: 0, gallery: 0 },
     globals: {},
-    games: { otaku: newOtaku(), casino: newCasino(), battlestation: newBattle() },
+    games: { otaku: newOtaku(), casino: newCasino(), battlestation: newBattle(), influencer: newInfluencer() },
     tutorial: { step: 0, skipped: false },
     buffs: [],
     events: [],

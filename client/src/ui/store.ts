@@ -11,6 +11,7 @@ export type ViewId = 'map' | 'hub' | 'friends' | MinigameId;
 export type OtakuTab = 'shelves' | 'upgrades' | 'global';
 export type CasinoTab = 'floor' | 'upgrades' | 'global';
 export type BsTab = 'build' | 'upgrades' | 'global';
+export type InflTab = 'studio' | 'agency' | 'irit' | 'global';
 
 interface Toast {
   id: number;
@@ -23,6 +24,9 @@ export interface UiState {
   otakuTab: OtakuTab;
   casinoTab: CasinoTab;
   bsTab: BsTab;
+  inflTab: InflTab;
+  /** Influencer Hub: a benched celeb waiting to swap into a full lineup. */
+  inflPick: string | null;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
@@ -34,7 +38,7 @@ export interface UiState {
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
@@ -66,7 +70,7 @@ export function setUi(patch: Partial<UiState>): void {
   notify();
 }
 
-const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'gallery'];
+const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'influencer', 'gallery'];
 
 /** Navigate; entering a mini game puts it at the front of the quick-switch list. */
 export function go(view: ViewId): void {

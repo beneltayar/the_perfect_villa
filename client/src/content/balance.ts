@@ -1,6 +1,6 @@
 import { D, Decimal } from '../engine/decimal';
 import type { CostCurveId } from '../engine/types';
-import { MINIGAME_COUNT } from './roster';
+import { ROSTER, type MinigameId } from './roster';
 
 /** Simulation tick for the live game loop. */
 export const TICK_MS = 100;
@@ -22,17 +22,16 @@ export const OFFLINE = {
 };
 
 /**
- * Global upgrade cost: base × (g0 + γ·N)^level, where N = number of mini games in the roster
- * (fixed, so opening a new game never re-prices the old ones).
+ * Global upgrade cost: base × growth^level. Fixed numbers, so neither opening a mini game nor
+ * adding one to the roster ever re-prices upgrades a player is already climbing.
  */
-const CURVES: Record<CostCurveId, { g0: number; gamma: number }> = {
-  steep: { g0: 6, gamma: 1 }, // power upgrades
-  gentle: { g0: 3, gamma: 0.5 }, // utility upgrades (offline, etc.)
+const GROWTH: Record<CostCurveId, number> = {
+  steep: 10, // power upgrades
+  gentle: 5, // utility upgrades (offline, etc.)
 };
-const GROWTH = (curve: CostCurveId): number => CURVES[curve].g0 + CURVES[curve].gamma * MINIGAME_COUNT;
 
 export function globalCost(base: number, level: number, curve: CostCurveId): Decimal {
-  return D(base).mul(D(GROWTH(curve)).pow(level));
+  return D(base).mul(D(GROWTH[curve]).pow(level));
 }
 
 /**
@@ -44,8 +43,15 @@ export function globalCost(base: number, level: number, curve: CostCurveId): Dec
  * exponent (0.25) is what keeps that loop from running away with three games open; at 0.35+
  * the simulator's villa stages collapse into minutes.
  */
-export const EXPORT_ALPHA = 0.25 / Math.max(1, MINIGAME_COUNT - 1);
+export const EXPORT_ALPHA = 0.25 / 3;
 export const EXPORT_REF = 1000;
+
+/** The same export multiplier for every other mini game. */
+export function exportToOthers(self: MinigameId, m: number): Partial<Record<MinigameId, number>> {
+  const out: Partial<Record<MinigameId, number>> = {};
+  for (const g of ROSTER) if (g.id !== self) out[g.id] = m;
+  return out;
+}
 
 export function standardExport(lifetime: Decimal): number {
   if (lifetime.lte(EXPORT_REF)) return 1;

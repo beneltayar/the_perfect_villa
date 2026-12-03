@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), villa stages 1–3, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), villa stages 1–4, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
 
 ## Core ideas
 
@@ -28,16 +28,17 @@ that affect each other, so there is always something to do.
    can view each other's progress, send each other boosts while both are online, and
    trigger buffs for the whole group through achievements.
 
-## Launch roster (4 of 16), in unlock order
+## Launch roster (5 of 16), in unlock order
 
 | # | Friend  | Mini game              | Currency    | Colour |
 |---|---------|------------------------|-------------|--------|
 | 1 | Iftach  | Otaku Shop (anime)     | Sakura      | Pink   |
 | 2 | Skuchi  | Smoke & Chips Casino   | Chips       | Gold   |
 | 3 | Benel   | Battlestation (gaming) | Bits        | Cyan   |
-| 4 | Amit    | The Gallery (art)      | Inspiration | Violet |
+| 4 | Irit    | Influencer Hub         | Followers   | Coral  |
+| 5 | Amit    | The Gallery (art)      | Inspiration | Violet |
 
-The other 12 slots are reserved. The balance model already assumes there will be 16.
+The other 11 slots are reserved. The balance model already assumes there will be 16.
 
 ## Stack
 

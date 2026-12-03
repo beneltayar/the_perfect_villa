@@ -1037,3 +1037,120 @@ main {
   border: 1px solid #0006;
   border-radius: 2px;
 }
+
+/* ---------- Irit's Influencer Hub ---------- */
+.section-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 16px 2px 4px;
+}
+.niche {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--n) 60%, transparent);
+  background: color-mix(in srgb, var(--n) 16%, transparent);
+  color: var(--n);
+  white-space: nowrap;
+}
+.niche.hot {
+  border-color: #ff6a3d;
+  background: #ff6a3d33;
+  color: #ffb199;
+}
+.feed.live {
+  border-color: #ff3b5c;
+  box-shadow: 0 0 18px #ff3b5c40;
+}
+.live-btn {
+  background: #ff3b5c26;
+  border-color: #ff3b5c80;
+}
+.live-btn.on {
+  background: #ff3b5c;
+  color: #fff;
+  border-color: transparent;
+  animation: throb 1.2s ease-in-out infinite;
+}
+.seats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.seat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--n, var(--line));
+}
+.seat.hot {
+  border-color: #ff6a3d;
+  box-shadow: 0 0 14px #ff6a3d33;
+}
+.seat.empty {
+  border: 1px dashed var(--line);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 150px;
+}
+.seat-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.seat-avatar {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.seat-name {
+  font-weight: 650;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.seat-tags .chip {
+  margin-left: 0;
+}
+.seat .btn.buy {
+  min-height: 44px;
+}
+.seat-off {
+  min-height: 28px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.pick-banner {
+  border-color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.signed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.signed-pill {
+  font-size: 1.4rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 6px;
+}

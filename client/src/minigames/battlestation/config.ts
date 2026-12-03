@@ -39,7 +39,7 @@ export interface PartDef {
  * bots arrive with ~1.8B× from villa stages, globals and exports). It's a fixed number, so a
  * player who arrives stronger simply blazes through the early catalogue.
  */
-export const BITS_UNIT = 2e9;
+export const BITS_UNIT = 8e10;
 
 export const KIND_META: Record<PartKind, { name: string; color: string; stat: string }> = {
   board: { name: 'Motherboard', color: '#1f6f4a', stat: 'Bus speed' },
@@ -138,38 +138,38 @@ export const PARTS: PartDef[] = [
     flavor: 'Weighs more than your desk.' },
 
   // ---------------- tier 2: overclocking ----------------
-  { id: 'fan', name: 'Case Fan', kind: 'cooler', icon: '🌀', tier: 2, power: 0.3, price: 1e15, unlock: 0e0,
+  { id: 'fan', name: 'Case Fan', kind: 'cooler', icon: '🌀', tier: 2, power: 0.3, price: 1e19, unlock: 0e0,
     art: ['#', 'f'],
     flavor: 'Touching CPUs and GPUs run ×1.3.' },
-  { id: 'tower', name: 'Tower Cooler', kind: 'cooler', icon: '🗼', tier: 2, power: 1, price: 8e15, unlock: 4e15,
+  { id: 'tower', name: 'Tower Cooler', kind: 'cooler', icon: '🗼', tier: 2, power: 1, price: 1e21, unlock: 5e20,
     art: ['##', '##', 'f.'],
     flavor: 'A skyscraper of aluminium fins. ×2 to neighbours.' },
-  { id: 'blade', name: 'Server Blade', kind: 'board', icon: '🗄️', tier: 2, power: 3, price: 6.4e16, unlock: 3.2e16,
+  { id: 'blade', name: 'Server Blade', kind: 'board', icon: '🗄️', tier: 2, power: 3, price: 1e23, unlock: 5e22,
     art: ['.ccccff.c.', 'r########c', 'r#cf##fc#p', 'r########p', '.i.imm.f..'],
     flavor: 'Pockets for a CPU and its personal fan.' },
-  { id: 'shredder', name: 'Thread Shredder', kind: 'cpu', icon: '✳️', tier: 2, power: 400, price: 5.1e17, unlock: 2.6e17,
+  { id: 'shredder', name: 'Thread Shredder', kind: 'cpu', icon: '✳️', tier: 2, power: 400, price: 1e25, unlock: 5e24,
     art: ['.#.', '###', 'c#.'],
     flavor: 'Hugs a motherboard corner. Both plugs must bite.' },
-  { id: 'hbm', name: 'HBM Stack', kind: 'ram', icon: '🥞', tier: 2, power: 10, price: 4.1e18, unlock: 2e18,
+  { id: 'hbm', name: 'HBM Stack', kind: 'ram', icon: '🥞', tier: 2, power: 10, price: 1e27, unlock: 5e26,
     art: ['##', '##', 'rr'],
     flavor: 'Memory, but stacked like pancakes.' },
-  { id: 'fiber', name: 'Fiber NIC', kind: 'nic', icon: '🌈', tier: 2, power: 1, price: 3.3e19, unlock: 1.6e19,
+  { id: 'fiber', name: 'Fiber NIC', kind: 'nic', icon: '🌈', tier: 2, power: 1, price: 1e29, unlock: 5e28,
     art: ['##', 'p.'],
     flavor: 'Literally light speed gossip.' },
-  { id: 'raid', name: 'RAID Tower', kind: 'storage', icon: '🗃️', tier: 2, power: 8, price: 2.6e20, unlock: 1.3e20,
+  { id: 'raid', name: 'RAID Tower', kind: 'storage', icon: '🗃️', tier: 2, power: 8, price: 1e31, unlock: 5e30,
     art: ['###', '###', '###', 'i.i'],
     flavor: 'Five drives in a trench coat, mirrored.' },
-  { id: 'fpgacluster', name: 'FPGA Cluster', kind: 'fpga', icon: '🧬', tier: 2, power: 2, price: 2.1e21, unlock: 1e21,
+  { id: 'fpgacluster', name: 'FPGA Cluster', kind: 'fpga', icon: '🧬', tier: 2, power: 2, price: 1e33, unlock: 5e32,
     art: ['#.#', '###', 'p.p'],
     flavor: 'Two legs, two PCIe slots, ×2.' },
-  { id: 'sli', name: 'Quad-SLI Monster', kind: 'gpu', icon: '🐉', tier: 2, power: 25, price: 1.7e22, unlock: 8.4e21,
+  { id: 'sli', name: 'Quad-SLI Monster', kind: 'gpu', icon: '🐉', tier: 2, power: 25, price: 1e35, unlock: 5e34,
     art: ['#####', '#####', '#####', '#####', 'pp.pp'],
     flavor: 'Four GPUs welded together. Needs a pp.pp slot row.' },
-  { id: 'aio', name: 'AIO Liquid Loop', kind: 'cooler', icon: '💧', tier: 2, power: 2, price: 1.3e23, unlock: 6.7e22,
+  { id: 'aio', name: 'AIO Liquid Loop', kind: 'cooler', icon: '💧', tier: 2, power: 2, price: 1e37, unlock: 5e36,
     art: ['####', 'f...'],
     flavor: 'A long radiator. ×3 to everything it touches.' },
 
-  { id: 'mainframe', name: 'Mainframe Backplane', kind: 'board', icon: '🏛️', tier: 2, power: 4.5e0, price: 1.1e24, unlock: 5.4e23,
+  { id: 'mainframe', name: 'Mainframe Backplane', kind: 'board', icon: '🏛️', tier: 2, power: 4.5e0, price: 1e39, unlock: 5e38,
     art: [
       '..fccf...c.',
       '.#########c',
@@ -184,16 +184,16 @@ export const PARTS: PartDef[] = [
       '.pp.pp.ffm.',
     ],
     flavor: 'A courtyard full of sockets in the middle.' },
-  { id: 'crystal', name: 'Crystal Storage', kind: 'storage', icon: '💎', tier: 2, power: 25, price: 8.6e24, unlock: 4.3e24,
+  { id: 'crystal', name: 'Crystal Storage', kind: 'storage', icon: '💎', tier: 2, power: 25, price: 1e41, unlock: 5e40,
     art: ['#.#', '###', '.m.'],
     flavor: 'Data etched in quartz. Lasts forever.' },
-  { id: 'ln2', name: 'LN2 Pot', kind: 'cooler', icon: '🧊', tier: 2, power: 4, price: 6.9e25, unlock: 3.4e25,
+  { id: 'ln2', name: 'LN2 Pot', kind: 'cooler', icon: '🧊', tier: 2, power: 4, price: 1e43, unlock: 5e42,
     art: ['#', 'f'],
     flavor: 'Liquid nitrogen. ×5 to whatever it touches.' },
-  { id: 'qubit', name: 'Qubit Core', kind: 'cpu', icon: '⚛️', tier: 2, power: 3000, price: 5.5e26, unlock: 2.7e26,
+  { id: 'qubit', name: 'Qubit Core', kind: 'cpu', icon: '⚛️', tier: 2, power: 3000, price: 1e45, unlock: 5e44,
     art: ['##.', '.##', '..c'],
     flavor: 'Both on and off. Mostly on.' },
-  { id: 'quantum', name: 'Quantum Lattice', kind: 'board', icon: '🔮', tier: 2, power: 7, price: 4.4e27, unlock: 2.2e27,
+  { id: 'quantum', name: 'Quantum Lattice', kind: 'board', icon: '🔮', tier: 2, power: 7, price: 1e47, unlock: 5e46,
     art: [
       '.i.ifccccf..c.',
       '.############c',
@@ -253,7 +253,7 @@ export const BS_UPGRADES: BsUpgDef[] = [
     max: 10,
     tier: 1,
   },
-  { id: 'paste', name: 'Thermal Paste', icon: '🧴', desc: 'Cooler boosts +25% per level.', base: 3e15, growth: 12, max: 10, tier: 2 },
+  { id: 'paste', name: 'Thermal Paste', icon: '🧴', desc: 'Cooler boosts +25% per level.', base: 3e19, growth: 1000, max: 10, tier: 2 },
 ];
 
 export const TIER_NAMES: Record<number, string> = {
@@ -271,6 +271,7 @@ export const BS_GLOBALS: GlobalUpgradeDef[] = [
     currency: 'bits',
     base: 300 * BITS_UNIT,
     curve: 'steep',
+    maxLevel: 20,
     tier: 1,
     effect: { kind: 'incomeAll', mult: 1.5 },
   },

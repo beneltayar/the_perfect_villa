@@ -3,7 +3,7 @@ import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
 import { incomeMult } from '../../engine/multipliers';
 import { spend } from '../../engine/wallet';
-import { standardExport } from '../../content/balance';
+import { exportToOthers, standardExport } from '../../content/balance';
 import {
   BITS_UNIT,
   BS_UPGRADES,
@@ -313,6 +313,6 @@ export const battlestationModule: MinigameModule = {
   // Benel's rig runs everyone's spreadsheets (VISION §6).
   exports: (s) => {
     const m = exportMult(s);
-    return { otaku: m, casino: m, gallery: m };
+    return exportToOthers('battlestation', m);
   },
 };

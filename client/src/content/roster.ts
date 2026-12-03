@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'gallery';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'inspiration';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -13,6 +13,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   sakura: { id: 'sakura', name: 'Sakura', color: '#ff7eb6', icon: '🌸' },
   chips: { id: 'chips', name: 'Chips', color: '#f5c542', icon: '🎲' },
   bits: { id: 'bits', name: 'Bits', color: '#3fd8f2', icon: '💾' },
+  followers: { id: 'followers', name: 'Followers', color: '#ff8a65', icon: '👥' },
   inspiration: { id: 'inspiration', name: 'Inspiration', color: '#a78bfa', icon: '✨' },
 };
 
@@ -54,6 +55,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'bits',
     icon: '🖥️',
     tagline: 'RGB adds FPS. Everyone knows this.',
+    playable: true,
+  },
+  {
+    id: 'influencer',
+    friend: 'Irit',
+    name: 'Influencer Hub',
+    currency: 'followers',
+    icon: '📱',
+    tagline: 'Everyone is famous. For about fifteen minutes.',
     playable: true,
   },
   {

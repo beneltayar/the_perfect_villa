@@ -3,7 +3,7 @@ import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
 import { incomeMult } from '../../engine/multipliers';
 import { spend } from '../../engine/wallet';
-import { milestoneMult, standardExport } from '../../content/balance';
+import { exportToOthers, milestoneMult, standardExport } from '../../content/balance';
 import { CATS, HYPE, PARTTIMER_DELAY, UPGRADES, type CatDef, type CatId, type UpgId } from './config';
 
 const catDef = (id: CatId): CatDef => CATS.find((c) => c.id === id)!;
@@ -186,6 +186,6 @@ export const otakuModule: MinigameModule = {
   // Fans spend at the casino; fan art inspires the gallery (VISION §6).
   exports: (s) => {
     const m = standardExport(s.lifetime.sakura);
-    return { casino: m, gallery: m };
+    return exportToOthers('otaku', m);
   },
 };

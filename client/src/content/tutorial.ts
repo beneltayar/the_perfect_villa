@@ -78,6 +78,21 @@ export const TUTORIAL: TutStep[] = [
       s.games.battlestation.bench > 0 ||
       s.games.battlestation.items.some((i) => i.placed && i.id !== 'breadboard' && i.id !== 'potato'),
   },
+  {
+    id: 'infl-sign',
+    text: "Villa stage 3 opened Irit's Influencer Hub! Celebs in seats post and earn 👥 Followers. Sign Gym Bro Gal at the Agency.",
+    targets: ['nav-map', 'map-influencer', 'infl-tab-agency', 'infl-sign-gal'],
+    view: 'influencer',
+    done: (s) => Object.keys(s.games.influencer.signed).length > 1,
+  },
+  {
+    id: 'infl-trend',
+    text: 'Celebs in the trending niche earn ×3, and same-niche celebs collab for a bonus. When the trend moves on, tap ✨ Best lineup. Going 🔴 live boosts everyone for 30 seconds.',
+    targets: ['infl-live'],
+    view: 'influencer',
+    done: () => false,
+    ack: true,
+  },
 ];
 
 /** Dismiss an info step. */

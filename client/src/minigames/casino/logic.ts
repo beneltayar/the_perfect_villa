@@ -4,7 +4,7 @@ import type { MinigameModule, TickCtx } from '../../engine/types';
 import { incomeMult } from '../../engine/multipliers';
 import { earnNow } from '../../engine/tick';
 import { spend } from '../../engine/wallet';
-import { milestoneMult, standardExport } from '../../content/balance';
+import { exportToOthers, milestoneMult, standardExport } from '../../content/balance';
 import { BETS, CASINO_UPGRADES, CIGARS, GENS, STREAK, type CasinoUpgId, type CigarId, type GenDef, type GenId } from './config';
 import type { HandResult } from './state';
 
@@ -234,6 +234,6 @@ export const casinoModule: MinigameModule = {
   // High rollers spend their winnings elsewhere (VISION §6).
   exports: (s) => {
     const m = standardExport(s.lifetime.chips);
-    return { otaku: m, battlestation: m, gallery: m };
+    return exportToOthers('casino', m);
   },
 };
