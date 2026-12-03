@@ -1,8 +1,9 @@
 import { CURRENCIES } from '../../content/roster';
 import { fmt, fmtDuration } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
-import { Bar, BuyButton, tut } from '../../ui/common';
+import { Bar, BuyButton, tut, TabDot } from '../../ui/common';
 import { GlobalTab } from '../../ui/GlobalTab';
+import { globalsReady, upgradesReady } from '../../ui/shopDots';
 import { act, setUi, ui, useGame, type CasinoTab } from '../../ui/store';
 import { milestoneMult, nextMilestone } from '../../content/balance';
 import { BETS, CASINO_UPGRADES, CIGARS, GENS, TIER_NAMES, type GenDef } from './config';
@@ -38,10 +39,10 @@ const COLOR = CURRENCIES.chips.color;
 export function CasinoView() {
   const s = useGame();
   const tier = tierOf(s);
-  const tabs: [CasinoTab, string][] = [
+  const tabs: [CasinoTab, string, boolean?][] = [
     ['floor', 'Floor'],
-    ['upgrades', 'Upgrades'],
-    ['global', 'Global'],
+    ['upgrades', 'Upgrades', upgradesReady(s, 'casino')],
+    ['global', 'Global', globalsReady(s, 'casino')],
   ];
   return (
     <section class="view game" style={{ '--accent': COLOR }}>
@@ -53,9 +54,10 @@ export function CasinoView() {
       </div>
       <StreakMeter />
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button key={id} class={'tab' + (ui.casinoTab === id ? ' active' : '')} onClick={() => setUi({ casinoTab: id })}>
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>

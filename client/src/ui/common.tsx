@@ -50,3 +50,8 @@ export function Bar({ pct, color, pulse }: { pct: number; color?: string; pulse?
     </div>
   );
 }
+
+/** A little dot on a tab: there's something new you can buy in there. */
+export function TabDot() {
+  return <span class="tab-dot" title="Something new to buy" aria-label="something new to buy" />;
+}

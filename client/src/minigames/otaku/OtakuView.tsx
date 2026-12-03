@@ -1,8 +1,9 @@
 import { CURRENCIES } from '../../content/roster';
 import { fmt, fmtDuration } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
-import { Bar, BuyButton, tut } from '../../ui/common';
+import { Bar, BuyButton, tut, TabDot } from '../../ui/common';
 import { GlobalTab } from '../../ui/GlobalTab';
+import { globalsReady, upgradesReady } from '../../ui/shopDots';
 import { act, setUi, ui, useGame, type OtakuTab } from '../../ui/store';
 import { CATS, HYPE, TIER_NAMES, UPGRADES, type CatDef } from './config';
 import {
@@ -30,10 +31,10 @@ const COLOR = CURRENCIES.sakura.color;
 export function OtakuView() {
   const s = useGame();
   const tier = tierOf(s);
-  const tabs: [OtakuTab, string][] = [
+  const tabs: [OtakuTab, string, boolean?][] = [
     ['shelves', 'Shelves'],
-    ['upgrades', 'Upgrades'],
-    ['global', 'Global'],
+    ['upgrades', 'Upgrades', upgradesReady(s, 'otaku')],
+    ['global', 'Global', globalsReady(s, 'otaku')],
   ];
   return (
     <section class="view game" style={{ '--accent': COLOR }}>
@@ -45,13 +46,14 @@ export function OtakuView() {
       </div>
       {tier >= 2 && <HypeBanner />}
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button
             key={id}
             class={'tab' + (ui.otakuTab === id ? ' active' : '') + tut(s, `tab-${id}`)}
             onClick={() => setUi({ otakuTab: id })}
           >
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>

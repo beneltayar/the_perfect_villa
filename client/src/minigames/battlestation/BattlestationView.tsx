@@ -2,8 +2,9 @@ import { useRef, useState } from 'preact/hooks';
 import { CURRENCIES } from '../../content/roster';
 import { fmt } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
-import { BuyButton, tut } from '../../ui/common';
+import { BuyButton, tut, TabDot } from '../../ui/common';
 import { GlobalTab } from '../../ui/GlobalTab';
+import { globalsReady, upgradesReady } from '../../ui/shopDots';
 import { act, setUi, toast, ui, useGame, type BsTab } from '../../ui/store';
 import type { GameState } from '../../engine/state';
 import { BS_UPGRADES, KIND_META, PARTS, PORT_META, TIER_NAMES, partDef, workbenchSize, type PartDef, type PartKind } from './config';
@@ -45,10 +46,10 @@ const KIND_ORDER: PartKind[] = ['board', 'cpu', 'ram', 'gpu', 'storage', 'fpga',
 export function BattlestationView() {
   const s = useGame();
   const tier = tierOf(s);
-  const tabs: [BsTab, string][] = [
+  const tabs: [BsTab, string, boolean?][] = [
     ['build', 'Build'],
-    ['upgrades', 'Upgrades'],
-    ['global', 'Global'],
+    ['upgrades', 'Upgrades', upgradesReady(s, 'battlestation')],
+    ['global', 'Global', globalsReady(s, 'battlestation')],
   ];
   return (
     <section class="view game bs" style={{ '--accent': COLOR }}>
@@ -60,9 +61,10 @@ export function BattlestationView() {
       </div>
       <RigCard />
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button key={id} class={'tab' + (ui.bsTab === id ? ' active' : '')} onClick={() => setUi({ bsTab: id })}>
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>

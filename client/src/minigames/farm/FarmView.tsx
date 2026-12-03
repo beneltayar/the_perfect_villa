@@ -4,7 +4,8 @@ import { nextMilestone } from '../../content/balance';
 import { fmt } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
-import { BuyButton, tut } from '../../ui/common';
+import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
+import { BuyButton, tut, TabDot } from '../../ui/common';
 import { setSound, soundOn, wakeAudio } from '../../ui/juice';
 import { act, setUi, toast, ui, useGame, type FarmTab } from '../../ui/store';
 import { CropSvg, SprinklerSvg, type Mood } from './CropSvg';
@@ -49,12 +50,11 @@ const COLOR = CURRENCIES.cabbage.color;
 export function FarmView() {
   const s = useGame();
   const tier = tierOf(s);
-  const canLearn = VARIETIES.some((v) => !isLearned(s, v.id) && isAvailable(s, v) && s.currencies.cabbage.gte(learnCost(v)));
-  const tabs: [FarmTab, string][] = [
+  const tabs: [FarmTab, string, boolean?][] = [
     ['field', 'Field'],
-    ['seeds', canLearn ? 'Seeds •' : 'Seeds'],
-    ['shed', 'Shed'],
-    ['global', 'Global'],
+    ['seeds', 'Seeds', catalogueReady(s, 'farm')],
+    ['shed', 'Shed', upgradesReady(s, 'farm')],
+    ['global', 'Global', globalsReady(s, 'farm')],
   ];
   return (
     <section class="view game farm" style={{ '--accent': COLOR }}>
@@ -73,9 +73,10 @@ export function FarmView() {
         </span>
       </div>
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button key={id} class={'tab' + (ui.farmTab === id ? ' active' : '') + tut(s, `farm-tab-${id}`)} onClick={() => setUi({ farmTab: id })}>
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>

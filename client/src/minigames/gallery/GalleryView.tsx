@@ -3,7 +3,8 @@ import { milestoneMult, nextMilestone } from '../../content/balance';
 import { fmt } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
-import { BuyButton, tut } from '../../ui/common';
+import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
+import { BuyButton, tut, TabDot } from '../../ui/common';
 import { act, setUi, toast, ui, useGame, type GalTab } from '../../ui/store';
 import { ArtSvg } from './ArtSvg';
 import { Easel } from './Easel';
@@ -33,12 +34,11 @@ export const pct = (q: number) => `${Math.floor(q * 100)}%`;
 export function GalleryView() {
   const s = useGame();
   const tier = tierOf(s);
-  const canLearn = ARTS.some((a) => !isLearned(s, a.id) && isAvailable(s, a) && s.currencies.inspiration.gte(learnCost(a)));
-  const tabs: [GalTab, string][] = [
+  const tabs: [GalTab, string, boolean?][] = [
     ['wall', 'Wall'],
-    ['sketchbook', canLearn ? 'Sketchbook •' : 'Sketchbook'],
-    ['amit', 'Amit'],
-    ['global', 'Global'],
+    ['sketchbook', 'Sketchbook', catalogueReady(s, 'gallery')],
+    ['amit', 'Amit', upgradesReady(s, 'gallery')],
+    ['global', 'Global', globalsReady(s, 'gallery')],
   ];
   return (
     <section class="view game gallery" style={{ '--accent': COLOR }}>
@@ -55,9 +55,10 @@ export function GalleryView() {
         </span>
       </div>
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button key={id} class={'tab' + (ui.galTab === id ? ' active' : '') + tut(s, `gal-tab-${id}`)} onClick={() => setUi({ galTab: id, galPick: null })}>
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>

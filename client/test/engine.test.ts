@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { globalsReady, upgradesReady } from '../src/ui/shopDots';
+import { UPGRADES } from '../src/minigames/otaku/config';
 import { newGame } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { deserialize, serialize } from '../src/engine/save';
@@ -115,5 +117,18 @@ describe('social boosts', () => {
     expect(buffMult(s)).toBe(BOOST_CAP);
     s.buffs = [{ ...buff('old', 'group', 1.25), expiresAt: -1 }];
     expect(buffMult(s)).toBe(1);
+  });
+});
+
+describe('tab dots', () => {
+  it('light up only when a finite upgrade or global is affordable', () => {
+    const s = newGame(0);
+    expect(upgradesReady(s, 'otaku')).toBe(false);
+    expect(globalsReady(s, 'otaku')).toBe(false);
+    s.currencies.sakura = D('1e300');
+    expect(upgradesReady(s, 'otaku')).toBe(true);
+    expect(globalsReady(s, 'otaku')).toBe(true);
+    for (const u of UPGRADES) s.games.otaku.upg[u.id] = u.max;
+    expect(upgradesReady(s, 'otaku')).toBe(false);
   });
 });

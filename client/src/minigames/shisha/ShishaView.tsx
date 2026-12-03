@@ -5,7 +5,8 @@ import { nextMilestone } from '../../content/balance';
 import { fmt } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
-import { BuyButton, tut } from '../../ui/common';
+import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
+import { BuyButton, tut, TabDot } from '../../ui/common';
 import { setSound, soundOn, wakeAudio } from '../../ui/juice';
 import { act, setUi, toast, ui, useGame, type ShishaTab } from '../../ui/store';
 import { HookahSvg } from './HookahSvg';
@@ -80,12 +81,11 @@ const face = (c: Customer) => FACES[c.id % FACES.length];
 export function ShishaView() {
   const s = useGame();
   const tier = tierOf(s);
-  const canLearn = FLAVORS.some((f) => !isLearned(s, f.id) && isAvailable(s, f) && s.currencies.puffs.gte(learnCost(f)));
-  const tabs: [ShishaTab, string][] = [
+  const tabs: [ShishaTab, string, boolean?][] = [
     ['bar', 'Bar'],
-    ['menu', canLearn ? 'Menu •' : 'Menu'],
-    ['schneider', 'Schneider'],
-    ['global', 'Global'],
+    ['menu', 'Menu', catalogueReady(s, 'shisha')],
+    ['schneider', 'Schneider', upgradesReady(s, 'shisha')],
+    ['global', 'Global', globalsReady(s, 'shisha')],
   ];
   return (
     <section class="view game shisha" style={{ '--accent': COLOR }}>
@@ -104,9 +104,10 @@ export function ShishaView() {
         </span>
       </div>
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button key={id} class={'tab' + (ui.shishaTab === id ? ' active' : '') + tut(s, `shisha-tab-${id}`)} onClick={() => setUi({ shishaTab: id })}>
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>

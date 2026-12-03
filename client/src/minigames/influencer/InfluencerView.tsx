@@ -3,7 +3,8 @@ import { milestoneMult, nextMilestone } from '../../content/balance';
 import { fmt, fmtDuration } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
-import { Bar, BuyButton, tut } from '../../ui/common';
+import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
+import { Bar, BuyButton, tut, TabDot } from '../../ui/common';
 import { act, setUi, toast, ui, useGame, type InflTab } from '../../ui/store';
 import { CELEBS, IRIT_UPGRADES, LIVE, NICHES, TIER_NAMES, TREND, celebDef, type CelebDef } from './config';
 import {
@@ -43,12 +44,11 @@ const COLOR = CURRENCIES.followers.color;
 export function InfluencerView() {
   const s = useGame();
   const tier = tierOf(s);
-  const canSign = CELEBS.some((c) => !isSigned(s, c.id) && isAvailable(s, c) && s.currencies.followers.gte(signCost(c)));
-  const tabs: [InflTab, string][] = [
+  const tabs: [InflTab, string, boolean?][] = [
     ['studio', 'Studio'],
-    ['agency', canSign ? 'Agency •' : 'Agency'],
-    ['irit', 'Irit'],
-    ['global', 'Global'],
+    ['agency', 'Agency', catalogueReady(s, 'influencer')],
+    ['irit', 'Irit', upgradesReady(s, 'influencer')],
+    ['global', 'Global', globalsReady(s, 'influencer')],
   ];
   return (
     <section class="view game infl" style={{ '--accent': COLOR }}>
@@ -60,9 +60,10 @@ export function InfluencerView() {
       </div>
       <FeedCard />
       <div class="tabs">
-        {tabs.map(([id, label]) => (
+        {tabs.map(([id, label, dot]) => (
           <button key={id} class={'tab' + (ui.inflTab === id ? ' active' : '') + tut(s, `infl-tab-${id}`)} onClick={() => setUi({ inflTab: id, inflPick: null })}>
             {label}
+            {dot && <TabDot />}
           </button>
         ))}
       </div>
