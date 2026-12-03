@@ -100,6 +100,13 @@ export const TUTORIAL: TutStep[] = [
     view: 'gallery',
     done: (s) => s.games.gallery.frames.some((f) => f.art),
   },
+  {
+    id: 'farm-plant',
+    text: "Villa stage 5 opened Eli's Cabbage Farm! Tap bare soil to plant, tap a seedling to water it, tap a ripe cabbage to harvest. Or just swipe across the whole field.",
+    targets: ['nav-map', 'map-farm', 'farm-tile-0'],
+    view: 'farm',
+    done: (s) => s.games.farm.harvests > 0,
+  },
 ];
 
 /** Dismiss an info step. */

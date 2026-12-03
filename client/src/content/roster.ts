@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -15,6 +15,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   bits: { id: 'bits', name: 'Bits', color: '#3fd8f2', icon: '💾' },
   followers: { id: 'followers', name: 'Followers', color: '#ff8a65', icon: '👥' },
   inspiration: { id: 'inspiration', name: 'Inspiration', color: '#a78bfa', icon: '✨' },
+  cabbage: { id: 'cabbage', name: 'Cabbages', color: '#86d65a', icon: '🥬' },
 };
 
 export interface MinigameMeta {
@@ -73,6 +74,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'inspiration',
     icon: '🎨',
     tagline: 'Art is never finished, only sold.',
+    playable: true,
+  },
+  {
+    id: 'farm',
+    friend: 'Eli',
+    name: 'Cabbage Farm',
+    currency: 'cabbage',
+    icon: '🥬',
+    tagline: 'Grown with love. Eaten immediately.',
     playable: true,
   },
 ];

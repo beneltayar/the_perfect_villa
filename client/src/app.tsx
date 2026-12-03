@@ -4,6 +4,7 @@ import { CasinoView } from './minigames/casino/CasinoView';
 import { BattlestationView } from './minigames/battlestation/BattlestationView';
 import { InfluencerView } from './minigames/influencer/InfluencerView';
 import { GalleryView } from './minigames/gallery/GalleryView';
+import { FarmView } from './minigames/farm/FarmView';
 import { ComingSoonView } from './ui/ComingSoonView';
 import { FriendsView } from './ui/FriendsView';
 import { HubView } from './ui/HubView';
@@ -24,6 +25,7 @@ function CurrentView() {
   if (v === 'battlestation' && s.unlocked.includes('battlestation')) return <BattlestationView />;
   if (v === 'influencer' && s.unlocked.includes('influencer')) return <InfluencerView />;
   if (v === 'gallery' && s.unlocked.includes('gallery')) return <GalleryView />;
+  if (v === 'farm' && s.unlocked.includes('farm')) return <FarmView />;
   return <ComingSoonView id={v as MinigameId} />;
 }
 

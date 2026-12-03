@@ -5,10 +5,11 @@ import { casinoModule } from './casino/logic';
 import { battlestationModule } from './battlestation/logic';
 import { influencerModule } from './influencer/logic';
 import { galleryModule } from './gallery/logic';
+import { farmModule } from './farm/logic';
 
 // A function (not a top-level constant) so import cycles resolve lazily.
 export function getModules(): MinigameModule[] {
-  return [otakuModule, casinoModule, battlestationModule, influencerModule, galleryModule];
+  return [otakuModule, casinoModule, battlestationModule, influencerModule, galleryModule, farmModule];
 }
 
 export function getModule(id: MinigameId): MinigameModule | undefined {

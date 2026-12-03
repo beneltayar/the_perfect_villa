@@ -35,7 +35,7 @@ export function wakeAudio(): AudioContext | null {
   }
 }
 
-function tone(freq: number, dur: number, type: OscillatorType, vol: number, when = 0, slide = 1): void {
+export function tone(freq: number, dur: number, type: OscillatorType, vol: number, when = 0, slide = 1): void {
   const a = wakeAudio();
   if (!a) return;
   const t = a.currentTime + when;
@@ -90,3 +90,25 @@ export function fanfare(grade: string): void {
   notes.forEach((i, k) => tone(PENTA[i], 0.22, 'triangle', 0.08, k * 0.08));
   if (grade === 'S' || grade === 'A') buzz([25, 40, 25, 40, 60]);
 }
+
+/** A burst of filtered noise: splashes, crunches, thuds. */
+export function noise(dur: number, freq: number, vol: number, when = 0, type: BiquadFilterType = 'bandpass'): void {
+  const a = wakeAudio();
+  if (!a) return;
+  const t = a.currentTime + when;
+  const len = Math.max(1, Math.floor(a.sampleRate * dur));
+  const buf = a.createBuffer(1, len, a.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = a.createBufferSource();
+  src.buffer = buf;
+  const f = a.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  const g = a.createGain();
+  g.gain.value = vol;
+  src.connect(f).connect(g).connect(a.destination);
+  src.start(t);
+}
+
+export { PENTA };

@@ -13,6 +13,7 @@ export type CasinoTab = 'floor' | 'upgrades' | 'global';
 export type BsTab = 'build' | 'upgrades' | 'global';
 export type InflTab = 'studio' | 'agency' | 'irit' | 'global';
 export type GalTab = 'wall' | 'sketchbook' | 'amit' | 'global';
+export type FarmTab = 'field' | 'seeds' | 'shed' | 'global';
 
 interface Toast {
   id: number;
@@ -34,6 +35,9 @@ export interface UiState {
   galEasel: { frame: number; art: string } | null;
   /** Gallery: the frame that just got a new painting (it shines). */
   galFresh: number | null;
+  farmTab: FarmTab;
+  /** Farm: what a tap on the field does (a seed, a sprinkler, the shovel). */
+  farmTool: { kind: 'seed'; crop: string } | { kind: 'sprinkler' } | { kind: 'dig' };
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
@@ -45,7 +49,7 @@ export interface UiState {
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, farmTab: 'field', farmTool: { kind: 'seed', crop: 'green' }, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
@@ -77,7 +81,7 @@ export function setUi(patch: Partial<UiState>): void {
   notify();
 }
 
-const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'influencer', 'gallery'];
+const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm'];
 
 /** Navigate; entering a mini game puts it at the front of the quick-switch list. */
 export function go(view: ViewId): void {

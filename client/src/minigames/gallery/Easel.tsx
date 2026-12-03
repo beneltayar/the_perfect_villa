@@ -7,7 +7,7 @@ import { act, setUi, toast, useGame } from '../../ui/store';
 import { OUTLINE, type Pt } from './art';
 import { ArtSvg, StrokePath, pathD } from './ArtSvg';
 import { MASTER_Q, artDef } from './config';
-import { fanfare, lineSound, setSound, soundOn, sparkleSound, wakeAudio } from './juice';
+import { fanfare, lineSound, setSound, soundOn, sparkleSound, wakeAudio } from '../../ui/juice';
 import { hang, lightsMult, paintingUnits, tolerance } from './logic';
 import { PERFECT, distToLine, length, scorePainting, scoreStroke } from './trace';
 

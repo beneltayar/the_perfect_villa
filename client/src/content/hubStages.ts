@@ -21,7 +21,7 @@ export interface HubStage {
 }
 
 // Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
-// stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h.
+// stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -82,10 +82,23 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Let the light in. Amit insists it is for the paintings.',
     cost: { villa: 3e58, sakura: 1e42, chips: 3e42, bits: 3e41, followers: 5e52, inspiration: 3e49 },
     mult: 20,
+    unlockGames: ['farm'],
     unlockTiers: { gallery: 2 },
     offlineEff: 0.05,
     offlineCapSec: 3 * 3600,
-    unlockText: 'Gallery: Masterpieces',
+    unlockText: "Gallery: Masterpieces · Eli's Cabbage Farm",
+  },
+  {
+    id: 'garden',
+    name: 'Plant the Garden',
+    icon: '🌳',
+    desc: 'Trees, a lawn, and a suspicious number of cabbage beds.',
+    cost: { villa: 1e71, sakura: 1e49, chips: 1e49, bits: 3e51, followers: 5e62, inspiration: 5e62, cabbage: 1e58 },
+    mult: 20,
+    unlockTiers: { farm: 2 },
+    offlineEff: 0.06,
+    offlineCapSec: 4 * 3600,
+    unlockText: 'Farm: Brassica Empire',
   },
 ];
 

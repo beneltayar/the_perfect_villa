@@ -23,6 +23,8 @@ import { CELEBS, IRIT_UPGRADES } from '../src/minigames/influencer/config';
 import * as infl from '../src/minigames/influencer/logic';
 import { AMIT_UPGRADES, ARTS } from '../src/minigames/gallery/config';
 import * as gal from '../src/minigames/gallery/logic';
+import { FARM_UPGRADES, VARIETIES } from '../src/minigames/farm/config';
+import * as farm from '../src/minigames/farm/logic';
 
 interface Bot {
   name: string;
@@ -99,7 +101,22 @@ function options(s: GameState): Option[] {
         out.push({ label: `gal:upg:${u.id}`, cur: 'inspiration', cost: gal.upgradeCost(u.id, g.upg[u.id]), buy: () => gal.buyUpgrade(s, u.id) });
     }
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery'] as const) {
+  if (s.unlocked.includes('farm')) {
+    const f = s.games.farm;
+    for (const v of VARIETIES) {
+      if (!farm.isLearned(s, v.id) && farm.isAvailable(s, v)) out.push({ label: `farm:learn:${v.id}`, cur: 'cabbage', cost: farm.learnCost(v), buy: () => farm.learn(s, v.id) });
+    }
+    const land = farm.nextLand(s);
+    if (land && land.tier <= farm.tierOf(s)) out.push({ label: 'farm:land', cur: 'cabbage', cost: land.cost, buy: () => farm.buyLand(s) });
+    const spr = farm.nextSprinkler(s);
+    if (spr && spr.tier <= farm.tierOf(s) && farm.sprinklersUnlocked(s)) out.push({ label: 'farm:sprinkler', cur: 'cabbage', cost: spr.cost, buy: () => farm.buySprinkler(s) });
+    for (const u of FARM_UPGRADES) {
+      if (farm.upgradeShown(s, u.id) && f.upg[u.id] < u.max)
+        out.push({ label: `farm:upg:${u.id}`, cur: 'cabbage', cost: farm.upgradeCost(u.id, f.upg[u.id]), buy: () => farm.buyUpgrade(s, u.id) });
+    }
+    out.push({ label: 'farm:eli', cur: 'cabbage', cost: farm.eatCost(s, 1), buy: () => farm.feedEli(s, 1) });
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
@@ -174,7 +191,68 @@ function rebuild(s: GameState): void {
   }
 }
 
+/** Lay out the farm: sprinklers where they cover the most, then crops chosen greedily for the best field. */
+function layoutFarm(s: GameState): void {
+  const f = s.games.farm;
+  const tiles = farm.owned(s);
+  for (const i of tiles) farm.dig(s, i);
+  const covered = new Set<number>();
+  while (farm.sprinklersFree(s) > 0) {
+    let best = -1;
+    let gain = 0;
+    for (const i of tiles) {
+      if (f.tiles[i].spr) continue;
+      const g = farm.around(s, i).filter((j) => !covered.has(j) && !f.tiles[j].spr).length;
+      if (g > gain) {
+        gain = g;
+        best = i;
+      }
+    }
+    if (best < 0 || gain < 2) break;
+    farm.placeSprinkler(s, best);
+    farm.around(s, best).forEach((j) => covered.add(j));
+  }
+  const known = f.learned;
+  const top = farm.bestKnown(s).id;
+  for (const i of tiles) if (!f.tiles[i].spr) f.tiles[i].crop = top;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const i of tiles) {
+      if (f.tiles[i].spr) continue;
+      let bestC = f.tiles[i].crop!;
+      let bestR = farm.fieldRate(s);
+      for (const c of known) {
+        f.tiles[i].crop = c;
+        const r = farm.fieldRate(s);
+        if (r.gt(bestR.mul(1.0001))) {
+          bestR = r;
+          bestC = c;
+        }
+      }
+      f.tiles[i].crop = bestC;
+    }
+  }
+  plan = tiles.map((i) => f.tiles[i].crop);
+  planKey = farmKey(s);
+}
+let plan: (string | null)[] = [];
+let planKey = '';
+const farmKey = (s: GameState) => `${s.games.farm.land}|${s.games.farm.sprinklers}|${s.games.farm.learned.length}`;
+
+/** Walk the field: harvest, replant to plan, water. */
+function tendFarm(s: GameState): void {
+  if (farmKey(s) !== planKey) layoutFarm(s);
+  const tiles = farm.owned(s);
+  tiles.forEach((i, k) => {
+    const t = s.games.farm.tiles[i];
+    if (t.spr) return;
+    if (farm.isRipe(t)) farm.harvest(s, i);
+    if (!t.crop && plan[k]) farm.plant(s, i, plan[k]!);
+    if (t.crop && !farm.isWet(s, i)) farm.water(s, i);
+  });
+}
+
 function run(bot: Bot, maxSec: number) {
+  planKey = '';
   const s = newGame(0);
   s.tutorial.skipped = true;
   s.games.casino.betIdx = 1;
@@ -190,6 +268,7 @@ function run(bot: Bot, maxSec: number) {
   let rebuildBits = 0;
   let lastModels = -1;
   let paintFreeAt = 0;
+  let nextTend = 0;
 
   while (t < maxSec) {
     if (bot.active && s.unlocked.includes('casino') && t >= nextHand) {
@@ -219,9 +298,13 @@ function run(bot: Bot, maxSec: number) {
           paintFreeAt = t + best.drawing.strokes.length * (bot.active ? 4 : 8);
         }
       }
+      if (s.unlocked.includes('farm') && t >= nextTend) {
+        tendFarm(s);
+        nextTend = t + (bot.active ? 5 : 0);
+      }
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
-        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -235,6 +318,8 @@ function run(bot: Bot, maxSec: number) {
         pick.buy();
         const key = pick.label.split(':').slice(0, 2).join(':');
         if (pick.label.startsWith('infl:')) infl.seatBest(s);
+        if (pick.label.startsWith('farm:learn') || pick.label === 'farm:land' || pick.label.startsWith('farm:upg:basket') || pick.label.startsWith('farm:upg:drill'))
+          stamp(`${pick.label} (${fmt(farm.fieldRate(s))} 🥬/s tended, eli ${s.games.farm.eli}, ${s.games.farm.sprinklers} spr, farm boost ×${fmt(incomeMult(s, 'farm'))})`);
         if (pick.label.startsWith('gal:learn') || pick.label === 'gal:frame')
           stamp(`${pick.label} (${fmt(gal.inspirationRate(s))} ✨/s, ${s.games.gallery.frames.length} frames, gallery boost ×${fmt(incomeMult(s, 'gallery'))})`);
         if (pick.label.startsWith('infl:sign') || pick.label === 'infl:seat')
@@ -289,6 +374,6 @@ for (const bot of bots) {
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests}`,
   );
 }

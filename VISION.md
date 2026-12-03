@@ -65,6 +65,7 @@ Everyone gets the same experience, in the same order:
 | 3 | **Benel: Battlestation** | After more progress |
 | 4 | **Irit: Influencer Hub** | Villa stage 3 |
 | 5 | **Amit: The Gallery** | Villa stage 4 |
+| 6 | **Eli: Cabbage Farm** | Villa stage 5 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -215,7 +216,35 @@ A PC-building puzzle instead of a generator list.
 - **Exports:** paintings decorate the villa and the casino. Commissioned works
   multiply other mini games' output.
 
-### 5.6 Future slots (11)
+### 5.6 Eli: Cabbage Farm (farming) · **Cabbages** · leaf green · *unlocks 6th*
+
+- **Core loop:** a grid field. Tap (or swipe across) a tile to do the obvious thing:
+  plant bare soil with the selected seed, water a thirsty seedling, harvest a ripe
+  cabbage. A crop grows only while its soil is wet; hand-watering lasts 20 seconds.
+  Harvests pop out a number, and one in twenty comes out giant (×5).
+- **Automation, in steps:** sprinklers (bought, then placed on a tile) keep the 8 tiles
+  around them wet forever; the Harvest Basket picks ripe cabbages by itself; the Seed
+  Drill replants a harvested tile with the same seed. Once all three cover a tile, it
+  runs offline too.
+- **Varieties interact** with the 8 tiles around them: Red Cabbage boosts other kinds,
+  Napa makes neighbours grow faster, Savoy loves other Savoys, Kohlrabi wants variety,
+  Brussels Sprouts love Green Cabbage; at tier 2 Kale boosts other kinds, Cauliflower
+  loves a crowd, Romanesco multiplies per kind around it, and the Golden Cabbage doubles
+  its neighbours. Each variety is worth ×100 more, so cheap ones become support pieces.
+  On bare soil the field shows how much planting the selected seed there would help.
+- **Eli eats cabbage:** feeding him is the endless sink. Every helping makes every crop
+  earn +10%, doubling at the shared milestones.
+- **Tiers:**
+  1. *Backyard Patch* (villa stage 5): six varieties, a field up to 6×6, 8 sprinklers,
+     Basket, Seed Drill, Compost Heap (×1.5 per level).
+  2. *Brassica Empire* (villa stage 6): four varieties, up to 8×8, 4 more sprinklers,
+     Grow Lights (speed) and the Golden Hoe (×2 per level).
+  3. Later ideas: seasons and weather, pests, a kimchi cellar, cabbage festivals.
+- **Global upgrades:** Farmers Market (Villa Coins), Night Scarecrow (offline
+  efficiency), Root Cellar (offline time). No "all income" global, like the Gallery.
+- **Exports:** everyone in the villa eats better: the standard lifetime export.
+
+### 5.7 Future slots (10)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the
