@@ -3,6 +3,7 @@ import { HUB_STAGES } from '../content/hubStages';
 import { fmt } from '../engine/format';
 import { stageUnlocking } from '../engine/hub';
 import { tut } from './common';
+import { anyReady } from './shopDots';
 import { go, ui, useGame } from './store';
 
 /** The group has 16 friends; plots beyond the roster are empty lots for now. */
@@ -44,6 +45,7 @@ function Building({ m }: { m: MinigameMeta }) {
   const rate = ui.rates[m.currency] ?? 0;
   return (
     <button class={'plot' + (m.playable ? '' : ' soon') + tut(s, `map-${m.id}`)} style={{ '--c': color }} onClick={() => go(m.id)}>
+      {m.playable && anyReady(s, m.id) && <span class="tab-dot plot-dot" title="Something new to buy" aria-label="something new to buy" />}
       <span class="plot-icon">{m.icon}</span>
       <span class="plot-name">{m.friend}</span>
       <span class="plot-sub" style={{ color }}>

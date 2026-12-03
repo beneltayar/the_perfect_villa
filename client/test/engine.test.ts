@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { globalsReady, upgradesReady } from '../src/ui/shopDots';
+import { anyReady, globalsReady, upgradesReady } from '../src/ui/shopDots';
 import { UPGRADES } from '../src/minigames/otaku/config';
 import { newGame } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
@@ -130,5 +130,8 @@ describe('tab dots', () => {
     expect(globalsReady(s, 'otaku')).toBe(true);
     for (const u of UPGRADES) s.games.otaku.upg[u.id] = u.max;
     expect(upgradesReady(s, 'otaku')).toBe(false);
+    expect(anyReady(s, 'otaku')).toBe(true);
+    s.currencies.sakura = D(0);
+    expect(anyReady(s, 'otaku')).toBe(false);
   });
 });

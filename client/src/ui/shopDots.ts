@@ -88,3 +88,6 @@ export function catalogueReady(s: GameState, game: MinigameId): boolean {
       return false;
   }
 }
+
+/** Any of the game's tabs has a dot (for the map). */
+export const anyReady = (s: GameState, game: MinigameId): boolean => upgradesReady(s, game) || catalogueReady(s, game) || globalsReady(s, game);

@@ -752,6 +752,15 @@ main {
 .villa-plot .plot-name {
   font-size: 1rem;
 }
+.plot {
+  position: relative;
+}
+.plot-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0;
+}
 .plot.locked {
   opacity: 0.6;
 }
