@@ -7,10 +7,11 @@ import { influencerModule } from './influencer/logic';
 import { galleryModule } from './gallery/logic';
 import { farmModule } from './farm/logic';
 import { shishaModule } from './shisha/logic';
+import { spaceModule } from './space/logic';
 
 // A function (not a top-level constant) so import cycles resolve lazily.
 export function getModules(): MinigameModule[] {
-  return [otakuModule, casinoModule, battlestationModule, influencerModule, galleryModule, farmModule, shishaModule];
+  return [otakuModule, casinoModule, battlestationModule, influencerModule, galleryModule, farmModule, shishaModule, spaceModule];
 }
 
 export function getModule(id: MinigameId): MinigameModule | undefined {

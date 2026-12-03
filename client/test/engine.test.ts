@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { anyReady, globalsReady, upgradesReady } from '../src/ui/shopDots';
+import { anyReady, catalogueReady, globalsReady, upgradesReady } from '../src/ui/shopDots';
+import { MILES_UNIT } from '../src/minigames/space/config';
 import { UPGRADES } from '../src/minigames/otaku/config';
 import { newGame } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
@@ -133,5 +134,17 @@ describe('tab dots', () => {
     expect(anyReady(s, 'otaku')).toBe(true);
     s.currencies.sakura = D(0);
     expect(anyReady(s, 'otaku')).toBe(false);
+  });
+
+  it('space: Hangar for rocket parts, Control for satellites and automation; fuel never counts', () => {
+    const s = newGame(0);
+    s.unlocked.push('space');
+    s.tiers.space = 1;
+    expect(anyReady(s, 'space')).toBe(false);
+    s.currencies.miles = D(20 * MILES_UNIT);
+    expect(catalogueReady(s, 'space')).toBe(true); // the first booster
+    expect(upgradesReady(s, 'space')).toBe(false);
+    s.currencies.miles = D(1e7 * MILES_UNIT);
+    expect(upgradesReady(s, 'space')).toBe(true); // the payload bay
   });
 });

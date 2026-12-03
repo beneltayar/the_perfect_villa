@@ -22,7 +22,7 @@ export interface HubStage {
 
 // Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
 // stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
-// stage 7 ≈ 8.5 / 18 h.
+// stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -109,10 +109,23 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Somewhere to sit, sip and watch the sunset. Schneider already moved in.',
     cost: { villa: 2e83, sakura: 2e57, chips: 3e57, bits: 2e59, followers: 5e72, inspiration: 1e72, cabbage: 3e76, puffs: 3e65 },
     mult: 20,
+    unlockGames: ['space'],
     unlockTiers: { shisha: 2 },
     offlineEff: 0.07,
     offlineCapSec: 5 * 3600,
-    unlockText: 'Shisha Bar: VIP Nights',
+    unlockText: "Shisha Bar: VIP Nights · Avramoon's Space Agency",
+  },
+  {
+    id: 'pool',
+    name: 'Dig the Pool',
+    icon: '🏊',
+    desc: 'Crystal-clear water. Avramoon calls it the splashdown zone.',
+    cost: { villa: 1.5e95, sakura: 3e66, chips: 1e67, bits: 3e68, followers: 5e81, inspiration: 3e83, cabbage: 2e86, puffs: 1e86, miles: 3e76 },
+    mult: 20,
+    unlockTiers: { space: 2 },
+    offlineEff: 0.08,
+    offlineCapSec: 6 * 3600,
+    unlockText: 'Space Agency: Deep Space',
   },
 ];
 

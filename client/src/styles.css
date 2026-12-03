@@ -2278,3 +2278,435 @@ main {
     animation: none;
   }
 }
+
+/* ---------- Avramoon's Space Agency ---------- */
+.space .launch-sky {
+  position: relative;
+  height: 380px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.4s linear;
+}
+.space .launch-sky.shake {
+  animation: rocket-shake 0.09s linear infinite;
+}
+@keyframes rocket-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(1.5px, -1px);
+  }
+  75% {
+    transform: translate(-1.5px, 1px);
+  }
+}
+.space .stars {
+  position: absolute;
+  inset: -200px 0 0;
+  opacity: var(--stars);
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 150px 20px, #ffe9a8, transparent), radial-gradient(1px 1px at 60px 140px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 180px 160px, #fff, transparent);
+  background-size: 200px 200px;
+  pointer-events: none;
+}
+.space .stars.moving {
+  animation: star-fall 1.6s linear infinite;
+}
+@keyframes star-fall {
+  to {
+    transform: translateY(200px);
+  }
+}
+.space .cloud {
+  position: absolute;
+  height: 26px;
+  border-radius: 20px;
+  background: #ffffffd9;
+  box-shadow: 18px -10px 0 4px #ffffffd9, -14px -6px 0 0 #ffffffc0;
+  transition: top 0.1s linear;
+  pointer-events: none;
+}
+.space .speed-line {
+  position: absolute;
+  top: -80px;
+  width: 2px;
+  height: 70px;
+  border-radius: 2px;
+  background: linear-gradient(transparent, #ffffffcc);
+  animation: speed-line 0.45s linear infinite;
+  pointer-events: none;
+}
+@keyframes speed-line {
+  to {
+    transform: translateY(520px);
+  }
+}
+.space .ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: linear-gradient(#4d9e46, #2f6b2b);
+  border-top: 3px solid #6cc462;
+  transition: transform 1.2s ease-in;
+  pointer-events: none;
+}
+.space .phase-burn .ground,
+.space .phase-coast .ground {
+  transform: translateY(260px);
+}
+.space .phase-descent .ground {
+  transition: transform 3.6s ease-out;
+}
+.space .tower {
+  position: absolute;
+  left: calc(50% - 74px);
+  bottom: 30px;
+  width: 16px;
+  height: 190px;
+  background: repeating-linear-gradient(45deg, transparent 0 6px, #94a3b8 6px 8px), repeating-linear-gradient(-45deg, transparent 0 6px, #94a3b8 6px 8px);
+  border-left: 3px solid #64748b;
+  border-right: 3px solid #64748b;
+}
+.space .tower::after {
+  content: '';
+  position: absolute;
+  top: 60px;
+  left: 13px;
+  width: 30px;
+  height: 4px;
+  background: #64748b;
+}
+.space .rocket-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 92px;
+  margin-left: -46px;
+  transition: bottom 1.4s cubic-bezier(0.5, 0, 0.6, 1);
+  pointer-events: none;
+}
+.space .rocket-wrap.up {
+  bottom: 150px;
+}
+.space .rocket-wrap.down {
+  bottom: 30px;
+  transition: bottom 3.8s ease-out;
+  animation: chute-sway 1.4s ease-in-out infinite;
+}
+@keyframes chute-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.space .rocket-svg {
+  display: block;
+  width: 92px;
+  height: auto;
+  overflow: visible;
+}
+.space .chute-svg {
+  position: absolute;
+  left: 2px;
+  top: -64px;
+  width: 88px;
+  animation: pop-in 0.3s ease-out;
+}
+.space .flame {
+  animation: flame-flicker 0.08s ease-in-out infinite alternate;
+}
+.space .flame.small {
+  animation-duration: 0.07s;
+}
+@keyframes flame-flicker {
+  from {
+    transform: scale(0.94, 0.9);
+  }
+  to {
+    transform: scale(1.05, 1.08);
+  }
+}
+.space .exhaust {
+  position: absolute;
+  bottom: 18px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(#fff7cc, #fb923c 55%, transparent 70%);
+  animation: exhaust 0.65s ease-out forwards;
+}
+@keyframes exhaust {
+  from {
+    transform: translateY(0) scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110px) scale(2.4);
+    opacity: 0;
+  }
+}
+.space .sat-fly {
+  position: absolute;
+  top: 40px;
+  left: 30px;
+  font-size: 1.5rem;
+  animation: sat-fly 1.4s ease-out forwards;
+}
+@keyframes sat-fly {
+  from {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-120px, -60px) rotate(-40deg);
+    opacity: 0;
+  }
+}
+.space .hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 56px;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000a;
+}
+.space .hud .alt {
+  font-size: 1.9rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: #fff;
+}
+.space .hud-sub {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+.space .fuel {
+  margin-top: 6px;
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: #0006;
+  overflow: hidden;
+}
+.space .fuel i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #facc15);
+  transition: width 0.1s linear;
+}
+.space .thr-gauge {
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  bottom: 54px;
+  width: 24px;
+  border-radius: 12px;
+  background: #0008;
+  border: 2px solid #ffffff40;
+  overflow: hidden;
+  pointer-events: none;
+}
+.space .thr-gauge i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, #f97316, #facc15 60%, #fff7cc);
+  transition: height 0.1s linear;
+}
+.space .thr-gauge.max {
+  border-color: #fde047;
+  box-shadow: 0 0 12px #facc15;
+}
+.space .thr-gauge span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  text-align: center;
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+.space .countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 4px 16px #000c;
+  animation: count-pop 0.5s ease-out;
+  pointer-events: none;
+}
+.space .countdown.liftoff {
+  font-size: 2.4rem;
+  color: #fde047;
+  align-items: flex-start;
+  padding-top: 90px;
+}
+@keyframes count-pop {
+  from {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.space .sky-banner {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  max-width: 88%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #000a;
+  border: 1px solid #ffffff40;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: banner-in 0.35s ease-out;
+  pointer-events: none;
+}
+.space .sky-banner.record {
+  background: linear-gradient(90deg, #f59e0b, #f43f5e);
+  border-color: #fde047;
+  font-size: 1rem;
+}
+.space .banner-icon {
+  display: inline-block;
+  animation: pop-in 0.4s ease-out;
+}
+@keyframes banner-in {
+  from {
+    transform: translate(-50%, -14px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.space .sky-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #fff;
+  text-shadow: 0 2px 6px #000c;
+  pointer-events: none;
+}
+.space .sky-hint.pulse,
+.space .sky-hint.urgent {
+  animation: hint-bounce 0.8s ease-in-out infinite;
+}
+@keyframes hint-bounce {
+  50% {
+    transform: scale(1.12);
+  }
+}
+.space .sky-hint.urgent {
+  color: #fde047;
+  animation-duration: 0.35s;
+}
+.space .deploy-btn {
+  position: absolute;
+  right: 46px;
+  bottom: 70px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 2px solid #fde047;
+  background: #1e293bee;
+  font-weight: 800;
+  cursor: pointer;
+  animation: hint-bounce 0.9s ease-in-out infinite;
+}
+.space .orbit-strip .orbit-slots {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.space .orbit-slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px 6px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  overflow: hidden;
+}
+.space .orbit-slot.on {
+  border: 1px solid var(--accent);
+  color: var(--text);
+}
+.space .orbit-slot.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--left);
+  background: var(--accent);
+}
+.space .avramoon-says {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slidein 0.25s ease-out;
+}
+.space .hangar-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.space .hangar-rocket {
+  width: 64px;
+  flex: none;
+}
+.space .engine-row.current {
+  border-color: var(--accent);
+}
+.space .engine-row.future {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .space .launch-sky.shake,
+  .space .flame,
+  .space .stars.moving,
+  .space .speed-line,
+  .space .rocket-wrap.down {
+    animation: none;
+  }
+}

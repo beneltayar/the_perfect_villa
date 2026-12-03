@@ -20,6 +20,8 @@ import { FARM_UPGRADES, VARIETIES } from '../minigames/farm/config';
 import * as farm from '../minigames/farm/logic';
 import { FLAVORS, SHISHA_UPGRADES } from '../minigames/shisha/config';
 import * as shisha from '../minigames/shisha/logic';
+import { SPACE_UPGRADES } from '../minigames/space/config';
+import * as space from '../minigames/space/logic';
 
 const can = (s: GameState, cur: CurrencyId, cost: Decimal | null | undefined): boolean => !!cost && s.currencies[cur].gte(cost);
 
@@ -28,7 +30,7 @@ export function globalsReady(s: GameState, game: MinigameId): boolean {
   return globalsFor(s, game).some((g) => !isMaxed(s, g) && can(s, g.currency, globalCostOf(g, globalLevel(s, g.id))));
 }
 
-/** The game's upgrade tab (Upgrades, Irit, Amit, Shed, Schneider). */
+/** The game's upgrade tab (Upgrades, Irit, Amit, Shed, Schneider, Mission Control). */
 export function upgradesReady(s: GameState, game: MinigameId): boolean {
   switch (game) {
     case 'otaku': {
@@ -67,10 +69,20 @@ export function upgradesReady(s: GameState, game: MinigameId): boolean {
       if (tier >= 2 && can(s, 'puffs', shisha.nextVip(s))) return true;
       return SHISHA_UPGRADES.some((d) => shisha.upgradeShown(s, d.id) && u[d.id] < d.max && can(s, 'puffs', shisha.upgradeCost(d.id, u[d.id])));
     }
+    case 'space': {
+      const r = s.games.space;
+      const tier = space.tierOf(s);
+      const slot = space.nextSlot(s);
+      const pilot = space.nextAutopilot(s);
+      if (slot && slot.tier <= tier && can(s, 'miles', slot.cost)) return true;
+      if (!r.autoLaunch && can(s, 'miles', space.autoLaunchCost())) return true;
+      if (pilot && pilot.tier <= tier && can(s, 'miles', pilot.cost)) return true;
+      return spaceUpgReady(s, 'control');
+    }
   }
 }
 
-/** The game's catalogue tab (Agency, Sketchbook, Seeds, Menu): a new thing to unlock. */
+/** The game's catalogue tab (Agency, Sketchbook, Seeds, Menu, Hangar): a new thing to unlock. */
 export function catalogueReady(s: GameState, game: MinigameId): boolean {
   switch (game) {
     case 'influencer':
@@ -84,9 +96,24 @@ export function catalogueReady(s: GameState, game: MinigameId): boolean {
       if (pipe && pipe.tier <= shisha.tierOf(s) && can(s, 'puffs', pipe.cost)) return true;
       return FLAVORS.some((f) => !shisha.isLearned(s, f.id) && shisha.isAvailable(s, f) && can(s, 'puffs', shisha.learnCost(f)));
     }
+    case 'space': {
+      const tier = space.tierOf(s);
+      const eng = space.nextEngine(s);
+      const fins = space.nextFins(s);
+      const boost = space.nextBooster(s);
+      if (eng && space.isAvailable(s, eng.e) && can(s, 'miles', eng.cost)) return true;
+      if (fins && fins.tier <= tier && can(s, 'miles', fins.cost)) return true;
+      if (boost && boost.tier <= tier && can(s, 'miles', boost.cost)) return true;
+      return spaceUpgReady(s, 'hangar');
+    }
     default:
       return false;
   }
+}
+
+function spaceUpgReady(s: GameState, tab: 'hangar' | 'control'): boolean {
+  const u = s.games.space.upg;
+  return SPACE_UPGRADES.some((d) => d.tab === tab && space.upgradeShown(s, d.id) && u[d.id] < d.max && can(s, 'miles', space.upgradeCost(d.id, u[d.id])));
 }
 
 /** Any of the game's tabs has a dot (for the map). */

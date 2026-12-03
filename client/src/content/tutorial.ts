@@ -114,6 +114,13 @@ export const TUTORIAL: TutStep[] = [
     view: 'shisha',
     done: (s) => s.games.shisha.customers.some((c) => c.phase === 'smoke') || s.games.shisha.served > 0,
   },
+  {
+    id: 'space-launch',
+    text: "Villa stage 7 opened Avramoon's Space Agency! Tap the rocket to launch, then keep tapping as fast as you can: faster taps, more thrust. Every km flown pays 🌙 Moon Miles.",
+    targets: ['nav-map', 'map-space', 'space-pad'],
+    view: 'space',
+    done: (s) => s.games.space.flights > 0,
+  },
 ];
 
 /** Dismiss an info step. */

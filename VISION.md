@@ -67,6 +67,7 @@ Everyone gets the same experience, in the same order:
 | 5 | **Amit: The Gallery** | Villa stage 4 |
 | 6 | **Eli: Cabbage Farm** | Villa stage 5 |
 | 7 | **Schneider: Shisha Bar** | Villa stage 6 |
+| 8 | **Avramoon: Space Agency** | Villa stage 7 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -273,7 +274,37 @@ A PC-building puzzle instead of a generator list.
   Coal Stockpile (offline time). No "all income" global.
 - **Exports:** the standard lifetime export.
 
-### 5.8 Future slots (9)
+### 5.8 Avramoon: Space Agency (tap-to-fly) · **Moon Miles** · teal · *unlocks 8th*
+
+- **Core loop:** Avramoon is building the next great space agency. Tap the rocket to
+  launch; after a 3-2-1 countdown it burns for 8 seconds. Every tap opens the throttle,
+  and it slides back on its own, so tapping fast keeps it at full thrust (about 6 taps a
+  second). An untouched rocket idles at 15%. Then the engine cuts out, the rocket coasts,
+  and a parachute brings it home. Every km flown pays Moon Miles, as you fly. The sky
+  darkens into space as you climb, and banners mark what you pass: the planes, the edge
+  of space, the Moon, Mars, the nearest star, the edge of the universe, and beyond.
+- **Rocket parts (the Hangar):** engines (each ×100 speed, unlocked by lifetime Moon
+  Miles), fins (each set ×4), strap-on boosters (each adds the engine's speed again),
+  Bigger Tanks (longer burn), Pointy Nose Cone (+20% speed per level), and Rocket Fuel
+  (the endless sink: +10% per barrel, doubling at milestones). Every part shows on the
+  rocket.
+- **Satellites:** a payload bay lets each flight carry one satellite. Tap Deploy in the
+  air: each one in orbit adds +50% Moon Miles for 3 minutes (Higher Orbits makes it
+  longer). One per slot, so the boost is capped (up to ×3.5 with five slots).
+- **Automation (Mission Control):** the launch crew relaunches whenever the pad is free,
+  even offline; the autopilot holds the throttle at 30% → 90% in the air and deploys
+  satellites by itself. Tapping always beats it.
+- **Tiers:**
+  1. *Garage Rocketry* (villa stage 7): six engines, four fin sets, ten boosters, three
+     satellite slots, two autopilot levels.
+  2. *Deep Space* (villa stage 8): four engines, two fin sets, heavy boosters, more
+     slots, smarter autopilots, Billionaire Sponsors (×2 Moon Miles per level).
+  3. Later ideas: crewed missions, a Moon base, racing other agencies.
+- **Global upgrades:** Live Broadcast (Villa Coins), Night Shift (offline efficiency),
+  Spare Fuel Tanks (offline time). No "all income" global.
+- **Exports:** the standard lifetime export.
+
+### 5.9 Future slots (8)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the

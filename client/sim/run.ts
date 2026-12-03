@@ -28,6 +28,8 @@ import { FARM_UPGRADES, VARIETIES } from '../src/minigames/farm/config';
 import * as farm from '../src/minigames/farm/logic';
 import { FLAVORS, PIPES, SHISHA_UPGRADES } from '../src/minigames/shisha/config';
 import * as shisha from '../src/minigames/shisha/logic';
+import { ENGINES, FINS, SPACE_UPGRADES } from '../src/minigames/space/config';
+import * as space from '../src/minigames/space/logic';
 
 interface Bot {
   name: string;
@@ -139,7 +141,26 @@ function options(s: GameState): Option[] {
     }
     out.push({ label: 'bar:coal', cur: 'puffs', cost: shisha.coalCost(s, 1), buy: () => shisha.buyCoal(s, 1) });
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha'] as const) {
+  if (s.unlocked.includes('space')) {
+    const r = s.games.space;
+    const tier = space.tierOf(s);
+    const eng = space.nextEngine(s);
+    if (eng && space.isAvailable(s, eng.e)) out.push({ label: `space:engine:${eng.e.id}`, cur: 'miles', cost: eng.cost, buy: () => space.buyEngine(s) });
+    const fins = space.nextFins(s);
+    if (fins && fins.tier <= tier) out.push({ label: 'space:fins', cur: 'miles', cost: fins.cost, buy: () => space.buyFins(s) });
+    const boost = space.nextBooster(s);
+    if (boost && boost.tier <= tier) out.push({ label: 'space:booster', cur: 'miles', cost: boost.cost, buy: () => space.buyBooster(s) });
+    const slot = space.nextSlot(s);
+    if (slot && slot.tier <= tier) out.push({ label: 'space:slot', cur: 'miles', cost: slot.cost, buy: () => space.buySlot(s) });
+    if (!r.autoLaunch) out.push({ label: 'space:autolaunch', cur: 'miles', cost: space.autoLaunchCost(), buy: () => space.buyAutoLaunch(s) });
+    const pilot = space.nextAutopilot(s);
+    if (pilot && pilot.tier <= tier) out.push({ label: 'space:autopilot', cur: 'miles', cost: pilot.cost, buy: () => space.buyAutopilot(s) });
+    for (const u of SPACE_UPGRADES)
+      if (space.upgradeShown(s, u.id) && r.upg[u.id] < u.max)
+        out.push({ label: `space:upg:${u.id}`, cur: 'miles', cost: space.upgradeCost(u.id, r.upg[u.id]), buy: () => space.buyUpgrade(s, u.id) });
+    out.push({ label: 'space:fuel', cur: 'miles', cost: space.fuelCost(s, 1), buy: () => space.buyFuel(s, 1) });
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
@@ -214,7 +235,24 @@ function tally(s: GameState): Tally {
     add('shisha', b.coal > 0, 'puffs', shisha.coalCost(s, 1));
     for (const u of SHISHA_UPGRADES) add('shisha', b.upg[u.id] > 0, 'puffs', shisha.upgradeCost(u.id, 0), shisha.upgradeShown(s, u.id));
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha'] as const) {
+  if (s.unlocked.includes('space')) {
+    const r = s.games.space;
+    const tier = space.tierOf(s);
+    const eng = space.nextEngine(s);
+    ENGINES.slice(1).forEach((e, i) => add('space', r.engine > i, 'miles', eng?.i === i + 1 ? eng.cost : null, space.isAvailable(s, e)));
+    const fins = space.nextFins(s);
+    FINS.slice(1).forEach((f, i) => add('space', r.fins > i, 'miles', fins?.i === i + 1 ? fins.cost : null, f.tier <= tier));
+    const boost = space.nextBooster(s);
+    add('space', r.boosters > 0, 'miles', boost?.cost ?? null, !!boost && boost.tier <= tier);
+    const slot = space.nextSlot(s);
+    add('space', r.slots > 0, 'miles', slot?.cost ?? null, !!slot && slot.tier <= tier);
+    add('space', r.autoLaunch, 'miles', space.autoLaunchCost());
+    const pilot = space.nextAutopilot(s);
+    add('space', r.autopilot > 0, 'miles', pilot?.cost ?? null, !!pilot && pilot.tier <= tier);
+    add('space', r.fuel > 0, 'miles', space.fuelCost(s, 1));
+    for (const u of SPACE_UPGRADES) add('space', r.upg[u.id] > 0, 'miles', space.upgradeCost(u.id, 0), space.upgradeShown(s, u.id));
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) add('global', globalLevel(s, g.id) > 0, g.currency, globalCostOf(g, 0));
   }
@@ -407,7 +445,7 @@ function run(bot: Bot, maxSec: number) {
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
         stages.push({ t, name: st.name });
-        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))}, bar ×${fmt(incomeMult(s, 'shisha'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))}, bar ×${fmt(incomeMult(s, 'shisha'))}, space ×${fmt(incomeMult(s, 'space'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -425,6 +463,8 @@ function run(bot: Bot, maxSec: number) {
           stamp(`${pick.label} (${fmt(farm.fieldRate(s))} 🥬/s tended, eli ${s.games.farm.eli}, ${s.games.farm.sprinklers} spr, farm boost ×${fmt(incomeMult(s, 'farm'))})`);
         if (pick.label.startsWith('bar:learn') || pick.label === 'bar:pipe' || pick.label === 'bar:waiter' || pick.label === 'bar:vip')
           stamp(`${pick.label} (${fmt(shisha.fullBarRate(s))} 💨/s full, ${s.games.shisha.seats}+${s.games.shisha.vipSeats} seats, ${s.games.shisha.waiters} waiters, served ${s.games.shisha.served} lost ${s.games.shisha.lost}, bar boost ×${fmt(incomeMult(s, 'shisha'))})`);
+        if (pick.label.startsWith('space:engine') || pick.label === 'space:fins' || pick.label === 'space:slot' || pick.label === 'space:autolaunch' || pick.label === 'space:autopilot')
+          stamp(`${pick.label} (${fmt(space.fullRate(s))} 🌙/s flat out, auto ${fmt(space.autoRate(s))}, ${s.games.space.boosters} boosters, best ${fmt(s.games.space.best)} km, space boost ×${fmt(incomeMult(s, 'space'))})`);
         if (pick.label.startsWith('gal:learn') || pick.label === 'gal:frame')
           stamp(`${pick.label} (${fmt(gal.inspirationRate(s))} ✨/s, ${s.games.gallery.frames.length} frames, gallery boost ×${fmt(incomeMult(s, 'gallery'))})`);
         if (pick.label.startsWith('infl:sign') || pick.label === 'infl:seat')
@@ -453,6 +493,19 @@ function run(bot: Bot, maxSec: number) {
     if (bot.active && s.unlocked.includes('shisha') && t >= nextBar) {
       shisha.waiterAct(s);
       nextBar = t + 1.5;
+    }
+    // Fly the rocket: the active player relaunches at once and taps hard; the semi-idle one launches at each check-in.
+    if (s.unlocked.includes('space')) {
+      const r = s.games.space;
+      if (bot.active) {
+        if (r.phase === 'pad') space.launch(s);
+        if (r.phase === 'countdown' || r.phase === 'burn') r.thr = Math.max(r.thr, 0.85);
+        space.deploy(s);
+      } else {
+        const since = t - (nextCheck - bot.checkEvery);
+        if (since >= 0 && since < dt) space.launch(s);
+        if (since < 3) space.deploy(s);
+      }
     }
     if (t % 60 === 0) samples.push({ t, items: tally(s) });
     advance(s, dt);
@@ -488,7 +541,7 @@ for (const bot of bots) {
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests} puffs=${fmt(s.lifetime.puffs)} seats=${s.games.shisha.seats}+${s.games.shisha.vipSeats} waiters=${s.games.shisha.waiters} pipe=${s.games.shisha.pipe} coal=${s.games.shisha.coal} barUpg=${JSON.stringify(s.games.shisha.upg)} menu=${s.games.shisha.learned.join(',')} served=${s.games.shisha.served} lost=${s.games.shisha.lost}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests} puffs=${fmt(s.lifetime.puffs)} seats=${s.games.shisha.seats}+${s.games.shisha.vipSeats} waiters=${s.games.shisha.waiters} pipe=${s.games.shisha.pipe} coal=${s.games.shisha.coal} barUpg=${JSON.stringify(s.games.shisha.upg)} menu=${s.games.shisha.learned.join(',')} served=${s.games.shisha.served} lost=${s.games.shisha.lost} miles=${fmt(s.lifetime.miles)} engine=${s.games.space.engine} fins=${s.games.space.fins} boosters=${s.games.space.boosters} slots=${s.games.space.slots} pilot=${s.games.space.autopilot} fuel=${s.games.space.fuel} spaceUpg=${JSON.stringify(s.games.space.upg)} flights=${s.games.space.flights} best=${fmt(s.games.space.best)}`,
   );
 }
 if (chartAt > 0) writeFileSync(process.argv[chartAt + 1], JSON.stringify(chart));
