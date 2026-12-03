@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { ROSTER } from '../content/roster';
 import { fmtDuration } from '../engine/format';
 import { buffMult } from '../engine/multipliers';
+import { BOOST_CAP, boostText } from '../content/balance';
 import { getAuth, signInWithGoogle, signOut } from '../net/auth';
 import { ONLINE_CONFIGURED } from '../net/config';
 import { sendBoost, social, type Friend } from '../net/sync';
@@ -72,6 +73,7 @@ function MyBuffs() {
   return (
     <div class="card">
       <div class="card-title">Your boosts {live.length > 0 && <span class="chip hot">×{buffMult(s).toFixed(2)} income</span>}</div>
+      <div class="muted small">Boosts add up, to at most ×{BOOST_CAP}.</div>
       {live.length === 0 ? (
         <div class="muted small">None right now. High-five an online friend, or wait for someone to hit a milestone.</div>
       ) : (
@@ -79,7 +81,7 @@ function MyBuffs() {
           <div key={b.id} class="row between tight small buff-row">
             <span>{b.label}</span>
             <span class="muted">
-              ×{b.mult} · {fmtDuration((b.expiresAt - Date.now()) / 1000)}
+              {boostText(b.mult)} · {fmtDuration((b.expiresAt - Date.now()) / 1000)}
             </span>
           </div>
         ))

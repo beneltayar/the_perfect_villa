@@ -413,14 +413,17 @@ Progression is fully personal. The social layer has two parts, **viewing** and
   achievements and recent activity ("Skuchi just opened the VIP Floor 🎰"). Nobody
   can change another player's game.
 - **Friend boost (high five):** when two friends are online at once, each can press
-  *Boost* on the other. Both get a temporary multiplier (for example ×2 for 10 minutes)
-  and the boost has a cooldown. Boosting the friend whose mini game you're playing
+  *Boost* on the other. Both get +100% income for 10 minutes, and the boost has a
+  cooldown. Boosting the friend whose mini game you're playing
   gives a bonus ("you're playing Skuchi's casino *and* Skuchi is online").
 - **Group buffs:** some individual achievements, and hours played, fire a **buff for
   everyone in the group** (for example "Amit finished the Art Wing → everyone gets
   ×1.5 Inspiration for 24 h", or "the group played 40 hours this week → +10% all
   output for a week"). This is how one person's play helps everyone and pushes people
-  to log in. Buffs are temporary or small, so nobody is carried.
+  to log in. Buffs are temporary or small, so nobody is carried. Today: each villa stage
+  a friend builds gives everyone +25% for 24 h.
+- **Boosts add, they don't multiply:** +100% and two +25% make ×2.5, not ×3.1, and the
+  total is capped at ×3. Multiplying them made a group of two reach ×7.
 - **No PvP and no stealing.** Every interaction is positive-sum.
 
 ## 10. Acts

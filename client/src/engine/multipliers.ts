@@ -1,7 +1,7 @@
 import type { MinigameId } from '../content/roster';
 import { ALL_GLOBALS } from '../content/globals';
 import { HUB_STAGES } from '../content/hubStages';
-import { FRIEND_BOOST_CAP, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
+import { BOOST_CAP, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
 import { getModules } from '../minigames/registry';
 import type { GameState } from './state';
 import { globalLevel } from './globals';
@@ -30,16 +30,11 @@ export function importMult(s: GameState, game: MinigameId): number {
   return m;
 }
 
-/** Friend high fives (additive, capped) × group buffs (multiplicative). */
+/** Friend high fives and group buffs: their bonuses add up (+100% and +25% make ×2.25), capped. */
 export function buffMult(s: GameState): number {
-  let friend = 0;
-  let group = 1;
-  for (const b of s.buffs) {
-    if (b.expiresAt <= s.lastSeen) continue;
-    if (b.kind === 'friend') friend += b.mult - 1;
-    else group *= b.mult;
-  }
-  return Math.min(1 + friend, FRIEND_BOOST_CAP) * group;
+  let add = 0;
+  for (const b of s.buffs) if (b.expiresAt > s.lastSeen) add += b.mult - 1;
+  return Math.min(1 + add, BOOST_CAP);
 }
 
 /** Everything that multiplies a mini game's income from outside it. */

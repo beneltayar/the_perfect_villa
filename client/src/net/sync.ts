@@ -8,6 +8,7 @@ import { deserialize, serialize } from '../engine/save';
 import type { Buff, GameEvent, GameState } from '../engine/state';
 import { getState, refresh, replaceState, toast } from '../ui/store';
 import { setSignedIn } from '../engine/multipliers';
+import { boostText } from '../content/balance';
 import { getAuth, getSupabase, initAuth, onAuthChange } from './auth';
 import { ONLINE_CONFIGURED, SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
 
@@ -216,7 +217,7 @@ export async function poll(): Promise<void> {
 
 function announceNew(old: Buff[], next: Buff[]) {
   const seen = new Set(old.map((b) => b.id));
-  for (const b of next) if (!seen.has(b.id)) toast(`${b.label}: income ×${b.mult}`, 5000);
+  for (const b of next) if (!seen.has(b.id)) toast(`${b.label}: income ${boostText(b.mult)}`, 5000);
 }
 
 export async function sendBoost(friend: Friend): Promise<void> {

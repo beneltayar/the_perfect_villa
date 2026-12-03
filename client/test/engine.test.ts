@@ -3,12 +3,12 @@ import { newGame } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { deserialize, serialize } from '../src/engine/save';
 import { simulateOffline } from '../src/engine/offline';
-import { offlineCapSec, offlineEff } from '../src/engine/multipliers';
+import { buffMult, offlineCapSec, offlineEff } from '../src/engine/multipliers';
 import { buyStage } from '../src/engine/hub';
 import { D } from '../src/engine/decimal';
 import { fmt } from '../src/engine/format';
 import { buyShelf, restock, shelfCost } from '../src/minigames/otaku/logic';
-import { OFFLINE } from '../src/content/balance';
+import { BOOST_CAP, OFFLINE } from '../src/content/balance';
 
 describe('otaku', () => {
   it('sells only while stocked', () => {
@@ -102,5 +102,18 @@ describe('format', () => {
     expect(fmt(D('1e81'))).toBe('1.00A');
     expect(fmt(D('123e156'))).toBe('123Z');
     expect(fmt(D('1e159'))).toBe('1.00e159');
+  });
+});
+
+describe('social boosts', () => {
+  it('add up instead of multiplying, and stop at the cap', () => {
+    const s = newGame(0);
+    const buff = (id: string, kind: 'friend' | 'group', mult: number) => ({ id, kind, mult, expiresAt: 1e15, label: id });
+    s.buffs = [buff('hi5', 'friend', 2), buff('a', 'group', 1.25), buff('b', 'group', 1.25)];
+    expect(buffMult(s)).toBeCloseTo(2.5);
+    s.buffs.push(buff('c', 'group', 1.25), buff('d', 'group', 1.25), buff('e', 'group', 1.25));
+    expect(buffMult(s)).toBe(BOOST_CAP);
+    s.buffs = [{ ...buff('old', 'group', 1.25), expiresAt: -1 }];
+    expect(buffMult(s)).toBe(1);
   });
 });

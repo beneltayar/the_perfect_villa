@@ -69,5 +69,11 @@ export function milestoneMult(owned: number): number {
 
 export const nextMilestone = (owned: number): number | null => MILESTONES.find((m) => m > owned) ?? null;
 
-/** Friend high fives add up (×2 each → +1×), capped so a big group can't stack them forever. */
-export const FRIEND_BOOST_CAP = 5;
+/**
+ * Social boosts add up instead of multiplying: a high five is +100%, a friend's villa stage +25%.
+ * The total is capped so a busy group can't stack them forever.
+ */
+export const BOOST_CAP = 3;
+
+/** How a boost reads in the UI: ×1.25 → "+25%". */
+export const boostText = (mult: number): string => `+${Math.round((mult - 1) * 100)}%`;
