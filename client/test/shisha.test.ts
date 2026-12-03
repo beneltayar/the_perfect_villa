@@ -5,7 +5,7 @@ import { deserialize, serialize } from '../src/engine/save';
 import { newGame, type GameState } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { HUB_STAGES } from '../src/content/hubStages';
-import { BASE_STAY, MATCH_MULT, ORDER_PATIENCE, QUEUE_MAX, QUEUE_PATIENCE, VIP_MULT } from '../src/minigames/shisha/config';
+import { BASE_STAY, MATCH_MULT, ORDER_PATIENCE, QUEUE_MAX, QUEUE_PATIENCE, SCHNEIDER_SHARE, VIP_MULT, flavorDef } from '../src/minigames/shisha/config';
 import {
   VIP_BASE,
   buyPipe,
@@ -13,7 +13,10 @@ import {
   buyUpgrade,
   buyVip,
   counter,
+  customerRate,
   customerUnits,
+  puffRate,
+  schneiderRate,
   hireWaiter,
   learn,
   menu,
@@ -90,6 +93,31 @@ describe('shisha bar', () => {
     serve(s, 0, 'apple');
     serve(s, 1, 'apple');
     expect(customerUnits(s, a) / customerUnits(s, b)).toBeCloseTo(MATCH_MULT);
+  });
+
+  it('every taste on the menu pays like the best one, and Schneider keeps most of it', () => {
+    const s = game(1);
+    for (const f of ['mint', 'grape']) learn(s, f);
+    const a = guest(s, seatColor(0), 'apple');
+    const b = guest(s, seatColor(1), 'grape');
+    seat(s, a.id, 0);
+    seat(s, b.id, 1);
+    serve(s, 0, 'apple');
+    serve(s, 1, 'grape');
+    expect(customerUnits(s, a)).toBeCloseTo(customerUnits(s, b));
+    expect(customerUnits(s, a)).toBeCloseTo(flavorDef('grape').value * MATCH_MULT);
+    const guestShare = customerRate(s, a).add(customerRate(s, b));
+    expect(schneiderRate(s).div(guestShare).toNumber()).toBeGreaterThan(SCHNEIDER_SHARE / (1 - SCHNEIDER_SHARE));
+    expect(puffRate(s).toNumber()).toBeCloseTo(schneiderRate(s).add(guestShare).toNumber());
+  });
+
+  it('Schneider smokes on his own couch even with an empty bar, offline too', () => {
+    const s = game();
+    s.games.shisha.arrive = -1e9;
+    s.lifetime.puffs = D(0);
+    advance(s, 10, true);
+    expect(s.games.shisha.customers).toHaveLength(0);
+    expect(s.lifetime.puffs.gt(0)).toBe(true);
   });
 
   it('impatient customers walk out, at the door and on the couch', () => {

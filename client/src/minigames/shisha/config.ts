@@ -5,13 +5,14 @@ import type { GlobalUpgradeDef } from '../../engine/types';
  *
  * Customers queue at the door, each wearing a colour. Seat them on a couch (their own colour
  * makes them twice as happy and pays ×2), then bring the flavour they ask for. While they smoke
- * they pay every second; when they leave they tip. Customers who wait too long walk out.
+ * they pay every second; when they leave they tip. Every taste on the menu is worth the same: your
+ * best one. Schneider smokes it on his big couch and keeps most of what each guest brings in. Customers who wait too long walk out.
  * Waiters seat and serve by themselves, so the bar keeps going while you're away.
  *
  * Prices are written in "units" of this many Puffs: about a second of one customer smoking the
  * first flavour, for a typical player when the bar opens (villa stage 6).
  */
-export const PUFF_UNIT = 1e42;
+export const PUFF_UNIT = 4e42;
 
 /** Couch colours, in the order couches are added. */
 export const COLORS = [
@@ -40,6 +41,8 @@ export const MATCH_MULT = 2;
 /** VIPs pay this much more, sit only on VIP couches, and are twice as impatient. */
 export const VIP_MULT = 5;
 export const VIP_CHANCE = 0.12;
+/** Schneider smokes along with every guest and keeps this share of what they bring in. */
+export const SCHNEIDER_SHARE = 0.8;
 /** Base tip, as a share of what a customer paid. */
 export const BASE_TIP = 0.1;
 
@@ -48,7 +51,7 @@ export interface Flavor {
   name: string;
   icon: string;
   tier: number;
-  /** Puffs per second while smoking (in units). */
+  /** What every pipe in the bar is worth per second once this is your best taste (in units). */
   value: number;
   /** One-time price to put it on the menu, in units (0 = from the start). */
   cost: number;

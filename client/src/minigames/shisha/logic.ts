@@ -18,6 +18,7 @@ import {
   PUFF_UNIT,
   QUEUE_MAX,
   QUEUE_PATIENCE,
+  SCHNEIDER_SHARE,
   SEAT_COSTS,
   SHISHA_UPGRADES,
   START_SEATS,
@@ -83,25 +84,35 @@ export const pipeOf = (s: GameState) => PIPES[bar(s).pipe];
 /** Everything inside the bar that multiplies every customer. */
 export const barMult = (s: GameState): number => pipeOf(s).mult * coalMult(bar(s).coal) * 2 ** bar(s).upg.lounge;
 
-/** Units per second a smoking customer pays, before outside boosts. */
+/** The best taste you stock: Schneider smokes it, and it sets what every pipe in the bar is worth. */
+export const bestTaste = (s: GameState): Flavor => menu(s)[0] ?? FLAVORS[0];
+
+/**
+ * Units per second a smoking customer brings in, before outside boosts. Every taste on the menu is
+ * worth the same (your best one), so it never matters which one they ordered.
+ */
 export function customerUnits(s: GameState, c: Customer): number {
-  return flavorDef(c.flavor).value * barMult(s) * (c.match ? MATCH_MULT : 1) * (c.color < 0 ? VIP_MULT : 1);
+  return bestTaste(s).value * barMult(s) * (c.match ? MATCH_MULT : 1) * (c.color < 0 ? VIP_MULT : 1);
 }
 
-export const customerRate = (s: GameState, c: Customer): Decimal => D(customerUnits(s, c)).mul(incomeMult(s, 'shisha'));
+/** Schneider's own pipe, on his big couch: always lit, even with an empty bar. */
+export const schneiderUnits = (s: GameState): number => bestTaste(s).value * barMult(s);
 
-/** Puffs per second right now, from everyone smoking. */
-export function puffRate(s: GameState): Decimal {
-  const u = bar(s).customers.reduce((a, c) => a + (c.phase === 'smoke' ? customerUnits(s, c) : 0), 0);
-  return D(u).mul(incomeMult(s, 'shisha'));
-}
+const smokingUnits = (s: GameState): number => bar(s).customers.reduce((a, c) => a + (c.phase === 'smoke' ? customerUnits(s, c) : 0), 0);
+
+/** What a customer pays themselves; Schneider takes the rest (he smokes along with every guest). */
+export const customerRate = (s: GameState, c: Customer): Decimal => D(customerUnits(s, c) * (1 - SCHNEIDER_SHARE)).mul(incomeMult(s, 'shisha'));
+
+/** Schneider's couch: his own pipe plus his share of everyone smoking. */
+export const schneiderRate = (s: GameState): Decimal => D(schneiderUnits(s) + SCHNEIDER_SHARE * smokingUnits(s)).mul(incomeMult(s, 'shisha'));
+
+/** Puffs per second right now, from everyone smoking (Schneider included). */
+export const puffRate = (s: GameState): Decimal => D(schneiderUnits(s) + smokingUnits(s)).mul(incomeMult(s, 'shisha'));
 
 /** What a full bar of matched customers on the top flavour would pay per second, with tips. */
 export function fullBarRate(s: GameState): Decimal {
-  const top = menu(s)[0];
-  if (!top) return D(0);
   const b = bar(s);
-  const u = top.value * barMult(s) * MATCH_MULT * (b.seats + b.vipSeats * VIP_MULT) * (1 + tipRate(s));
+  const u = schneiderUnits(s) + bestTaste(s).value * barMult(s) * MATCH_MULT * (b.seats + b.vipSeats * VIP_MULT) * (1 + tipRate(s));
   return D(u).mul(incomeMult(s, 'shisha'));
 }
 
@@ -194,6 +205,7 @@ function tick(s: GameState, ctx: TickCtx, dt: number): void {
   b.work = Math.min(b.work, Math.max(1, b.waiters));
 
   const mult = incomeMult(s, 'shisha');
+  ctx.earn('puffs', D(schneiderUnits(s) * dt).mul(mult));
   const gone: Customer[] = [];
   for (const c of b.customers) {
     if (c.phase !== 'smoke') {

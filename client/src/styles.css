@@ -2182,3 +2182,64 @@ main {
     animation: none;
   }
 }
+.schneider-couch {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 92px;
+  padding: 6px 10px 8px;
+  border-radius: 18px 18px 12px 12px;
+  border: 2px solid #b45309;
+  background: linear-gradient(180deg, #6b1d2c, #4a1320);
+  box-shadow: 0 0 12px #f59e0b33;
+}
+.schneider-couch .couch-back {
+  left: 4%;
+  right: 4%;
+  height: 34%;
+  background: #8a2438;
+}
+.schneider-svg {
+  display: block;
+  flex: none;
+}
+.couch-face {
+  position: relative;
+  width: 68px;
+  margin-bottom: -4px;
+  animation: schneider-chill 3s ease-in-out infinite;
+}
+.schneider-info {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: #fde68a;
+  line-height: 1.25;
+  text-shadow: 0 1px 0 #0008;
+}
+.schneider-rate {
+  font-weight: 800;
+  color: #fef3c7;
+}
+.big-hookah {
+  position: relative;
+  width: 58px;
+  flex: none;
+}
+.big-face {
+  width: 44px;
+}
+.says-face {
+  display: inline-block;
+  width: 22px;
+  vertical-align: middle;
+}
+@keyframes schneider-chill {
+  50% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}

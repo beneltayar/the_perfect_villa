@@ -9,6 +9,7 @@ import { BuyButton, tut } from '../../ui/common';
 import { setSound, soundOn, wakeAudio } from '../../ui/juice';
 import { act, setUi, toast, ui, useGame, type ShishaTab } from '../../ui/store';
 import { HookahSvg } from './HookahSvg';
+import { SchneiderSvg } from './SchneiderSvg';
 import {
   COLORS,
   FACES,
@@ -19,6 +20,7 @@ import {
   PIPES,
   QUEUE_PATIENCE,
   SCHNEIDER_SAYS,
+  SCHNEIDER_SHARE,
   SHISHA_UPGRADES,
   TIER_NAMES,
   VIP_MULT,
@@ -38,6 +40,7 @@ import {
   coalMult,
   colorHex,
   counter,
+  bestTaste,
   customerRate,
   fullBarRate,
   hireWaiter,
@@ -55,6 +58,7 @@ import {
   occupant,
   onBar,
   puffRate,
+  schneiderRate,
   queue,
   seat,
   seatColor,
@@ -227,6 +231,7 @@ function BarTab() {
       <div class="muted small pad">{picked ? `Pick a couch for them. A ${picked.color < 0 ? 'VIP couch' : `${COLORS[picked.color].name.toLowerCase()} couch`} pays ×${picked.color < 0 ? MATCH_MULT * VIP_MULT : MATCH_MULT}.` : 'Tap someone at the door, then a couch.'}</div>
       <div class="lounge-wrap">
         <div class="lounge">
+          <SchneiderCouch />
           {seatIds(s).map((id) => {
             const c = occupant(s, id);
             const free = !c;
@@ -294,7 +299,7 @@ function BarTab() {
       )}
       {say && (
         <div class="card small schneider-says" key={say} onAnimationEnd={() => setSay(null)}>
-          😎 Schneider: “{say}”
+          <SchneiderSvg cls="says-face" /> Schneider: “{say}”
         </div>
       )}
       {nextS && tierOf(s) >= nextS.tier && (
@@ -314,6 +319,25 @@ function BarTab() {
         Served {b.served} · walked out {b.lost}
       </div>
     </>
+  );
+}
+
+function SchneiderCouch() {
+  const s = useGame();
+  const best = bestTaste(s);
+  return (
+    <div class="schneider-couch">
+      <span class="couch-back" />
+      <SchneiderSvg puff cls="couch-face" />
+      <div class="schneider-info">
+        <b>Schneider</b>
+        <span class="small">
+          smoking {best.icon} {best.name}
+        </span>
+        <span class="small schneider-rate">+{fmt(schneiderRate(s))} 💨/s</span>
+      </div>
+      <HookahSvg pipe={s.games.shisha.pipe} smoking cls="big-hookah" />
+    </div>
   );
 }
 
@@ -442,7 +466,8 @@ function MenuTab() {
       </div>
       <div class="section-title">Tastes</div>
       <div class="muted small pad">
-        Customers order from your {MENU_SIZE[Math.max(1, tier)] ?? 3} newest flavours. Each one pays ×100 more than the last.
+        Customers order from your {MENU_SIZE[Math.max(1, tier)] ?? 3} newest flavours, and every pipe in the bar is worth your best one. Each new
+        taste is worth ×100 more, and Schneider smokes it on his big couch.
       </div>
       {open.map((f) => (
         <FlavorCard key={f.id} f={f} />
@@ -513,11 +538,12 @@ function SchneiderTab() {
     <>
       <div class="card">
         <div class="card-head">
-          <span class="big-icon">😎</span>
+          <SchneiderSvg cls="big-face" />
           <div class="grow">
             <div class="card-title">Schneider</div>
             <div class="muted small">
-              Knows every regular by name and flavour. Customers stay {Math.round(stayTime(s))}s and tip {Math.round(tipRate(s) * 100)}%.
+              Bald, bearded, knows every regular by name. He smokes your best taste with every guest and keeps {Math.round(SCHNEIDER_SHARE * 100)}% of what
+              they bring in. Customers stay {Math.round(stayTime(s))}s and tip {Math.round(tipRate(s) * 100)}%.
             </div>
           </div>
         </div>

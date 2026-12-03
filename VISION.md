@@ -253,6 +253,11 @@ A PC-building puzzle instead of a generator list.
   While they smoke they pay every second; when they leave they tip. Anyone left waiting
   too long walks out. Customers arrive a little faster than the couches free up, so the
   door is always busy.
+- **Schneider's big couch:** every taste on the menu is worth the same (your best one),
+  so it never matters which one a customer happened to order. Schneider (bald, dense
+  black beard) smokes that best taste on a big couch at the head of the lounge: his own
+  pipe always earns, even with the bar empty, and he keeps 80% of what each guest brings
+  in. So new tastes mostly show up on his couch, and a busy bar still pays.
 - **Upgrades:** Comfy Cushions (customers stay longer), Charm School (bigger tips),
   waiters (each seats or serves someone every 4 seconds, picking matching colours, also
   offline), more couches, Premium Coals (the endless sink: +10% per bag, doubling at
