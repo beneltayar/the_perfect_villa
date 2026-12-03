@@ -75,6 +75,18 @@ export const HUB_STAGES: HubStage[] = [
     offlineCapSec: 2 * 3600,
     unlockText: "Amit's Gallery · Influencer Hub: Blue Check",
   },
+  {
+    id: 'windows',
+    name: 'Fit the Windows',
+    icon: '🪟',
+    desc: 'Let the light in. Amit insists it is for the paintings.',
+    cost: { villa: 3e58, sakura: 1e42, chips: 3e42, bits: 3e41, followers: 5e52, inspiration: 3e49 },
+    mult: 20,
+    unlockTiers: { gallery: 2 },
+    offlineEff: 0.05,
+    offlineCapSec: 3 * 3600,
+    unlockText: 'Gallery: Masterpieces',
+  },
 ];
 
 /** Planned length of Act I, for the progress display. */

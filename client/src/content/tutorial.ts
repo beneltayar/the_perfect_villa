@@ -93,6 +93,13 @@ export const TUTORIAL: TutStep[] = [
     done: () => false,
     ack: true,
   },
+  {
+    id: 'gal-paint',
+    text: "Villa stage 4 opened Amit's Gallery! Tap 🖌️ Paint and trace each line from the green dot. The closer you stay, the more the painting earns in ✨ Inspiration.",
+    targets: ['nav-map', 'map-gallery', 'gal-paint-0'],
+    view: 'gallery',
+    done: (s) => s.games.gallery.frames.some((f) => f.art),
+  },
 ];
 
 /** Dismiss an info step. */

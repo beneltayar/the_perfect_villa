@@ -190,19 +190,28 @@ A PC-building puzzle instead of a generator list.
 
 ### 5.5 Amit: The Gallery (art) · **Inspiration** · violet · *unlocks 5th*
 
-- **Generators:** easels and art students.
-- **Active:** *Paint*. Hold, swipe or tap to finish canvases. Quality depends on how
-  fast and accurately you play. Finished works can be **sold** for Inspiration or
-  **hung** in the villa as permanent bonuses.
+- **Core loop:** buy **frames**; each holds one painting. To fill a frame you *paint*:
+  trace a kawaii line drawing stroke by stroke, starting from a green dot. Score =
+  how much of each line you covered × how close you stayed. Staying inside the glow
+  around the line is perfect (100%); a decent shaky attempt lands at 80%+. A painting
+  earns its design's value × quality × the frame's gilding level.
+- **Designs:** learned once in the Sketchbook, painted as often as you like. Each one
+  is worth ×100 more, has more lines and less room for error (Mochi, Onigiri, Neko,
+  Boba, Usagi, Rainbow; then Whale, Shiba, Sakura Branch, Ramen at tier 2).
+- **Gilding:** a frame's level multiplies its painting. It is priced by the painting in
+  the frame (finer art, dearer gold), so a new design is an instant jump that then
+  needs new gilding, like Irit's celebs.
+- **Amit:** Spotlights (×1.5 per level), Steady Hand (wider lines), Perfectionist
+  (95%+ paintings earn more); tier 2 adds Famous Name (×2 per level) and an Apprentice
+  who copies your best painting into weaker frames at 75% quality.
 - **Tiers:**
-  1. *Studio:* painting and selling.
-  2. *Exhibitions:* timed shows where you pick which works to display. Visitors (some
-     sent by other mini games) bring big payouts.
-  3. *Styles & Movements:* unlock art styles that combine into movements, which grant
-     set bonuses.
-  4. *Auction House:* collectors bid on your work in live auctions you run.
-  5. *Residencies:* sponsor artists who produce works on their own.
-- **Global upgrades:** *Muse*, which makes active bonuses last longer in every mini game.
+  1. *Studio* (villa stage 4): six designs, six frames.
+  2. *Masterpieces* (villa stage 5): four harder designs, three more frames.
+  3. Later ideas: *Exhibitions* (timed shows), *Styles & Movements*, *Auction House*,
+     *Residencies*.
+- **Global upgrades:** Villa Decor (Villa Coins), Night Painting (offline efficiency),
+  Slow-Drying Paint (offline time). No "all income" global: with five games, one more
+  tipped the cross-game loop into a runaway in the simulator.
 - **Exports:** paintings decorate the villa and the casino. Commissioned works
   multiply other mini games' output.
 

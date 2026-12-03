@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), villa stages 1–4, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), Amit's Gallery line-tracing painting (tiers 1–2), villa stages 1–5, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
 
 ## Core ideas
 

@@ -21,6 +21,8 @@ import * as bs from '../src/minigames/battlestation/logic';
 import { DX, DY, opposite } from '../src/minigames/battlestation/shapes';
 import { CELEBS, IRIT_UPGRADES } from '../src/minigames/influencer/config';
 import * as infl from '../src/minigames/influencer/logic';
+import { AMIT_UPGRADES, ARTS } from '../src/minigames/gallery/config';
+import * as gal from '../src/minigames/gallery/logic';
 
 interface Bot {
   name: string;
@@ -82,7 +84,22 @@ function options(s: GameState): Option[] {
         out.push({ label: `infl:upg:${u.id}`, cur: 'followers', cost: infl.upgradeCost(u.id, f.upg[u.id]), buy: () => infl.buyUpgrade(s, u.id) });
     }
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer'] as const) {
+  if (s.unlocked.includes('gallery')) {
+    const g = s.games.gallery;
+    for (const a of ARTS) {
+      if (!gal.isLearned(s, a.id) && gal.isAvailable(s, a)) out.push({ label: `gal:learn:${a.id}`, cur: 'inspiration', cost: gal.learnCost(a), buy: () => gal.learn(s, a.id) });
+    }
+    g.frames.forEach((f, i) => {
+      if (f.art) out.push({ label: `gal:gild:${i}`, cur: 'inspiration', cost: gal.gildCost(s, i, 1), buy: () => gal.gild(s, i, 1) });
+    });
+    const fr = gal.nextFrame(s);
+    if (fr && fr.tier <= gal.tierOf(s)) out.push({ label: 'gal:frame', cur: 'inspiration', cost: fr.cost, buy: () => gal.buyFrame(s) });
+    for (const u of AMIT_UPGRADES) {
+      if (u.tier <= gal.tierOf(s) && g.upg[u.id] < u.max)
+        out.push({ label: `gal:upg:${u.id}`, cur: 'inspiration', cost: gal.upgradeCost(u.id, g.upg[u.id]), buy: () => gal.buyUpgrade(s, u.id) });
+    }
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
@@ -172,6 +189,7 @@ function run(bot: Bot, maxSec: number) {
   let nextRebuild = 0;
   let rebuildBits = 0;
   let lastModels = -1;
+  let paintFreeAt = 0;
 
   while (t < maxSec) {
     if (bot.active && s.unlocked.includes('casino') && t >= nextHand) {
@@ -189,9 +207,21 @@ function run(bot: Bot, maxSec: number) {
         infl.seatBest(s);
         if (bot.active) infl.goLive(s);
       }
+      // Paint the best design you know into the weakest frame (painting takes a while).
+      if (s.unlocked.includes('gallery') && t >= paintFreeAt) {
+        const best = gal.bestLearned(s);
+        const q = bot.active ? 0.9 : 0.8;
+        const g = s.games.gallery;
+        const worth = (i: number) => (g.frames[i].art ? gal.paintingUnits(s, g.frames[i].art!, g.frames[i].q) : 0);
+        const i = g.frames.map((_, j) => j).sort((a, b) => worth(a) - worth(b))[0];
+        if (worth(i) < gal.paintingUnits(s, best.id, q)) {
+          gal.hang(s, i, best.id, q);
+          paintFreeAt = t + best.drawing.strokes.length * (bot.active ? 4 : 8);
+        }
+      }
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
-        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -205,6 +235,8 @@ function run(bot: Bot, maxSec: number) {
         pick.buy();
         const key = pick.label.split(':').slice(0, 2).join(':');
         if (pick.label.startsWith('infl:')) infl.seatBest(s);
+        if (pick.label.startsWith('gal:learn') || pick.label === 'gal:frame')
+          stamp(`${pick.label} (${fmt(gal.inspirationRate(s))} ✨/s, ${s.games.gallery.frames.length} frames, gallery boost ×${fmt(incomeMult(s, 'gallery'))})`);
         if (pick.label.startsWith('infl:sign') || pick.label === 'infl:seat')
           stamp(`${pick.label} (${fmt(infl.followersRate(s))} 👥/s, ${s.games.influencer.seats.length} seats)`);
         if (!firsts.has(key)) {
@@ -257,6 +289,6 @@ for (const bot of bots) {
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)}`,
   );
 }

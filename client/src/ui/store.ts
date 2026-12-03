@@ -12,6 +12,7 @@ export type OtakuTab = 'shelves' | 'upgrades' | 'global';
 export type CasinoTab = 'floor' | 'upgrades' | 'global';
 export type BsTab = 'build' | 'upgrades' | 'global';
 export type InflTab = 'studio' | 'agency' | 'irit' | 'global';
+export type GalTab = 'wall' | 'sketchbook' | 'amit' | 'global';
 
 interface Toast {
   id: number;
@@ -27,6 +28,10 @@ export interface UiState {
   inflTab: InflTab;
   /** Influencer Hub: a benched celeb waiting to swap into a full lineup. */
   inflPick: string | null;
+  galTab: GalTab;
+  /** Gallery: the frame whose design picker is open, and the painting on the easel. */
+  galPick: number | null;
+  galEasel: { frame: number; art: string } | null;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
@@ -38,7 +43,7 @@ export interface UiState {
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());

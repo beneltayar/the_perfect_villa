@@ -73,7 +73,7 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'inspiration',
     icon: '🎨',
     tagline: 'Art is never finished, only sold.',
-    playable: false,
+    playable: true,
   },
 ];
 
