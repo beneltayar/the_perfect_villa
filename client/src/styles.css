@@ -1225,6 +1225,8 @@ main {
 }
 .easel-backdrop {
   z-index: 60;
+  overflow-y: auto;
+  align-items: safe center;
 }
 .easel {
   display: flex;
@@ -1265,4 +1267,234 @@ main {
 }
 .center {
   text-align: center;
+}
+
+/* ---------- Gallery easel juice ---------- */
+.gap-s {
+  gap: 6px;
+  align-items: center;
+}
+.icon-btn {
+  min-height: 30px;
+  padding: 2px 8px;
+}
+.accent {
+  color: var(--accent);
+}
+.easel-progress {
+  display: flex;
+  gap: 3px;
+}
+.easel-progress .pip {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  transition: background 0.3s;
+}
+.easel-progress .pip.now {
+  background: #7c3aed;
+  animation: throb 1s ease-in-out infinite;
+}
+.easel-stage {
+  position: relative;
+  width: min(100%, 56vh);
+  align-self: center;
+}
+.easel-canvas .inked {
+  animation: ink-in 0.45s ease-out;
+}
+.easel-canvas .march {
+  animation: march 0.8s linear infinite;
+}
+.easel-canvas .start-dot,
+.easel-canvas .spark,
+.art-svg.reveal .decor {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.easel-canvas .start-dot {
+  animation: dot-pulse 1s ease-in-out infinite;
+}
+.easel-canvas .spark {
+  fill: #f59e0b;
+  pointer-events: none;
+  animation: spark 0.7s ease-out forwards;
+}
+.easel-canvas .pen-tip {
+  filter: drop-shadow(0 0 1.5px #fff);
+}
+.art-svg.reveal {
+  animation: reveal 0.6s ease-out;
+}
+.art-svg.reveal .decor {
+  animation: pop-in 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
+}
+.line-pop {
+  position: absolute;
+  transform: translate(-50%, -120%);
+  font-weight: 900;
+  font-size: 1.25rem;
+  text-shadow:
+    0 2px 0 #0009,
+    0 0 10px #000a;
+  pointer-events: none;
+  white-space: nowrap;
+  text-align: center;
+  animation: line-pop 0.9s ease-out forwards;
+}
+.line-pop small {
+  display: block;
+  font-size: 0.7rem;
+  color: #fff;
+}
+.combo-chip {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #fb923c;
+  animation: pop-in 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  pointer-events: none;
+}
+.confetti span {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: confetti 1.3s ease-out forwards;
+}
+.grade-stamp {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--g);
+  border: 4px solid var(--g);
+  background: #0f0d17cc;
+  transform: rotate(-14deg);
+  animation: stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.35s backwards;
+}
+.line-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+.line-icons span {
+  animation: pop-in 0.3s cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
+}
+.amit-says {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.amit-says .bubble {
+  flex: 1;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  animation: slidein 0.3s ease-out 0.5s backwards;
+}
+.frame.fresh {
+  animation: fresh 0.9s ease-out;
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    stroke-width: 5;
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -7;
+  }
+}
+@keyframes dot-pulse {
+  50% {
+    transform: scale(1.45);
+  }
+}
+@keyframes spark {
+  from {
+    transform: scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6) rotate(90deg) translateY(-2px);
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    transform: scale(0.94);
+    filter: brightness(1.25);
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+@keyframes line-pop {
+  0% {
+    transform: translate(-50%, -60%) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -130%) scale(1.15);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -190%) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes confetti {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 60px)) rotate(var(--r)) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-14deg) scale(3);
+    opacity: 0;
+  }
+}
+@keyframes fresh {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  30% {
+    transform: scale(1.06);
+    filter: brightness(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .easel-canvas .march,
+  .easel-canvas .start-dot,
+  .easel-progress .pip.now {
+    animation: none;
+  }
 }

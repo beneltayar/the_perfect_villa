@@ -32,6 +32,8 @@ export interface UiState {
   /** Gallery: the frame whose design picker is open, and the painting on the easel. */
   galPick: number | null;
   galEasel: { frame: number; art: string } | null;
+  /** Gallery: the frame that just got a new painting (it shines). */
+  galFresh: number | null;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
@@ -43,7 +45,7 @@ export interface UiState {
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
