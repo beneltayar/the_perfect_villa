@@ -83,6 +83,13 @@ describe('format', () => {
     expect(fmt(999)).toBe('999');
     expect(fmt(1234)).toBe('1.23K');
     expect(fmt(999_999)).toBe('1.00M');
-    expect(fmt(D('1e40'))).toBe('1.00e40');
+    expect(fmt(D('1e12'))).toBe('1.00T');
+    expect(fmt(D('999.9e12'))).toBe('1.00e');
+    expect(fmt(D('1e15'))).toBe('1.00e');
+    expect(fmt(D('2.5e18'))).toBe('2.50f');
+    expect(fmt(D('1e78'))).toBe('1.00z');
+    expect(fmt(D('1e81'))).toBe('1.00A');
+    expect(fmt(D('123e156'))).toBe('123Z');
+    expect(fmt(D('1e159'))).toBe('1.00e159');
   });
 });

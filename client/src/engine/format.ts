@@ -1,8 +1,13 @@
 import { Decimal } from './decimal';
 
-const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+/**
+ * K, M, B, T, then letters: a letter's place in the alphabet is its power of 1000, so after
+ * T (1000⁴) comes e (1000⁵), f (1000⁶) ... z (1000²⁶), then A (1000²⁷) ... Z (1000⁵²).
+ */
+const LOWER = 'abcdefghijklmnopqrstuvwxyz';
+const SUFFIXES = ['', 'K', 'M', 'B', 'T', ...LOWER.slice(4), ...LOWER.toUpperCase()];
 
-/** Compact number formatting: 999, 1.23K, 45.6M, ... then scientific. */
+/** Compact number formatting: 999, 1.23K, 45.6M, 7.00T, 1.50e, 3.20f ... 9.99Z, then scientific. */
 export function fmt(x: Decimal | number): string {
   const d = x instanceof Decimal ? x : new Decimal(x);
   if (d.lt(0)) return '-' + fmt(d.neg());
