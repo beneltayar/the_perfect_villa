@@ -23,6 +23,11 @@ export function buyStage(s: GameState): HubStage | null {
   if (!st || !canBuyStage(s) || !pay(s, st.cost)) return null;
   s.hubLevel += 1;
   logEvent(s, `Built ${st.icon} ${st.name}`);
+  applyUnlocks(s, st);
+  return st;
+}
+
+function applyUnlocks(s: GameState, st: HubStage): void {
   for (const g of st.unlockGames ?? []) {
     if (!s.unlocked.includes(g)) s.unlocked.push(g);
     s.tiers[g] = Math.max(s.tiers[g] ?? 0, 1);
@@ -30,7 +35,15 @@ export function buyStage(s: GameState): HubStage | null {
   for (const [g, t] of Object.entries(st.unlockTiers ?? {}) as [MinigameId, number][]) {
     s.tiers[g] = Math.max(s.tiers[g] ?? 0, t);
   }
-  return st;
+}
+
+/**
+ * Give an older save everything its built stages unlock today. Stages gain unlocks as
+ * mini games are added, and a player who built the stage before that must not miss out.
+ */
+export function syncUnlocks(s: GameState): GameState {
+  HUB_STAGES.slice(0, s.hubLevel).forEach((st) => applyUnlocks(s, st));
+  return s;
 }
 
 /** Which stage unlocks a mini game (index), or -1. */

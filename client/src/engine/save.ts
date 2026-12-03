@@ -1,4 +1,5 @@
 import { Decimal } from './decimal';
+import { syncUnlocks } from './hub';
 import { newGame, type GameState } from './state';
 
 const KEY = 'perfect-villa:save:v1';
@@ -35,7 +36,7 @@ export const serialize = (s: GameState): string => JSON.stringify(s, replacer);
 
 export function deserialize(str: string): GameState {
   const raw = JSON.parse(str, reviver);
-  return mergeDefaults(newGame(), raw) as GameState;
+  return syncUnlocks(mergeDefaults(newGame(), raw) as GameState);
 }
 
 export function saveLocal(s: GameState): void {

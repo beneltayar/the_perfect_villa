@@ -46,6 +46,17 @@ describe('save', () => {
     const back = deserialize(JSON.stringify(s));
     expect(back.tutorial.step).toBe(0);
   });
+
+  it("gives an old save what its built stages unlock now (Irit's hub after stage 3)", () => {
+    const s = newGame(0);
+    s.hubLevel = 3;
+    s.unlocked.push('casino', 'battlestation');
+    const back = deserialize(serialize(s));
+    expect(back.unlocked).toContain('influencer');
+    expect(back.tiers.influencer).toBe(1);
+    expect(back.tiers.battlestation).toBe(2);
+    expect(back.unlocked).not.toContain('gallery');
+  });
 });
 
 describe('offline', () => {
