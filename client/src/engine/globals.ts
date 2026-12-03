@@ -12,8 +12,15 @@ export function globalCostOf(def: GlobalUpgradeDef, level: number): Decimal {
   return globalCost(def.base, level, def.curve);
 }
 
+/** Highest level allowed right now (undefined = no cap). */
+export function maxLevelOf(s: GameState, def: GlobalUpgradeDef): number | undefined {
+  if (def.maxLevel === undefined) return undefined;
+  return def.maxLevel + (def.maxLevelPerStage ?? 0) * s.hubLevel;
+}
+
 export function isMaxed(s: GameState, def: GlobalUpgradeDef): boolean {
-  return def.maxLevel !== undefined && globalLevel(s, def.id) >= def.maxLevel;
+  const max = maxLevelOf(s, def);
+  return max !== undefined && globalLevel(s, def.id) >= max;
 }
 
 export function globalsFor(s: GameState, game: MinigameId): GlobalUpgradeDef[] {

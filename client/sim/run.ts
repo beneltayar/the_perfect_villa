@@ -191,7 +191,7 @@ function run(bot: Bot, maxSec: number) {
       }
       while (canBuyStage(s)) {
         const st = buyStage(s)!;
-        stamp(`HUB ${s.hubLevel}: ${st.name}  (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);

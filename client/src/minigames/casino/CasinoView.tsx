@@ -1,8 +1,8 @@
 import { CURRENCIES } from '../../content/roster';
 import { fmt, fmtDuration } from '../../engine/format';
-import { buyGlobal, globalCostOf, globalLevel, globalsFor, isMaxed } from '../../engine/globals';
 import { incomeMult } from '../../engine/multipliers';
 import { Bar, BuyButton, tut } from '../../ui/common';
+import { GlobalTab } from '../../ui/GlobalTab';
 import { act, setUi, ui, useGame, type CasinoTab } from '../../ui/store';
 import { milestoneMult, nextMilestone } from '../../content/balance';
 import { BETS, CASINO_UPGRADES, CIGARS, GENS, TIER_NAMES, type GenDef } from './config';
@@ -61,7 +61,7 @@ export function CasinoView() {
       </div>
       {ui.casinoTab === 'floor' && <FloorTab />}
       {ui.casinoTab === 'upgrades' && <UpgradesTab />}
-      {ui.casinoTab === 'global' && <GlobalTab />}
+      {ui.casinoTab === 'global' && <GlobalTab game="casino" blurb="Global upgrades affect the whole game, not just the casino." />}
     </section>
   );
 }
@@ -330,50 +330,6 @@ function UpgradesTab() {
         );
       })}
       {tier < 2 && <div class="card muted small">🔒 The Smoke Lounge opens with the villa's second stage.</div>}
-    </>
-  );
-}
-
-function GlobalTab() {
-  const s = useGame();
-  return (
-    <>
-      <div class="muted small pad">Global upgrades affect the whole game, not just the casino.</div>
-      {globalsFor(s, 'casino').map((g) => {
-        const level = globalLevel(s, g.id);
-        const maxed = isMaxed(s, g);
-        const cost = globalCostOf(g, level);
-        return (
-          <div class="card upgrade global" key={g.id}>
-            <div class="card-head">
-              <span class="big-icon">{g.icon}</span>
-              <div class="grow">
-                <div class="card-title">
-                  {g.name}{' '}
-                  <span class="count">
-                    Lv {level}
-                    {g.maxLevel ? `/${g.maxLevel}` : ''}
-                  </span>
-                </div>
-                <div class="muted small">{g.desc}</div>
-              </div>
-            </div>
-            {maxed ? (
-              <div class="maxed">MAX</div>
-            ) : (
-              <BuyButton
-                s={s}
-                wide
-                cur={g.currency}
-                cost={cost}
-                disabled={s.currencies[g.currency].lt(cost)}
-                onClick={() => act((st) => buyGlobal(st, g.id))}
-                label="Buy"
-              />
-            )}
-          </div>
-        );
-      })}
     </>
   );
 }

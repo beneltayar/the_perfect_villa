@@ -281,9 +281,10 @@ The game must stay balanced as mini games are added from 4 up to 16.
    re-prices upgrades a player is already climbing, and deep progress in one game keeps
    buying globals. (A steep `1.5^(2N)` rule was tried and walled off players who had gone
    far in the first games.) Power globals and exports both feed income back into itself.
-   Only the first two games' "all income ×1.5" globals are uncapped; every later game's
-   is capped (20 levels), and the simulator must show the loop staying below break-even
-   whenever a game is added.
+   Every "all income ×1.5" global has a level cap, so the loop is always finite. Iftach's
+   and Skuchi's cap starts at 20 and rises by 10 with every villa stage, since they keep
+   income compounding all game; later games' caps are a flat 20. The simulator must show
+   the loop staying below break-even whenever a game is added.
 3. **Exports have a fixed strength per source.** Each export grows as lifetime^(1/12).
    It never weakens when a new mini game arrives (that would undo progress), so each
    new game adds one more source. Keeping the total in check is the job of the capped

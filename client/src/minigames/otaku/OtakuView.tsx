@@ -1,8 +1,8 @@
 import { CURRENCIES } from '../../content/roster';
 import { fmt, fmtDuration } from '../../engine/format';
-import { buyGlobal, globalCostOf, globalLevel, globalsFor, isMaxed } from '../../engine/globals';
 import { incomeMult } from '../../engine/multipliers';
 import { Bar, BuyButton, tut } from '../../ui/common';
+import { GlobalTab } from '../../ui/GlobalTab';
 import { act, setUi, ui, useGame, type OtakuTab } from '../../ui/store';
 import { CATS, HYPE, TIER_NAMES, UPGRADES, type CatDef } from './config';
 import {
@@ -57,7 +57,7 @@ export function OtakuView() {
       </div>
       {ui.otakuTab === 'shelves' && <ShelvesTab />}
       {ui.otakuTab === 'upgrades' && <UpgradesTab />}
-      {ui.otakuTab === 'global' && <GlobalTab />}
+      {ui.otakuTab === 'global' && <GlobalTab game="otaku" blurb="Global upgrades affect the whole game, not just this shop." />}
     </section>
   );
 }
@@ -251,50 +251,6 @@ function UpgradesTab() {
         );
       })}
       {tier < 2 && <div class="card muted small">🔒 More upgrades unlock with the villa's first stage.</div>}
-    </>
-  );
-}
-
-function GlobalTab() {
-  const s = useGame();
-  return (
-    <>
-      <div class="muted small pad">Global upgrades affect the whole game, not just this shop.</div>
-      {globalsFor(s, 'otaku').map((g) => {
-        const level = globalLevel(s, g.id);
-        const maxed = isMaxed(s, g);
-        const cost = globalCostOf(g, level);
-        return (
-          <div class="card upgrade global" key={g.id}>
-            <div class="card-head">
-              <span class="big-icon">{g.icon}</span>
-              <div class="grow">
-                <div class="card-title">
-                  {g.name}{' '}
-                  <span class="count">
-                    Lv {level}
-                    {g.maxLevel ? `/${g.maxLevel}` : ''}
-                  </span>
-                </div>
-                <div class="muted small">{g.desc}</div>
-              </div>
-            </div>
-            {maxed ? (
-              <div class="maxed">MAX</div>
-            ) : (
-              <BuyButton
-                s={s}
-                wide
-                cur={g.currency}
-                cost={cost}
-                disabled={s.currencies[g.currency].lt(cost)}
-                onClick={() => act((st) => buyGlobal(st, g.id))}
-                label="Buy"
-              />
-            )}
-          </div>
-        );
-      })}
     </>
   );
 }
