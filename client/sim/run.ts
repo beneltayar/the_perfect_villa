@@ -71,7 +71,7 @@ function options(s: GameState): Option[] {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
-        out.push({ label: `global:${g.id}`, cur: g.currency, cost: globalCostOf(g, globalLevel(s, g.id), s), buy: () => buyGlobal(s, g.id) });
+        out.push({ label: `global:${g.id}`, cur: g.currency, cost: globalCostOf(g, globalLevel(s, g.id)), buy: () => buyGlobal(s, g.id) });
     }
   }
   return out;

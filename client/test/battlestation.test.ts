@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { D } from '../src/engine/decimal';
 import { newGame, type GameState } from '../src/engine/state';
-import { PARTS, partDef, workbenchSize } from '../src/minigames/battlestation/config';
+import { BITS_UNIT, PARTS, partDef, workbenchSize } from '../src/minigames/battlestation/config';
 import {
   buyPart,
   checkFit,
@@ -33,7 +33,6 @@ function benchWith(boardId: string): GameState {
   const sh = shapeOf(boardId, 0);
   b.items = [{ uid: 1, id: boardId, paid: D(0), placed: true, x: Math.floor((w - sh.w) / 2), y: Math.floor((h - sh.h) / 2), rot: 0 }];
   b.nextUid = 2;
-  b.unit = D(1);
   return s;
 }
 
@@ -120,7 +119,7 @@ describe('workbench', () => {
 describe('buying and selling', () => {
   it('refunds exactly what was paid, and unplugging the board unplugs everything', () => {
     const s = benchWith('atx');
-    s.currencies.bits = D(1e9);
+    s.currencies.bits = D(partDef('dualcore').price * BITS_UNIT * 4);
     const before = s.currencies.bits;
     const it = buyPart(s, 'dualcore')!;
     expect(s.currencies.bits.lt(before)).toBe(true);
@@ -155,10 +154,10 @@ describe('buying and selling', () => {
     expect(rigStats(s).compute).toBeCloseTo(partDef('pentium').power * (1 + partDef('fan').power));
   });
 
-  it('prices are in units of the opening income', () => {
+  it('prices are fixed, whatever income the player arrives with', () => {
     const s = benchWith('atx');
-    s.games.battlestation.unit = D(1e20);
-    s.currencies.bits = D(partDef('floppy').price * 1e20);
+    s.globals['otaku.waifu'] = 50;
+    s.currencies.bits = D(partDef('floppy').price * BITS_UNIT);
     expect(buyPart(s, 'floppy')).not.toBeNull();
     expect(s.currencies.bits.toNumber()).toBe(0);
   });

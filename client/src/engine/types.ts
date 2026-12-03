@@ -24,8 +24,6 @@ export interface GlobalUpgradeDef {
   /** Mini-game tier required before it shows up. */
   tier: number;
   effect: GlobalEffect;
-  /** Multiplies the cost (for mini games priced relative to the income they opened at). */
-  unit?: (s: GameState) => Decimal;
 }
 
 export interface TickCtx {
@@ -39,6 +37,4 @@ export interface MinigameModule {
   tick(state: GameState, ctx: TickCtx, dt: number): void;
   /** Permanent multipliers this mini game grants to others (VISION §6). */
   exports?(state: GameState): Partial<Record<MinigameId, number>>;
-  /** Called once when a villa stage opens this mini game. */
-  onUnlock?(state: GameState): void;
 }

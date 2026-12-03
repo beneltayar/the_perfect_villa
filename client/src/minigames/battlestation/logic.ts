@@ -5,6 +5,7 @@ import { incomeMult } from '../../engine/multipliers';
 import { spend } from '../../engine/wallet';
 import { standardExport } from '../../content/balance';
 import {
+  BITS_UNIT,
   BS_UPGRADES,
   PARTS,
   WORKBENCH,
@@ -35,16 +36,13 @@ export function shapeOf(id: string, rot: number): Shape {
 
 // ---------- catalogue ----------
 
-/** One price unit: Bits/s of a power-1 rig when the game opened (set on its first tick). */
-export function unitOf(s: GameState): Decimal {
-  const u = bs(s).unit;
-  return u.gt(0) ? u : Decimal.max(1, D(incomeMult(s, 'battlestation')));
-}
+/** A price written in units (see BITS_UNIT), in Bits. */
+export const units = (n: number): Decimal => D(BITS_UNIT).mul(n);
 
-export const priceOf = (s: GameState, p: PartDef): Decimal => unitOf(s).mul(p.price);
+export const priceOf = (_s: GameState, p: PartDef): Decimal => units(p.price);
 
 export function isUnlocked(s: GameState, p: PartDef): boolean {
-  return tierOf(s) >= p.tier && s.lifetime.bits.gte(unitOf(s).mul(p.unlock));
+  return tierOf(s) >= p.tier && s.lifetime.bits.gte(units(p.unlock));
 }
 
 /** The next part the supplier will stock (for the "coming soon" teaser). */
@@ -273,7 +271,7 @@ export const bitsRate = (s: GameState): Decimal => D(rigPower(s)).mul(incomeMult
 // ---------- upgrades ----------
 
 export const benchCost = (s: GameState, level = bs(s).bench): Decimal =>
-  unitOf(s).mul(WORKBENCH.base * Math.exp(WORKBENCH.a * level + WORKBENCH.b * level * level));
+  units(WORKBENCH.base * Math.exp(WORKBENCH.a * level + WORKBENCH.b * level * level));
 export const benchMaxed = (s: GameState): boolean => bs(s).bench >= WORKBENCH_MAX_LEVEL;
 
 export function buyBench(s: GameState): boolean {
@@ -284,7 +282,7 @@ export function buyBench(s: GameState): boolean {
 
 const upgDef = (id: BsUpgId) => BS_UPGRADES.find((u) => u.id === id)!;
 export const upgradeCost = (s: GameState, id: BsUpgId, level = bs(s).upg[id]): Decimal =>
-  unitOf(s).mul(D(upgDef(id).growth).pow(level).mul(upgDef(id).base));
+  units(upgDef(id).base).mul(D(upgDef(id).growth).pow(level));
 
 export function buyUpgrade(s: GameState, id: BsUpgId): boolean {
   const u = upgDef(id);
@@ -298,7 +296,6 @@ export function buyUpgrade(s: GameState, id: BsUpgId): boolean {
 // ---------- tick ----------
 
 function tick(s: GameState, ctx: TickCtx, dt: number): void {
-  if (bs(s).unit.lte(0)) bs(s).unit = unitOf(s);
   const income = bitsRate(s).mul(dt);
   if (income.gt(0)) ctx.earn('bits', income);
 }
@@ -306,16 +303,13 @@ function tick(s: GameState, ctx: TickCtx, dt: number): void {
 /** Export power: lifetime Bits, amplified by network cards. */
 export const exportMult = (s: GameState): number => {
   // Measured in units, so opening the game doesn't hand everyone a huge boost on day one.
-  const base = standardExport(s.lifetime.bits.div(unitOf(s)));
+  const base = standardExport(s.lifetime.bits.div(BITS_UNIT));
   return 1 + (base - 1) * (1 + rigStats(s).net);
 };
 
 export const battlestationModule: MinigameModule = {
   id: 'battlestation',
   tick,
-  onUnlock: (s) => {
-    bs(s).unit = unitOf(s);
-  },
   // Benel's rig runs everyone's spreadsheets (VISION §6).
   exports: (s) => {
     const m = exportMult(s);

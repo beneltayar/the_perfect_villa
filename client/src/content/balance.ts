@@ -22,29 +22,29 @@ export const OFFLINE = {
 };
 
 /**
- * Global upgrade cost: base × growth^level.
- *
- * Power upgrades ("all income ×1.5") feed back into themselves: with N mini games each selling
- * one, every ×growth of income buys N more levels. Keeping that loop below break-even needs
- * growth to rise exponentially with N (a linear rule ran away once the third game opened), so:
- * growth = 1.5^(N·STEEP_K). Utility upgrades (offline) don't feed back and stay gentle.
+ * Global upgrade cost: base × (g0 + γ·N)^level, where N = number of mini games in the roster
+ * (fixed, so opening a new game never re-prices the old ones).
  */
-const STEEP_K = Number((globalThis as { STEEP_K?: number }).STEEP_K ?? 2);
-const GROWTH: Record<CostCurveId, number> = {
-  steep: 1.5 ** (MINIGAME_COUNT * STEEP_K),
-  gentle: 3 + 0.5 * MINIGAME_COUNT,
+const CURVES: Record<CostCurveId, { g0: number; gamma: number }> = {
+  steep: { g0: 6, gamma: 1 }, // power upgrades
+  gentle: { g0: 3, gamma: 0.5 }, // utility upgrades (offline, etc.)
 };
+const GROWTH = (curve: CostCurveId): number => CURVES[curve].g0 + CURVES[curve].gamma * MINIGAME_COUNT;
 
 export function globalCost(base: number, level: number, curve: CostCurveId): Decimal {
-  return D(base).mul(D(GROWTH[curve]).pow(level));
+  return D(base).mul(D(GROWTH(curve)).pow(level));
 }
 
 /**
  * Standard cross-game export: a permanent multiplier that grows with the
  * source mini game's lifetime earnings. The exponent shrinks as more mini
  * games exist, so more games add sources rather than power (VISION §8.3).
+ *
+ * Exports and "all income ×1.5" globals both feed income back into itself. The total export
+ * exponent (0.25) is what keeps that loop from running away with three games open; at 0.35+
+ * the simulator's villa stages collapse into minutes.
  */
-export const EXPORT_ALPHA = 0.5 / Math.max(1, MINIGAME_COUNT - 1);
+export const EXPORT_ALPHA = 0.25 / Math.max(1, MINIGAME_COUNT - 1);
 export const EXPORT_REF = 1000;
 
 export function standardExport(lifetime: Decimal): number {

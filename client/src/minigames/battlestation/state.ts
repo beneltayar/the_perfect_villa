@@ -20,11 +20,6 @@ export interface BattleState {
   items: Item[];
   nextUid: number;
   upg: Record<BsUpgId, number>;
-  /**
-   * Bits/s of a power-1 rig when the game opened. Every price is in these units, so the
-   * catalogue fits whatever income the player brings (0 until the first tick).
-   */
-  unit: Decimal;
   /** Part models the player has already been told about (for "new" badges). */
   seen: string[];
 }
@@ -39,7 +34,6 @@ export function newBattle(): BattleState {
     ],
     nextUid: 3,
     upg: { overclock: 0, rgb: 0, paste: 0 },
-    unit: D(0),
     seen: ['breadboard', 'potato'],
   };
 }

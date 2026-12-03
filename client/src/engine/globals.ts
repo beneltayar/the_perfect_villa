@@ -8,9 +8,8 @@ import { spend } from './wallet';
 
 export const globalLevel = (s: GameState, id: string): number => s.globals[id] ?? 0;
 
-export function globalCostOf(def: GlobalUpgradeDef, level: number, s?: GameState): Decimal {
-  const c = globalCost(def.base, level, def.curve);
-  return def.unit && s ? c.mul(def.unit(s)) : c;
+export function globalCostOf(def: GlobalUpgradeDef, level: number): Decimal {
+  return globalCost(def.base, level, def.curve);
 }
 
 export function isMaxed(s: GameState, def: GlobalUpgradeDef): boolean {
@@ -26,7 +25,7 @@ export function buyGlobal(s: GameState, id: string): boolean {
   if (!def || isMaxed(s, def)) return false;
   if ((s.tiers[def.game] ?? 0) < def.tier) return false;
   const level = globalLevel(s, id);
-  if (!spend(s, def.currency, globalCostOf(def, level, s))) return false;
+  if (!spend(s, def.currency, globalCostOf(def, level))) return false;
   s.globals[id] = level + 1;
   return true;
 }

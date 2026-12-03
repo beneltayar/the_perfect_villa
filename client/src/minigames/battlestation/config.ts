@@ -1,5 +1,3 @@
-import type { Decimal } from '../../engine/decimal';
-import type { GameState } from '../../engine/state';
 import type { GlobalUpgradeDef } from '../../engine/types';
 import type { PortType } from './shapes';
 
@@ -27,7 +25,7 @@ export interface PartDef {
    * nic: + export power · cooler: touching CPUs/GPUs ×(1 + power) · board: bus ×power
    */
   power: number;
-  /** Price in units (see unitOf). Fully refunded when sold. */
+  /** Price in units (see BITS_UNIT). Fully refunded when sold. */
   price: number;
   /** Lifetime Bits (in units) needed before the supplier stocks it. */
   unlock: number;
@@ -36,16 +34,12 @@ export interface PartDef {
 }
 
 /**
- * Prices, unlocks and upgrade costs are in "units": one unit is a second of income from the
- * starting rig, captured when the Battlestation opens (BattleState.unit). By then the other
- * mini games' exports already multiply its income enormously, and by different amounts for
- * different play styles, so a fixed price list can't fit everyone.
+ * Prices, unlocks and upgrade costs are written in "units" of this many Bits: about a second of
+ * the starting rig's income for a typical player when the Battlestation opens (the simulator's
+ * bots arrive with ~1.8B× from villa stages, globals and exports). It's a fixed number, so a
+ * player who arrives stronger simply blazes through the early catalogue.
  */
-const unitOf = (s: GameState): Decimal => {
-  const u = s.games.battlestation.unit;
-  // Set when the game opens; until then nothing here is for sale.
-  return u.gt(0) ? u : u.add('1e1000');
-};
+export const BITS_UNIT = 2e9;
 
 export const KIND_META: Record<PartKind, { name: string; color: string; stat: string }> = {
   board: { name: 'Motherboard', color: '#1f6f4a', stat: 'Bus speed' },
@@ -275,8 +269,7 @@ export const BS_GLOBALS: GlobalUpgradeDef[] = [
     icon: '⌨️',
     desc: 'All income in every mini game ×1.5',
     currency: 'bits',
-    base: 300,
-    unit: unitOf,
+    base: 300 * BITS_UNIT,
     curve: 'steep',
     tier: 1,
     effect: { kind: 'incomeAll', mult: 1.5 },
@@ -288,8 +281,7 @@ export const BS_GLOBALS: GlobalUpgradeDef[] = [
     icon: '⛏️',
     desc: 'Villa Coin conversion ×1.25',
     currency: 'bits',
-    base: 150,
-    unit: unitOf,
+    base: 150 * BITS_UNIT,
     curve: 'steep',
     maxLevel: 10,
     tier: 1,
@@ -302,8 +294,7 @@ export const BS_GLOBALS: GlobalUpgradeDef[] = [
     icon: '📡',
     desc: 'Offline efficiency +1%',
     currency: 'bits',
-    base: 50,
-    unit: unitOf,
+    base: 50 * BITS_UNIT,
     curve: 'gentle',
     maxLevel: 5,
     tier: 1,
@@ -316,8 +307,7 @@ export const BS_GLOBALS: GlobalUpgradeDef[] = [
     icon: '🔋',
     desc: 'Max offline time +10 min',
     currency: 'bits',
-    base: 30,
-    unit: unitOf,
+    base: 30 * BITS_UNIT,
     curve: 'gentle',
     maxLevel: 5,
     tier: 1,

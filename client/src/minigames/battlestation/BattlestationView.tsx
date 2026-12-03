@@ -33,7 +33,7 @@ import {
   sellItem,
   shapeOf,
   tierOf,
-  unitOf,
+  units,
   unplug,
   upgradeCost,
 } from './logic';
@@ -561,7 +561,7 @@ function Supplier() {
       })}
       {next && (
         <div class="card muted small">
-          🔒 Next delivery arrives at {fmt(unitOf(s).mul(next.unlock))} 💾 earned in total (now {fmt(s.lifetime.bits)}).
+          🔒 Next delivery arrives at {fmt(units(next.unlock))} 💾 earned in total (now {fmt(s.lifetime.bits)}).
         </div>
       )}
       {tierOf(s) < 2 && <div class="card muted small">🔒 Overclocking (fans, coolers and bigger boards) arrives with the villa's third stage.</div>}

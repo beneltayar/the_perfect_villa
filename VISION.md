@@ -144,8 +144,9 @@ A PC-building puzzle instead of a generator list.
   exports to the other mini games.
 - **Economy:** parts are fully refunded when sold, so rebuilding is free; the bench,
   upgrades and globals are the real sinks. New parts arrive as lifetime Bits grow.
-  Prices are in units of the rig's income when the game opened, because by then the
-  other games' exports already multiply it enormously.
+  Prices are fixed (written in units of a typical player's opening income), so a player
+  who arrives stronger blazes through the early catalogue: progress elsewhere is never
+  punished by higher prices here.
 - **Tiers:**
   1. *Garage Build:* 4 motherboards, CPUs, RAM, GPUs, drives, FPGA, LAN card.
   2. *Overclocking (villa stage 3):* fans and coolers on fan headers multiply the CPUs and
@@ -245,11 +246,14 @@ The game must stay balanced as mini games are added from 4 up to 16.
    together aim at a fixed total power curve. With N mini games, each one's global
    upgrades are worth about 1/N of that budget, so adding games doesn't stack into a
    runaway.
-2. **Price scaling grows with N, exponentially.** Cost of the k-th level of a power
-   global ("all income ×1.5"): `cost = base × 1.5^(N·K)^k` (K = 2). Each game sells one, so
-   every ×growth of income buys N more ×1.5s; growth must rise exponentially with N to keep
-   that loop below break-even. (The first rule, `(g₀ + γ·N)^k`, ran away as soon as the
-   third mini game opened.) Utility globals (offline) don't feed back and stay gentle.
+2. **Global prices never jump.** Cost of the k-th level: `base × (g₀ + γ·N)^k`, with N
+   the roster size (fixed), so opening a new mini game never re-prices old upgrades and
+   deep progress in one game keeps buying globals. Power globals and exports both feed
+   income back into itself; the loop is kept below break-even by the export exponent
+   (§8.3), not by making globals steeper. (A steep `1.5^(2N)` rule was tried and walled
+   off players who had gone far in the first games.) Each new mini game with an uncapped
+   "all income ×1.5" global adds to the loop, so check it in the simulator; the Gallery's
+   will likely need a level cap.
 3. **The cross-boost factor is split across exporters.** The ×~1.97 that the other
    mini games give per step (§6) is divided among them. With N mini games each
    contributes about the (N−1)-th root of it, so adding mini games adds *sources*

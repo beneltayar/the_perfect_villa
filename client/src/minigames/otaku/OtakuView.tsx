@@ -263,7 +263,7 @@ function GlobalTab() {
       {globalsFor(s, 'otaku').map((g) => {
         const level = globalLevel(s, g.id);
         const maxed = isMaxed(s, g);
-        const cost = globalCostOf(g, level, s);
+        const cost = globalCostOf(g, level);
         return (
           <div class="card upgrade global" key={g.id}>
             <div class="card-head">
