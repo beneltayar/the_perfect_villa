@@ -1,11 +1,13 @@
 import { render } from 'preact';
 import { App } from './app';
+import { installMusic } from './audio/music';
 import { startGame } from './ui/store';
 import { startSync } from './net/sync';
 import './styles.css';
 
 startGame();
 startSync();
+installMusic();
 
 if (import.meta.env.DEV) {
   // Debug handle for testing in the browser console.
