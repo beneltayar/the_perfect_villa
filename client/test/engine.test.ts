@@ -104,7 +104,13 @@ describe('format', () => {
     expect(fmt(D('1e78'))).toBe('1.00z');
     expect(fmt(D('1e81'))).toBe('1.00A');
     expect(fmt(D('123e156'))).toBe('123Z');
-    expect(fmt(D('1e159'))).toBe('1.00e159');
+    expect(fmt(D('1e159'))).toBe("1.00a'");
+    expect(fmt(D('999.9e156'))).toBe("1.00a'");
+    expect(fmt(D('2.5e237'))).toBe("2.50A'");
+    expect(fmt(D('1e312'))).toBe("1.00Z'");
+    expect(fmt(D('1e315'))).toBe('1.00a"');
+    expect(fmt(D('45e468'))).toBe('45.0Z"');
+    expect(fmt(D('1e471'))).toBe('1.00e471');
   });
 });
 
