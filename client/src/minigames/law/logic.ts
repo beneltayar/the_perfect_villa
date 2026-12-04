@@ -38,7 +38,7 @@ export const units = (n: number): Decimal => D(FEES_UNIT).mul(n);
 const lifetimeUnits = (s: GameState): Decimal => s.lifetime.fees.div(FEES_UNIT);
 
 /** Dice for cases and verdicts (tests swap it for something predictable). */
-let rng: () => number = Math.random;
+let rng: () => number = () => Math.random();
 export const setRng = (fn: () => number): void => {
   rng = fn;
 };

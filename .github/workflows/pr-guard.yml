@@ -1,0 +1,47 @@
+name: PR guard
+
+# Database migrations apply to the live database as soon as they're merged, and workflow files run
+# with this repo's permissions. A PR that touches either needs the owner to look first: this check
+# stays red until the PR has the "owner-approved" label (only people with write access can add it).
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  protected-paths:
+    name: Migrations and workflows need approval
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check changed files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'owner-approved') }}
+        run: |
+          touched=$(git diff --name-only "$BASE"..."$HEAD" | grep -E '^(supabase/|\.github/)' || true)
+          if [ -z "$touched" ]; then
+            echo "No migrations or workflow files changed."
+            exit 0
+          fi
+          {
+            echo "### 🔒 Protected files changed"
+            echo
+            echo "$touched" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "Files under \`supabase/\` change the live database when merged; files under \`.github/\` change CI."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$APPROVED" = "true" ]; then
+            echo "Approved by the owner (owner-approved label)."
+            exit 0
+          fi
+          echo "::error::This PR changes supabase/ or .github/. The repo owner must review it and add the owner-approved label."
+          echo "$touched"
+          exit 1

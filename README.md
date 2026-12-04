@@ -65,4 +65,5 @@ npm run sim      # headless balance simulator
 ```
 
 Online features (cloud saves, friends, boosts) need a Supabase project: see [DEPLOY.md](DEPLOY.md).
+Want to add a villa stage or your own mini game? See [CONTRIBUTING.md](CONTRIBUTING.md).
 Without one the game runs fully offline.

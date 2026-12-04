@@ -1,0 +1,105 @@
+name: PR checks
+
+# Every pull request: type-check, tests, build, and the balance sim. The sim resumes from the
+# checkpoints cached by the last run on main, so a PR that only adds a late villa stage or a new
+# game replays just the part it changed. Pushes to main only refresh that cache.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['client/**', '.github/workflows/pr-checks.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: client
+
+jobs:
+  checks:
+    name: Type-check, tests, build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+
+  balance:
+    name: Balance sim
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+
+      # Restores the newest checkpoints from this branch, or else from main. Checkpoints are
+      # fingerprinted by the code they depend on, so a stale one is simply ignored and replayed.
+      - uses: actions/cache/restore@v4
+        with:
+          path: client/sim/.cache
+          key: sim-${{ github.run_id }}
+          restore-keys: sim-
+
+      - name: Run the sim until the villa is done
+        run: npx tsx sim/run.ts 6000 report sim-report.json > sim-log.txt
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: client/sim/.cache
+          key: sim-${{ github.run_id }}
+
+      - name: Compare with the targets
+        id: compare
+        run: |
+          set +e
+          npx tsx sim/compare.ts sim-report.json > sim-summary.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat sim-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sim-log
+          path: |
+            client/sim-log.txt
+            client/sim-report.json
+
+      # Works for branches in this repo; PRs from forks can't comment (read-only token), so their
+      # table is on the run's summary page instead.
+      - name: Post the table on the PR
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file sim-summary.md --edit-last || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file sim-summary.md
+
+      - name: Fail when a stage is off target
+        if: github.event_name == 'pull_request' && steps.compare.outputs.status != '0'
+        run: |
+          echo "::error::A villa stage is off its target. See the table on the run summary or the PR."
+          exit 1
