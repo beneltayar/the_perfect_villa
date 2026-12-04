@@ -669,6 +669,68 @@ main {
   }
 }
 
+/* Amit in her gallery */
+.amit-studio {
+  position: relative;
+  height: 118px;
+  margin: 6px 0 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(#f5efe3 0 72%, #b98a5e 72% 74%, #8a6142 74%);
+}
+.amit-studio .amit-svg {
+  display: block;
+}
+.studio-amit {
+  position: absolute;
+  left: 14px;
+  bottom: -4px;
+  width: 80px;
+}
+.amit-studio .studio-art {
+  position: absolute;
+  font-size: 1.4rem;
+}
+.amit-studio .a1 {
+  right: 12px;
+  top: 10px;
+}
+.amit-studio .a2 {
+  right: 14px;
+  bottom: 6px;
+}
+.amit-bubble {
+  position: absolute;
+  left: 106px;
+  right: 48px;
+  top: 16px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2a1a22;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px #0003;
+  z-index: 1;
+}
+.amit-bubble b {
+  font-size: 0.68rem;
+  color: #7c3aed;
+}
+.amit-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 16px;
+  border: 7px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
+
 /* ---------- hub ---------- */
 .villa-card {
   text-align: center;

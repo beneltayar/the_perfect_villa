@@ -6,6 +6,7 @@ import { GlobalTab } from '../../ui/GlobalTab';
 import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
 import { BuyButton, tut, TabDot } from '../../ui/common';
 import { act, setUi, toast, ui, useGame, type GalTab } from '../../ui/store';
+import { AmitSvg } from './AmitSvg';
 import { ArtSvg } from './ArtSvg';
 import { Easel } from './Easel';
 import { AMIT_UPGRADES, ARTS, MASTER_Q, TIER_NAMES, artDef, type ArtDef } from './config';
@@ -102,11 +103,45 @@ function BuyAmtToggle() {
   );
 }
 
+const AMIT_SAYS = [
+  "It's not a mistake, it's a happy little line.",
+  'Art is never finished, only framed.',
+  'I paint cute things very seriously.',
+  'This one is worth millions. Emotionally.',
+  'Hold still, I need you for a portrait.',
+  'Inspiration strikes! Usually at 2 a.m.',
+];
+
+/** What Amit says at her easel: empty and shaky frames first, otherwise small talk that changes every few seconds. */
+function amitSays(s: ReturnType<typeof useGame>): string {
+  const g = s.games.gallery;
+  if (g.frames.some((f) => !f.art)) return 'An empty frame! Tap it and let me paint something.';
+  const shaky = g.frames.find((f) => f.art && f.q < 0.6);
+  if (shaky) return `That ${artDef(shaky.art!).name.toLowerCase()} is a bit wobbly. Retrace it?`;
+  return AMIT_SAYS[Math.floor(Date.now() / 9000) % AMIT_SAYS.length];
+}
+
+function AmitStudio() {
+  const s = useGame();
+  return (
+    <div class="amit-studio">
+      <span class="studio-art a1">🖼️</span>
+      <span class="studio-art a2">🎨</span>
+      <AmitSvg body cls="studio-amit" />
+      <div class="amit-bubble">
+        <b>Amit</b>
+        <span>{amitSays(s)}</span>
+      </div>
+    </div>
+  );
+}
+
 function WallTab() {
   const s = useGame();
   const g = s.games.gallery;
   return (
     <>
+      <AmitStudio />
       <div class="row between">
         <span class="muted small">{g.frames.length} frames. Gild a frame to multiply what its painting earns.</span>
         <BuyAmtToggle />
@@ -299,7 +334,7 @@ function AmitTab() {
     <>
       <div class="card">
         <div class="card-head">
-          <span class="big-icon">🧑‍🎨</span>
+          <AmitSvg cls="big-face" />
           <div class="grow">
             <div class="card-title">Amit</div>
             <div class="muted small">Paints cute things with a very serious face.</div>
