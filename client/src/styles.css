@@ -3094,10 +3094,27 @@ main {
 .space .says-avramoon {
   width: 30px;
 }
-.space .control-avramoon {
-  width: 60px;
-  align-self: flex-end;
-  margin-bottom: -12px;
+.space .pad-avramoon {
+  position: absolute;
+  left: calc(50% - 130px);
+  bottom: 26px;
+  width: 50px;
+  transform-origin: 50% 100%;
+  animation: avramoon-wave 2.4s ease-in-out infinite;
+}
+@keyframes avramoon-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space .pad-avramoon {
+    animation: none;
+  }
 }
 .space .hangar-hero {
   display: flex;

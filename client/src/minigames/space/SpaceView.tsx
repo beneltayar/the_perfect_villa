@@ -307,6 +307,7 @@ function LaunchTab() {
           LINES.map((x, i) => <i key={i} class="speed-line" style={{ left: `${x}%`, animationDelay: `${(i * 0.13) % 0.5}s`, opacity: 0.1 + 0.6 * (r.phase === 'burn' ? r.thr : 0.2) }} />)}
         <div class="ground">
           <div class="tower" />
+          <AvramoonSvg body cls="pad-avramoon" />
         </div>
         <div class={'rocket-wrap' + (flying ? ' up' : r.phase === 'descent' ? ' down' : '')}>
           {r.phase === 'descent' && <ParachuteSvg />}
@@ -630,7 +631,7 @@ function ControlTab() {
     <>
       <div class="card">
         <div class="card-head">
-          <AvramoonSvg body cls="control-avramoon" />
+          <span class="big-icon">👨‍🚀</span>
           <div class="grow">
             <div class="card-title">Avramoon</div>
             <div class="muted small">
