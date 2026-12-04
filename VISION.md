@@ -71,6 +71,7 @@ Everyone gets the same experience, in the same order:
 | 9 | **Ido: Party Empire** | Villa stage 8 |
 | 10 | **Daniella: Law Firm** | Villa stage 9 |
 | 11 | **Artyum & Nastia: Wild Israel Tours** | Villa stage 10 |
+| 12 | **Roni: Grape Leaves** | Villa stage 11 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -438,7 +439,50 @@ A PC-building puzzle instead of a generator list.
   Camping Gear (offline time).
 - **Exports:** the standard lifetime export.
 
-### 5.12 Future slots (5)
+### 5.12 Roni: Grape Leaves (rolling dolma) · **Rolls** · vine-leaf olive · *unlocks 12th*
+
+- **Core loop:** Roni rolls the best stuffed grape leaves, by hand, on a board. Each roll is
+  four quick steps: **lay a leaf** (tap; about 1 in 8 is torn: bin it, or risk it and it bursts
+  half the time), **spoon the filling** (hold, and let go in the green band: too little makes a
+  loose roll, too much an overstuffed one, past the top it bursts), **fold both sides** (two
+  taps), and **roll it tight**: tap three times as a closing ring meets the target circle.
+  Three on the beat make a **Perfect** roll (worth 2), two a Good one (1.4), fewer a Loose one
+  (1). About 3 seconds a roll.
+- **The pot:** rolls go into the pot of the recipe on the board (12 to a pot). A full pot
+  cooks for 20 seconds while you keep rolling onto a tray for the next one. Then you **flip**
+  it onto the platter: tap when the swinging plate is level for a clean flip (+25%).
+- **Streaks:** every 5 Perfects in a row by hand, a grandma shouts "Kapara!" and that pot gets
+  +10%.
+- **Savta's Recipe Book:** a full pot's worth (12) of Perfects in a row by hand writes the
+  recipe's page; every page and every grandma's secret adds +5% to every pot.
+- **Installing a recipe:** buying one doesn't open it. A grandma tastes it first: roll three
+  Perfect ones of it in 30 seconds.
+- **Recipes:** Classic Rice & Herbs, Tomato & Rice, Lamb & Allspice, Iraqi Sweet & Sour, Pine
+  Nuts & Raisins; then (tier 2) Cabbage Rolls, Stuffed Onions, Stuffed Peppers, Kousa and
+  Savta's Mixed Mahshi Pot. Peppers, kousa and the mahshi pot are hollowed out instead of
+  folded (hold to core; too deep tears them). Each pays ×4 the last. **Bigger Pot** per recipe
+  is the endless sink (milestone doublings).
+- **Upgrades (gentle):** cookware (camping burner → enamel pot → copper pot → Savta's ancient
+  pot → clay taboon → restaurant range, ×1.5 each), Fresh Mint and Lemon Squeeze (+25% per
+  level), Brined Leaves (wider beat window), Wooden Spoon (slower filling), Pressure Lid
+  (shorter cooking), Tea & Gossip (faster grandmas); tier 2 adds the Family Vineyard (×1.5 per
+  level) and the Silver Platter (clean flips pay more).
+- **Automation (the table):** grandmas roll into every pot on the stove at their own pace and
+  grade: Savta Mazal (Moroccan, Good every 12s), Nona Rivka (Turkish, Perfect every 20s),
+  Savta Naima (Iraqi, Good every 15s, double in the Sweet & Sour), Babushka Raya (Romanian,
+  Loose every 6s) and, in tier 2, Savta Shoshana (Kurdish, Good every 10s, and every grandma
+  rolls a grade better). The Stove Timer cooks full pots and the Grandkids flip them (clean
+  half the time). With a grandma and both helpers the kitchen runs offline; your own Perfect
+  rolls still beat theirs. The grandmas gossip about the other friends.
+- **Temporary boost:** **Friday Rush**: the whole family is coming for Shabbat lunch, so for
+  30 seconds every pot pays ×2 and the grandmas roll twice as fast, then a 2½-minute cooldown.
+- **Tiers:** 1. *Savta's Kitchen* (villa stage 11, Dig the Nature Pond). 2. *The Mahshi
+  Table* (villa stage 12, Build the Vine Pergola).
+- **Global upgrades:** Catering for the Villa (Villa Coins), Freezer Full of Rolls (offline
+  efficiency), Savta's Tupperware (offline time).
+- **Exports:** the standard lifetime export.
+
+### 5.13 Future slots (4)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the
