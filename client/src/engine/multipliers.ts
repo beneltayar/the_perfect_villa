@@ -1,7 +1,7 @@
 import type { MinigameId } from '../content/roster';
 import { ALL_GLOBALS } from '../content/globals';
 import { HUB_STAGES } from '../content/hubStages';
-import { BOOST_CAP, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
+import { BOOST_CAP, MAX_IMPORT_SOURCES, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
 import { getModules } from '../minigames/registry';
 import type { GameState } from './state';
 import { globalLevel } from './globals';
@@ -20,14 +20,15 @@ export function globalIncomeMult(s: GameState): number {
   return m;
 }
 
-/** Product of permanent boosts other mini games grant to `game`. */
+/** Product of the permanent boosts the strongest MAX_IMPORT_SOURCES other mini games grant to `game`. */
 export function importMult(s: GameState, game: MinigameId): number {
-  let m = 1;
+  const boosts: number[] = [];
   for (const mod of getModules()) {
     if (mod.id === game || !s.unlocked.includes(mod.id) || !mod.exports) continue;
-    m *= mod.exports(s)[game] ?? 1;
+    boosts.push(mod.exports(s)[game] ?? 1);
   }
-  return m;
+  boosts.sort((a, b) => b - a);
+  return boosts.slice(0, MAX_IMPORT_SOURCES).reduce((a, b) => a * b, 1);
 }
 
 /** Friend high fives and group buffs: their bonuses add up (+100% and +25% make ×2.25), capped. */

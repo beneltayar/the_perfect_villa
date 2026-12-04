@@ -69,6 +69,7 @@ Everyone gets the same experience, in the same order:
 | 7 | **Schneider: Shisha Bar** | Villa stage 6 |
 | 8 | **Avramoon: Space Agency** | Villa stage 7 |
 | 9 | **Ido: Party Empire** | Villa stage 8 |
+| 10 | **Daniella: Law Firm** | Villa stage 9 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -92,6 +93,21 @@ Every mini game follows the same contract so we can add new ones quickly:
    bigger numbers. Every mini game should have at least 4 tiers in Act I, spread out
    so each one keeps changing over the weeks.
 8. **Achievements** that can trigger group buffs (§9).
+
+**What makes a good mini game** (the pattern the newest ones follow):
+
+- **Manual work first, automated later.** The core loop starts as a few satisfying taps:
+  booking a hall, signing each page, serving a customer. Upgrades then take each step off
+  your hands one at a time (a booking agent, a paralegal, a waiter). When the whole loop is
+  automated, the game runs offline. Tapping should always beat the automation a little,
+  so playing actively still pays.
+- **A temporary boost that rewards coming back.** Something you trigger by hand that
+  multiplies income for a short while, then needs a cooldown: Ido's DJ set, Daniella's
+  "Objection!", Avramoon's satellites. It gives a reason to open the game again later,
+  not just to leave it running. Keep it capped and visible (a timer, a big button).
+- **Gentle internal upgrades.** The boosts from the other games already grow fast late in
+  the villa, so a game's own upgrades should be steps (×1.25 to ×4), not leaps. Steep
+  internal multipliers make a whole tier sell out in minutes.
 
 ### 5.1 Iftach: Otaku Shop (anime store) · **Sakura** · pink · *unlocks 1st*
 
@@ -337,7 +353,32 @@ A PC-building puzzle instead of a generator list.
   Coat Check (offline time). No "all income" global.
 - **Exports:** the standard lifetime export.
 
-### 5.10 Future slots (7)
+### 5.10 Daniella: Law Firm (case pipeline) · **Fees** · sky blue · *unlocks 10th*
+
+- **Core loop:** every lawyer has a desk. A client knocks: **meet** them to open the case
+  (a parking ticket, the neighbour's cat, a contract dispute, an influencer divorce, a
+  patent war: each pays differently), **sign** all five pages (each tap scribbles a
+  signature), then **file** it at court. The hearing runs by itself: win (60% at first)
+  for the full fee, or settle for 30%. Then the next client walks in.
+- **Lawyers:** the intern, junior and senior associates and a name partner, then (tier 2)
+  a star litigator, the shark, a retired judge, a TV lawyer and Avramoon's space lawyer.
+  Each earns ×4 Daniella's fee. **Train** a lawyer for bigger fees (the endless sink).
+- **Firm upgrades:** offices (kitchen table → shared office → downtown → glass tower →
+  penthouse → supreme HQ, each ×1.5), Espresso Machine and Tailored Suits (+25% per
+  level), Expert Witnesses (+5% win chance), Corner Offices (tier 2, ×1.5 per level).
+- **Temporary boost:** Daniella shouts **"Objection!"** (a comic slam across the
+  courtroom): for 20 seconds every hearing is won and pays double, then a 2-minute break.
+  Dramatic Pointing makes it last longer, Surprise Evidence (tier 2) pay more.
+- **Automation (Staff):** a Receptionist meets clients, a Court Runner files, a Paralegal
+  signs (10s a case). With all three the firm runs offline. Law Library speeds up the
+  paralegal.
+- **Tiers:** 1. *Small Practice* (villa stage 9). 2. *Big Law* (villa stage 10).
+- **Global upgrades:** Billable Hours (Villa Coins), Night Court (offline efficiency),
+  Retainer Clients (offline time).
+- **Exports:** the standard lifetime export. From the tenth game on, each game takes outside
+  boosts from its 8 strongest sources only (§8), so adding games never runs away.
+
+### 5.11 Future slots (6)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the

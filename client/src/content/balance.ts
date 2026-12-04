@@ -44,6 +44,15 @@ export function globalCost(base: number, level: number, curve: CostCurveId): Dec
  * the simulator's villa stages collapse into minutes.
  */
 export const EXPORT_ALPHA = 0.25 / 3;
+
+/**
+ * A game takes outside boosts from at most this many other games: the strongest ones. Each open
+ * game adds a source, so without a limit the outside boosts would grow faster with every new
+ * building. Eight is what nine open games already give, so nothing changes up to Ido's Party
+ * Empire; from the tenth game on, a new game only counts once its export beats the weakest of the
+ * eight. Opening a game can never lower anyone's boosts, and the total can't run away.
+ */
+export const MAX_IMPORT_SOURCES = 8;
 export const EXPORT_REF = 1000;
 
 /** The same export multiplier for every other mini game. */

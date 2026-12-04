@@ -1001,6 +1001,267 @@ main {
   }
 }
 
+/* ---------- Daniella's Law Firm ---------- */
+.law .courtroom {
+  position: relative;
+  height: 108px;
+  margin: 6px 0 8px;
+  padding: 8px 10px 8px 78px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: repeating-linear-gradient(90deg, #5b3a22 0 18px, #4e311c 18px 36px);
+}
+.law .courtroom::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18px;
+  background: #3a2414;
+  border-top: 3px solid #8a5a34;
+}
+.law .courtroom.live {
+  border-color: #f87171;
+  animation: court-shake 0.4s ease-out;
+}
+.law .judge-seat {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+.law .court-daniella {
+  position: absolute;
+  left: 8px;
+  bottom: -6px;
+  width: 64px;
+  display: block;
+  z-index: 1;
+}
+.law .point {
+  position: absolute;
+  left: 58px;
+  top: 34px;
+  font-size: 1.6rem;
+  z-index: 2;
+  animation: point-jab 0.5s ease-out;
+}
+.law .objection-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  padding: 4px 12px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: #dc2626;
+  border: 3px solid #fde047;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #7f1d1d;
+  pointer-events: none;
+  animation: objection-slam 1.4s ease-out forwards;
+}
+.law .court-info {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: #fde7c8;
+  line-height: 1.25;
+  text-shadow: 0 1px 0 #0008;
+}
+.law .objection-btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  max-width: 42%;
+  min-height: 54px;
+  font-weight: 900;
+  background: #dc2626;
+  color: #fff;
+  border-color: #fca5a5;
+}
+.law .objection-btn:disabled {
+  background: var(--panel);
+  color: inherit;
+}
+.law .objection-btn.on {
+  background: #fde047;
+  color: #7f1d1d;
+  opacity: 1;
+}
+.law .desk-stage {
+  min-height: 96px;
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 10px;
+}
+.law .step-meet {
+  min-height: 64px;
+  font-size: 1.05rem;
+}
+.law .step-meet .client {
+  margin-right: 6px;
+  font-size: 1.3rem;
+}
+.law .papers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.law .pages {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+.law .page {
+  position: relative;
+  width: 34px;
+  height: 42px;
+  border-radius: 3px;
+  background: #fbf8f1;
+  box-shadow: 0 2px 3px #0005;
+  background-image: repeating-linear-gradient(#fbf8f1 0 6px, #d9d4c7 6px 7px);
+}
+.law .page.signed {
+  transform: rotate(-3deg);
+}
+.law .scribble {
+  position: absolute;
+  left: 2px;
+  bottom: 5px;
+  width: 30px;
+  fill: none;
+  stroke: #1d4ed8;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 60;
+  animation: scribble 0.35s ease-out;
+}
+.law .sign-btn {
+  min-height: 52px;
+  font-weight: 800;
+}
+.law .auto-line {
+  text-align: center;
+  padding: 10px 0;
+}
+.law .hearing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #3a2414;
+  color: #fde7c8;
+}
+.law .hearing.heated {
+  box-shadow: 0 0 0 2px #f87171;
+}
+.law .hearing-scene {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1.4rem;
+}
+.law .gavel {
+  display: inline-block;
+  transform-origin: 80% 80%;
+  animation: gavel 1.2s ease-in-out infinite;
+}
+.law .verdict {
+  padding: 8px;
+  border-radius: 10px;
+  text-align: center;
+  animation: slidein 0.25s ease-out;
+}
+.law .verdict.won {
+  background: #14532d;
+  color: #dcfce7;
+}
+.law .verdict.settled {
+  background: #713f12;
+  color: #fef3c7;
+}
+.law .verdict-big {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+@keyframes objection-slam {
+  0% {
+    transform: translate(-50%, -50%) scale(2.2) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(1.04) rotate(-6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(-6deg);
+    opacity: 0;
+  }
+}
+@keyframes court-shake {
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+@keyframes point-jab {
+  from {
+    transform: translateX(-10px) scale(0.6);
+  }
+}
+@keyframes scribble {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes gavel {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  80% {
+    transform: rotate(-35deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .law .courtroom.live,
+  .law .objection-burst,
+  .law .gavel,
+  .law .scribble {
+    animation: none;
+  }
+}
+
 /* ---------- hub ---------- */
 .villa-card {
   text-align: center;

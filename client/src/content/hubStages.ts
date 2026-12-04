@@ -22,7 +22,8 @@ export interface HubStage {
 
 // Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
 // stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
-// stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h.
+// stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h,
+// stage 10 ≈ 20.5 / 41 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -135,10 +136,23 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Fairy lights, a dance floor and a DJ booth by the pool. Ido says it is for the neighbours.',
     cost: { villa: 6e106, sakura: 3e76, chips: 2e77, bits: 2e78, followers: 2e92, inspiration: 1e94, cabbage: 2e97, puffs: 1e97, miles: 5e97, vibes: 3e76 },
     mult: 20,
+    unlockGames: ['law'],
     unlockTiers: { party: 2 },
     offlineEff: 0.09,
     offlineCapSec: 7 * 3600,
-    unlockText: 'Party Empire: Nightlife Mogul',
+    unlockText: "Party Empire: Nightlife Mogul · Daniella's Law Firm",
+  },
+  {
+    id: 'guesthouse',
+    name: 'Build the Guest House',
+    icon: '🏡',
+    desc: 'Somewhere for friends to crash after the party. Daniella drew up the house rules.',
+    cost: { villa: 3e114, sakura: 3e82, chips: 1.5e81, bits: 1.5e84, followers: 1e98, inspiration: 4e99, cabbage: 1e103, puffs: 4e103, miles: 3e104, vibes: 5e85, fees: 5e80 },
+    mult: 20,
+    unlockTiers: { law: 2 },
+    offlineEff: 0.1,
+    offlineCapSec: 8 * 3600,
+    unlockText: 'Law Firm: Big Law',
   },
 ];
 

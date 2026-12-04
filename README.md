@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), Amit's Gallery line-tracing painting (tiers 1–2), Eli's Cabbage Farm (tiers 1–2), Schneider's Shisha Bar (tiers 1–2), Avramoon's Space Agency tap-to-fly rocket (tiers 1–2), Ido's Party Empire (tiers 1–2), villa stages 1–9, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), Amit's Gallery line-tracing painting (tiers 1–2), Eli's Cabbage Farm (tiers 1–2), Schneider's Shisha Bar (tiers 1–2), Avramoon's Space Agency tap-to-fly rocket (tiers 1–2), Ido's Party Empire (tiers 1–2), Daniella's Law Firm (tiers 1–2), villa stages 1–10, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
 
 ## Core ideas
 
@@ -28,7 +28,7 @@ that affect each other, so there is always something to do.
    can view each other's progress, send each other boosts while both are online, and
    trigger buffs for the whole group through achievements.
 
-## Launch roster (9 of 16), in unlock order
+## Launch roster (10 of 16), in unlock order
 
 | # | Friend  | Mini game              | Currency    | Colour |
 |---|---------|------------------------|-------------|--------|
@@ -41,8 +41,9 @@ that affect each other, so there is always something to do.
 | 7 | Schneider | Shisha Bar           | Puffs       | Smoke grey |
 | 8 | Avramoon | Space Agency          | Moon Miles  | Teal       |
 | 9 | Ido      | Party Empire          | Vibes       | Magenta    |
+| 10 | Daniella | Law Firm             | Fees        | Sky blue   |
 
-The other 7 slots are reserved. The balance model already assumes there will be 16.
+The other 6 slots are reserved. The balance model already assumes there will be 16.
 
 ## Stack
 

@@ -128,6 +128,13 @@ export const TUTORIAL: TutStep[] = [
     view: 'party',
     done: (s) => s.games.party.parties > 0 || s.games.party.halls.living?.phase === 'party',
   },
+  {
+    id: 'law-case',
+    text: "Villa stage 9 opened Daniella's Law Firm! Meet the client at the door, sign every page, then file it at court. Win and the firm earns ⚖️ Fees. Stuck? Shout \"Objection!\"",
+    targets: ['nav-map', 'map-law', 'law-desk-daniella'],
+    view: 'law',
+    done: (s) => s.games.law.cases > 0 || s.games.law.desks.daniella?.phase === 'court',
+  },
 ];
 
 /** Dismiss an info step. */

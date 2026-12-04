@@ -3,7 +3,11 @@
  *   npm run sim            (default 90 minutes)
  *   npm run sim -- 180     (minutes)
  */
-import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { deserialize, serialize } from '../src/engine/save';
 import { newGame, type GameState } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { buyStage, canBuyStage, nextStage } from '../src/engine/hub';
@@ -32,6 +36,8 @@ import { ENGINES, FINS, SPACE_UPGRADES } from '../src/minigames/space/config';
 import * as space from '../src/minigames/space/logic';
 import { BAR_MENU, CREW, HALLS, PARTY_UPGRADES } from '../src/minigames/party/config';
 import * as party from '../src/minigames/party/logic';
+import { LAWYERS, LAW_UPGRADES, OFFICES, STAFF } from '../src/minigames/law/config';
+import * as law from '../src/minigames/law/logic';
 
 interface Bot {
   name: string;
@@ -175,7 +181,20 @@ function options(s: GameState): Option[] {
       if (party.upgradeShown(s, u.id) && p.upg[u.id] < u.max)
         out.push({ label: `party:upg:${u.id}`, cur: 'vibes', cost: party.upgradeCost(u.id, p.upg[u.id]), buy: () => party.buyUpgrade(s, u.id) });
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space', 'party'] as const) {
+  if (s.unlocked.includes('law')) {
+    const f = s.games.law;
+    const tier = law.tierOf(s);
+    const next = law.nextLawyer(s);
+    if (next && law.isAvailable(s, next.l)) out.push({ label: `law:hire:${next.l.id}`, cur: 'fees', cost: next.cost, buy: () => law.hireLawyer(s) });
+    for (const l of law.hired(s)) out.push({ label: `law:train:${l.id}`, cur: 'fees', cost: law.trainCost(s, l.id, 1), buy: () => law.train(s, l.id, 1) });
+    const off = law.nextOffice(s);
+    if (off && off.tier <= tier) out.push({ label: 'law:office', cur: 'fees', cost: off.cost, buy: () => law.moveOffice(s) });
+    for (const x of STAFF) if (!f.staff[x.id]) out.push({ label: `law:staff:${x.id}`, cur: 'fees', cost: law.staffCost(x.id), buy: () => law.hireStaff(s, x.id) });
+    for (const u of LAW_UPGRADES)
+      if (law.upgradeShown(s, u.id) && f.upg[u.id] < u.max)
+        out.push({ label: `law:upg:${u.id}`, cur: 'fees', cost: law.upgradeCost(u.id, f.upg[u.id]), buy: () => law.buyUpgrade(s, u.id) });
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space', 'party', 'law'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) {
       if (!isMaxed(s, g))
@@ -277,7 +296,17 @@ function tally(s: GameState): Tally {
     for (const c of CREW) add('party', p.crew[c.id], 'vibes', party.crewCost(c.id));
     for (const u of PARTY_UPGRADES) add('party', p.upg[u.id] > 0, 'vibes', party.upgradeCost(u.id, 0), party.upgradeShown(s, u.id));
   }
-  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space', 'party'] as const) {
+  if (s.unlocked.includes('law')) {
+    const f = s.games.law;
+    const tier = law.tierOf(s);
+    const next = law.nextLawyer(s);
+    LAWYERS.slice(1).forEach((l) => add('law', !!f.desks[l.id], 'fees', next?.l.id === l.id ? next.cost : null, law.isAvailable(s, l)));
+    const off = law.nextOffice(s);
+    OFFICES.slice(1).forEach((o, i) => add('law', f.office > i, 'fees', off?.i === i + 1 ? off.cost : null, o.tier <= tier));
+    for (const x of STAFF) add('law', f.staff[x.id], 'fees', law.staffCost(x.id));
+    for (const u of LAW_UPGRADES) add('law', f.upg[u.id] > 0, 'fees', law.upgradeCost(u.id, 0), law.upgradeShown(s, u.id));
+  }
+  for (const game of ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space', 'party', 'law'] as const) {
     if (!s.unlocked.includes(game)) continue;
     for (const g of globalsFor(s, game)) add('global', globalLevel(s, g.id) > 0, g.currency, globalCostOf(g, 0));
   }
@@ -411,9 +440,70 @@ function tendFarm(s: GameState): void {
   });
 }
 
+// ---------------------------------------------------------------- checkpoints
+//
+// Each time a bot builds a villa stage, the whole run so far is saved to sim/.cache. The next run
+// resumes from the latest checkpoint that's still valid, so tuning stage 10 doesn't replay 20 hours.
+// A checkpoint is valid while nothing it depends on changed: the engine and content code, the games
+// that were open before that stage (games it just opened start fresh anyway), and the costs of the
+// stages built so far. Later stages and newer games can change freely. Bump SIM_VERSION when the
+// bots' own behaviour changes for games that were already open; pass `fresh` to ignore the cache.
+
+const SIM_VERSION = 1;
+const SRC = fileURLToPath(new URL('../src/', import.meta.url));
+const CACHE = fileURLToPath(new URL('./.cache/', import.meta.url));
+
+function srcFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) return f === 'ui' ? [] : srcFiles(p);
+    return p.endsWith('.ts') ? [p] : [];
+  });
+}
+
+function fingerprint(unlocked: string[], built: number): string {
+  const h = createHash('sha1');
+  h.update(`v${SIM_VERSION}`);
+  for (const f of srcFiles(SRC).sort()) {
+    const rel = relative(SRC, f).split(sep).join('/');
+    const game = rel.match(/^minigames\/(\w+)\//)?.[1];
+    if (game && !unlocked.includes(game)) continue;
+    if (rel === 'content/hubStages.ts' || rel === 'content/tutorial.ts') continue;
+    h.update(rel);
+    h.update(readFileSync(f));
+  }
+  h.update(JSON.stringify(HUB_STAGES.slice(0, built)));
+  return h.digest('hex');
+}
+
+interface Checkpoint {
+  fp: string;
+  unlocked: string[];
+  save: string;
+  vars: Record<string, number>;
+  firsts: string[];
+  log: string[];
+  samples: { t: number; items: Tally }[];
+  stages: { t: number; name: string }[];
+}
+
+const cacheFile = (bot: Bot, stage: number) => join(CACHE, `${bot.active ? 'active' : 'semi'}-stage${stage}.json`);
+const useCache = !process.argv.includes('fresh');
+
+function loadCheckpoint(bot: Bot): Checkpoint | null {
+  if (!useCache) return null;
+  for (let k = HUB_STAGES.length; k >= 1; k--) {
+    const f = cacheFile(bot, k);
+    if (!existsSync(f)) continue;
+    const cp = JSON.parse(readFileSync(f, 'utf8')) as Checkpoint;
+    if (cp.fp === fingerprint(cp.unlocked, k)) return cp;
+  }
+  return null;
+}
+
 function run(bot: Bot, maxSec: number) {
   planKey = '';
-  const s = newGame(0);
+  let s = newGame(0);
   s.tutorial.skipped = true;
   s.games.casino.betIdx = 1;
   const dt = 0.25;
@@ -433,6 +523,22 @@ function run(bot: Bot, maxSec: number) {
   let nextTend = 0;
   let nextBar = 0;
   let partyTaps = 0;
+  let lawTaps = 0;
+  const cp = loadCheckpoint(bot);
+  if (cp) {
+    s = deserialize(cp.save);
+    ({ t, nextCheck, nextHand, nextRebuild, rebuildBits, lastModels, paintFreeAt, nextTend, nextBar, partyTaps, lawTaps } = cp.vars);
+    cp.firsts.forEach((f) => firsts.add(f));
+    log.push(...cp.log, `${fmtDuration(t).padStart(8)}  (resumed from the cached stage ${s.hubLevel} checkpoint)`);
+    samples.push(...cp.samples);
+    stages.push(...cp.stages);
+  }
+  const checkpoint = (unlocked: string[]) => {
+    mkdirSync(CACHE, { recursive: true });
+    const vars = { t, nextCheck, nextHand, nextRebuild, rebuildBits, lastModels, paintFreeAt, nextTend, nextBar, partyTaps, lawTaps };
+    const data: Checkpoint = { fp: fingerprint(unlocked, s.hubLevel), unlocked, save: serialize(s), vars, firsts: [...firsts], log, samples, stages };
+    writeFileSync(cacheFile(bot, s.hubLevel), JSON.stringify(data));
+  };
 
   while (t < maxSec) {
     if (bot.active && s.unlocked.includes('casino') && t >= nextHand) {
@@ -469,9 +575,11 @@ function run(bot: Bot, maxSec: number) {
         nextTend = t + (bot.active ? 5 : 0);
       }
       while (canBuyStage(s)) {
+        const before = [...s.unlocked];
         const st = buyStage(s)!;
         stages.push({ t, name: st.name });
-        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))}, bar ×${fmt(incomeMult(s, 'shisha'))}, space ×${fmt(incomeMult(s, 'space'))}, party ×${fmt(incomeMult(s, 'party'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        stamp(`HUB ${s.hubLevel}: ${st.name}  [lv ${JSON.stringify(s.globals)}] (otaku boost ×${fmt(incomeMult(s, 'otaku'))}, casino ×${fmt(incomeMult(s, 'casino'))}, bs ×${fmt(incomeMult(s, 'battlestation'))}, infl ×${fmt(incomeMult(s, 'influencer'))}, gal ×${fmt(incomeMult(s, 'gallery'))}, farm ×${fmt(incomeMult(s, 'farm'))}, bar ×${fmt(incomeMult(s, 'shisha'))}, space ×${fmt(incomeMult(s, 'space'))}, party ×${fmt(incomeMult(s, 'party'))}, law ×${fmt(incomeMult(s, 'law'))} = glob ${fmt(globalIncomeMult(s))} imp ${fmt(importMult(s, 'battlestation'))})`);
+        checkpoint(before);
       }
       // Once Villa Coins for the next stage are halfway there, protect the stage's other costs.
       const st = nextStage(s);
@@ -493,6 +601,8 @@ function run(bot: Bot, maxSec: number) {
           stamp(`${pick.label} (${fmt(space.fullRate(s))} 🌙/s flat out, auto ${fmt(space.autoRate(s))}, ${s.games.space.boosters} boosters, best ${fmt(s.games.space.best)} km, space boost ×${fmt(incomeMult(s, 'space'))})`);
         if (pick.label.startsWith('party:hall') || pick.label === 'party:bar' || pick.label.startsWith('party:crew'))
           stamp(`${pick.label} (${fmt(party.fullRate(s))} 🪩/s all partying, auto ${fmt(party.autoRate(s))}, ${s.games.party.parties} parties, party boost ×${fmt(incomeMult(s, 'party'))})`);
+        if (pick.label.startsWith('law:hire') || pick.label === 'law:office' || pick.label.startsWith('law:staff'))
+          stamp(`${pick.label} (${fmt(law.fullRate(s))} ⚖️/s by hand, auto ${fmt(law.autoRate(s))}, ${s.games.law.cases} cases, law boost ×${fmt(incomeMult(s, 'law'))})`);
         if (pick.label.startsWith('gal:learn') || pick.label === 'gal:frame')
           stamp(`${pick.label} (${fmt(gal.inspirationRate(s))} ✨/s, ${s.games.gallery.frames.length} frames, gallery boost ×${fmt(incomeMult(s, 'gallery'))})`);
         if (pick.label.startsWith('infl:sign') || pick.label === 'infl:seat')
@@ -552,9 +662,28 @@ function run(bot: Bot, maxSec: number) {
         }
       }
     }
+    // Run the firm: same tapping budget as the parties (the active player taps about 3 times a
+    // second here and objects whenever Daniella can); the semi-idle one works every desk at check-ins.
+    if (s.unlocked.includes('law')) {
+      const desks = law.hired(s).map((l) => l.id).reverse();
+      if (bot.active) {
+        lawTaps += 3 * dt;
+        for (const id of desks) while (lawTaps >= 1 && law.nextStep(s, id)) lawTaps--;
+        lawTaps = Math.min(lawTaps, 3);
+        law.object(s);
+      } else {
+        const since = t - (nextCheck - bot.checkEvery);
+        if (since >= 0 && since < dt) {
+          for (const id of desks) for (let k = 0; k < 8 && law.nextStep(s, id); k++);
+          law.object(s);
+        }
+      }
+    }
     if (t % 60 === 0) samples.push({ t, items: tally(s) });
     advance(s, dt);
     t += dt;
+    if (t % 900 === 0 && s.unlocked.includes('law'))
+      stamp(`law: ${fmt(law.fullRate(s))} ⚖️/s by hand, auto ${fmt(law.autoRate(s))}, ${law.hired(s).length} lawyers (${law.hired(s).map((l) => s.games.law.desks[l.id].level).join('/')}), office ${s.games.law.office}, upg ${JSON.stringify(s.games.law.upg)}, boost ×${fmt(incomeMult(s, 'law'))}`);
     if (t % 900 === 0 && s.unlocked.includes('party'))
       stamp(`party: ${fmt(party.fullRate(s))} 🪩/s all partying, auto ${fmt(party.autoRate(s))}, ${party.owned(s).length} halls (${party.owned(s).map((h) => s.games.party.halls[h.id].level).join('/')}), bar ${s.games.party.bar}, upg ${JSON.stringify(s.games.party.upg)}, boost ×${fmt(incomeMult(s, 'party'))}`);
     if (t % 300 === 0) {
@@ -588,7 +717,7 @@ for (const bot of bots) {
   console.log(`\n=== ${bot.name}, ${minutes} min ===`);
   for (const l of log) console.log(l);
   console.log(
-    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests} puffs=${fmt(s.lifetime.puffs)} seats=${s.games.shisha.seats}+${s.games.shisha.vipSeats} waiters=${s.games.shisha.waiters} pipe=${s.games.shisha.pipe} coal=${s.games.shisha.coal} barUpg=${JSON.stringify(s.games.shisha.upg)} menu=${s.games.shisha.learned.join(',')} served=${s.games.shisha.served} lost=${s.games.shisha.lost} miles=${fmt(s.lifetime.miles)} engine=${s.games.space.engine} fins=${s.games.space.fins} boosters=${s.games.space.boosters} slots=${s.games.space.slots} pilot=${s.games.space.autopilot} fuel=${s.games.space.fuel} spaceUpg=${JSON.stringify(s.games.space.upg)} flights=${s.games.space.flights} best=${fmt(s.games.space.best)} vibes=${fmt(s.lifetime.vibes)} halls=${party.owned(s).map((h) => `${h.id}:${s.games.party.halls[h.id].level}`).join(',')} bar=${s.games.party.bar} crew=${JSON.stringify(s.games.party.crew)} partyUpg=${JSON.stringify(s.games.party.upg)} parties=${s.games.party.parties}`,
+    `end: hub=${s.hubLevel} life sakura=${fmt(s.lifetime.sakura)} chips=${fmt(s.lifetime.chips)} villa=${fmt(s.lifetime.villa)} hands=${s.games.casino.handsPlayed} bits=${fmt(s.lifetime.bits)} bench=${s.games.battlestation.bench} followers=${fmt(s.lifetime.followers)} seats=${s.games.influencer.seats.length} celebs=${Object.entries(s.games.influencer.signed).map(([k, v]) => `${k}:${v}`).join(',')} inspiration=${fmt(s.lifetime.inspiration)} frames=${s.games.gallery.frames.map((f) => `${f.art}:${f.level}`).join(',')} upg=${JSON.stringify(s.games.gallery.upg)} cabbage=${fmt(s.lifetime.cabbage)} land=${s.games.farm.land} eli=${s.games.farm.eli} spr=${s.games.farm.sprinklers} farmUpg=${JSON.stringify(s.games.farm.upg)} known=${s.games.farm.learned.join(',')} harvests=${s.games.farm.harvests} puffs=${fmt(s.lifetime.puffs)} seats=${s.games.shisha.seats}+${s.games.shisha.vipSeats} waiters=${s.games.shisha.waiters} pipe=${s.games.shisha.pipe} coal=${s.games.shisha.coal} barUpg=${JSON.stringify(s.games.shisha.upg)} menu=${s.games.shisha.learned.join(',')} served=${s.games.shisha.served} lost=${s.games.shisha.lost} miles=${fmt(s.lifetime.miles)} engine=${s.games.space.engine} fins=${s.games.space.fins} boosters=${s.games.space.boosters} slots=${s.games.space.slots} pilot=${s.games.space.autopilot} fuel=${s.games.space.fuel} spaceUpg=${JSON.stringify(s.games.space.upg)} flights=${s.games.space.flights} best=${fmt(s.games.space.best)} vibes=${fmt(s.lifetime.vibes)} halls=${party.owned(s).map((h) => `${h.id}:${s.games.party.halls[h.id].level}`).join(',')} bar=${s.games.party.bar} crew=${JSON.stringify(s.games.party.crew)} partyUpg=${JSON.stringify(s.games.party.upg)} parties=${s.games.party.parties} fees=${fmt(s.lifetime.fees)} lawyers=${law.hired(s).map((l) => `${l.id}:${s.games.law.desks[l.id].level}`).join(',')} office=${s.games.law.office} staff=${JSON.stringify(s.games.law.staff)} lawUpg=${JSON.stringify(s.games.law.upg)} cases=${s.games.law.cases} won=${s.games.law.won}`,
   );
 }
 if (chartAt > 0) writeFileSync(process.argv[chartAt + 1], JSON.stringify(chart));
