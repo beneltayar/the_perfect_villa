@@ -1,5 +1,6 @@
 import { HUB_STAGES, type HubStage } from '../content/hubStages';
 import { gameOfCurrency, type CurrencyId, type MinigameId } from '../content/roster';
+import { logStage } from './progress';
 import { logEvent, type GameState } from './state';
 import { canPay, pay } from './wallet';
 
@@ -21,9 +22,11 @@ export function canBuyStage(s: GameState): boolean {
 export function buyStage(s: GameState): HubStage | null {
   const st = nextStage(s);
   if (!st || !canBuyStage(s) || !pay(s, st.cost)) return null;
+  const before = { unlocked: [...s.unlocked], tiers: { ...s.tiers } };
   s.hubLevel += 1;
   logEvent(s, `Built ${st.icon} ${st.name}`);
   applyUnlocks(s, st);
+  logStage(s, s.hubLevel - 1, before);
   return st;
 }
 

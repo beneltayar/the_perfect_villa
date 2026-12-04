@@ -48,3 +48,19 @@ values in `client/.env.local`.
 
 Add a new file under `supabase/migrations/` (never edit one that has shipped) and push to `main`;
 the GitHub integration applies it. Tuning knobs for boosts are in the `public.rules` table.
+
+## Graphing progress and play time
+
+Signed-in players upload a progression log (`progress_log`: one row per milestone with the date,
+active play time and time away) and play sessions (`play_sessions`: one row per stretch with the
+game on screen). Two views make them easy to chart in the SQL editor (results → **Chart**):
+
+```sql
+-- Hours of play each villa stage took, per player
+select player, stage, label, play_hours, stage_play_hours, stage_wall_hours from public.stage_times order by player, stage;
+
+-- Online time per player per day
+select player, day, sessions, online_hours, play_hours from public.daily_play order by day, player;
+```
+
+Stages built before the log existed have a date (if it was in the last 20 builds) but no play time.

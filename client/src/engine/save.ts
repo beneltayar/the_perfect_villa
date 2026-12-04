@@ -1,3 +1,4 @@
+import { backfillProgress } from './progress';
 import { Decimal } from './decimal';
 import { syncUnlocks } from './hub';
 import { newGame, type GameState } from './state';
@@ -36,7 +37,12 @@ export const serialize = (s: GameState): string => JSON.stringify(s, replacer);
 
 export function deserialize(str: string): GameState {
   const raw = JSON.parse(str, reviver);
-  return syncUnlocks(mergeDefaults(newGame(), raw) as GameState);
+  // An old save has no `progress`: mergeDefaults would give it newGame's start entry (dated now), so drop that first.
+  const base = newGame();
+  if (!Array.isArray(raw.progress)) base.progress = [];
+  const s = syncUnlocks(mergeDefaults(base, raw) as GameState);
+  backfillProgress(s);
+  return s;
 }
 
 export function saveLocal(s: GameState): void {

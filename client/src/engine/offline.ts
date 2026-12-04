@@ -15,6 +15,7 @@ const MAX_STEPS = 20000;
 
 /** Simulate `awaySec` of offline time (capped), returning what was earned. */
 export function simulateOffline(s: GameState, awaySec: number): OfflineReport {
+  s.awaySec += Math.max(0, awaySec);
   const simulatedSec = Math.max(0, Math.min(awaySec, offlineCapSec(s)));
   const eff = offlineEff(s);
   const before = { ...s.lifetime };

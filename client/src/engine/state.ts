@@ -1,3 +1,4 @@
+import type { ProgressEntry } from './progress';
 import { D, Decimal } from './decimal';
 import type { CurrencyId, MinigameId } from '../content/roster';
 import { newOtaku, type OtakuState } from '../minigames/otaku/state';
@@ -35,6 +36,8 @@ export interface GameState {
   lastSeen: number;
   /** Seconds of active (online) play. */
   playTimeSec: number;
+  /** Seconds spent away (wall clock, uncapped), counted when offline progress runs. */
+  awaySec: number;
   currencies: Wallet;
   lifetime: Wallet;
   /** Number of Hub Upgrades (villa stages) bought. */
@@ -49,8 +52,10 @@ export interface GameState {
   buffs: Buff[];
   /** Recent notable events, shown to friends. */
   events: GameEvent[];
-  /** Cloud sync bookkeeping: save_version of the last save pushed or pulled. */
-  cloud: { lastSynced: number };
+  /** Every milestone with its date, play time and time away (engine/progress). */
+  progress: ProgressEntry[];
+  /** Cloud sync bookkeeping: save_version of the last save pushed or pulled; progress entries uploaded. */
+  cloud: { lastSynced: number; progressSent: number };
 }
 
 export function logEvent(s: GameState, text: string): void {
@@ -65,6 +70,7 @@ export function newGame(now = Date.now()): GameState {
     createdAt: now,
     lastSeen: now,
     playTimeSec: 0,
+    awaySec: 0,
     currencies: wallet(),
     lifetime: wallet(),
     hubLevel: 0,
@@ -75,6 +81,7 @@ export function newGame(now = Date.now()): GameState {
     tutorial: { step: 0, skipped: false },
     buffs: [],
     events: [],
-    cloud: { lastSynced: 0 },
+    progress: [{ key: 'start', kind: 'start', n: 0, game: 'otaku', label: 'Started the villa', t: now, playSec: 0, awaySec: 0 }],
+    cloud: { lastSynced: 0, progressSent: 0 },
   };
 }

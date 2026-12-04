@@ -731,6 +731,36 @@ main {
   border-right-color: #fff;
 }
 
+/* Villa race (Friends tab) */
+.race .race-stage {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.race .race-stage:first-of-type {
+  border-top: 0;
+}
+.race .race-row {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 1px 0;
+}
+.race .race-row.me {
+  font-weight: 700;
+}
+.race .race-medal {
+  width: 1.3em;
+  flex: none;
+}
+.race .race-finished {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f5c54222;
+  border: 1px solid #f5c542;
+  font-weight: 700;
+}
+
 /* ---------- hub ---------- */
 .villa-card {
   text-align: center;

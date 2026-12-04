@@ -105,6 +105,38 @@ describe('supabase rpc', () => {
     expect(s.group_buffs[0]).toMatchObject({ source_name: 'benel', text: 'built villa stage 1', mult: 1.25 });
   });
 
+  it('logs progress once per milestone and keeps it private', async () => {
+    const e = (key: string, n: number, t: number | null, playSec: number | null) => ({ key, kind: n ? 'stage' : 'start', n, label: key, t, playSec, awaySec: 0 });
+    const first = [e('start', 0, 0, 0), e('stage:1', 1, 3_600_000, 1800)];
+    expect((await as('benel', 'select public.log_progress($1) as n', [JSON.stringify(first)]))[0].n).toBe(2);
+    const again = [e('stage:1', 1, 9_999_999, 9999), e('stage:2', 2, 7_200_000, 5400)];
+    expect((await as('benel', 'select public.log_progress($1) as n', [JSON.stringify(again)]))[0].n).toBe(1);
+    expect(await err(as('benel', 'select * from public.progress_log'))).toMatch('permission denied');
+    expect(await err(as('benel', 'select * from public.stage_times'))).toMatch('permission denied');
+    expect(await err(as('stranger', `select public.log_progress('[]')`))).toMatch('Not in the group');
+    const rows = (await db.query<any>('select stage, play_hours, stage_play_hours, stage_wall_hours from public.stage_times order by stage')).rows;
+    expect(rows.map((r) => [r.stage, Number(r.play_hours), r.stage_play_hours === null ? null : Number(r.stage_play_hours), r.stage_wall_hours === null ? null : Number(r.stage_wall_hours)])).toEqual([
+      [0, 0, null, null],
+      [1, 0.5, 0.5, 1],
+      [2, 1.5, 1, 1],
+    ]);
+  });
+
+  it('tracks play sessions, and a session belongs to one player', async () => {
+    const id = '11111111-1111-1111-1111-111111111111';
+    await as('benel', 'select public.ping_session($1, $2)', [id, 100]);
+    await db.query(`update public.play_sessions set started_at = now() - interval '30 minutes'`);
+    await as('benel', 'select public.ping_session($1, $2)', [id, 1900]);
+    await as('skuchi', 'select public.ping_session($1, $2)', [id, 99999]);
+    const [row] = (await db.query<any>('select user_id, play_sec_start, play_sec_end from public.play_sessions')).rows;
+    expect(row).toEqual({ user_id: USERS.benel.id, play_sec_start: 100, play_sec_end: 1900 });
+    const [day] = (await db.query<any>('select player, sessions, online_hours, play_hours from public.daily_play')).rows;
+    expect(day.player).toBe('benel');
+    expect(Number(day.sessions)).toBe(1);
+    expect(Number(day.online_hours)).toBeCloseTo(0.5, 1);
+    expect(Number(day.play_hours)).toBe(0.5);
+  });
+
   it('supports *@domain entries for local dev', async () => {
     await db.exec(`insert into public.allowed_emails values ('*@gmail.com')`);
     expect(await err(as('stranger', 'select public.heartbeat(null)'))).toBe('');

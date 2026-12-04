@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks';
+import { ACT1_STAGE_COUNT, HUB_STAGES } from '../content/hubStages';
 import { ROSTER } from '../content/roster';
+import { stageSummary } from '../engine/progress';
 import { fmtDuration } from '../engine/format';
 import { buffMult } from '../engine/multipliers';
 import { BOOST_CAP, boostText } from '../content/balance';
@@ -26,6 +28,7 @@ export function FriendsView() {
         <>
           <Account />
           <MyBuffs />
+          <VillaRace />
           <FriendList />
         </>
       )}
@@ -85,6 +88,77 @@ function MyBuffs() {
             </span>
           </div>
         ))
+      )}
+    </div>
+  );
+}
+
+interface Racer {
+  name: string;
+  me: boolean;
+  startedAt: number | null;
+  stages: [number, number | null, number | null][];
+}
+
+const MEDALS = ['🥇', '🥈', '🥉'];
+
+/** Everyone's villa stages side by side: who got there in the least play time. */
+function VillaRace() {
+  const s = useGame();
+  const [all, setAll] = useState(false);
+  const racers: Racer[] = [
+    { name: 'You', me: true, startedAt: s.createdAt, stages: stageSummary(s) },
+    ...social.friends.map((f) => ({ name: f.name, me: false, startedAt: f.summary.startedAt ?? null, stages: f.summary.stages ?? [] })),
+  ].filter((r) => r.stages.length > 0);
+  const top = Math.max(0, ...racers.flatMap((r) => r.stages.map(([n]) => n)));
+  if (top === 0) return null;
+  const stages = Array.from({ length: top }, (_, i) => top - i);
+  const shown = all ? stages : stages.slice(0, 3);
+  const finished = racers.filter((r) => r.stages.some(([n]) => n === ACT1_STAGE_COUNT));
+  return (
+    <div class="card race">
+      <div class="card-title">🏁 Villa race</div>
+      <div class="muted small">Play time to reach each stage (time away doesn't count). Fastest first.</div>
+      {finished.length > 0 && (
+        <div class="race-finished">
+          👑 Finished the villa: {finished.map((r) => r.name).join(', ')}
+        </div>
+      )}
+      {shown.map((n) => {
+        const st = HUB_STAGES[n - 1];
+        const reached = racers
+          .map((r) => ({ r, e: r.stages.find(([k]) => k === n) }))
+          .filter((x) => x.e)
+          .sort((a, b) => (a.e![2] ?? Infinity) - (b.e![2] ?? Infinity) || (a.e![1] ?? Infinity) - (b.e![1] ?? Infinity));
+        return (
+          <div key={n} class="race-stage">
+            <div class="race-stage-name small">
+              <b>
+                {n}. {st ? `${st.icon} ${st.name}` : `Stage ${n}`}
+              </b>
+              {n === ACT1_STAGE_COUNT && ' 👑'}
+            </div>
+            {reached.map(({ r, e }, i) => {
+              const [, at, play] = e!;
+              const day = at !== null && r.startedAt !== null ? Math.floor((at - r.startedAt) / 86_400_000) + 1 : null;
+              return (
+                <div key={r.name} class={'race-row small' + (r.me ? ' me' : '')}>
+                  <span class="race-medal">{play !== null ? (MEDALS[i] ?? '') : ''}</span>
+                  <span class="grow">{r.name}</span>
+                  <span class="muted">
+                    {play !== null ? `${fmtDuration(play)} played` : 'before the log'}
+                    {day !== null && ` · day ${day}`}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+      {stages.length > 3 && (
+        <button class="btn small ghost" onClick={() => setAll(!all)}>
+          {all ? 'Show fewer' : `Show all ${stages.length} stages`}
+        </button>
       )}
     </div>
   );

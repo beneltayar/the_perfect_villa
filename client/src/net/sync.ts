@@ -9,6 +9,7 @@ import type { Buff, GameEvent, GameState } from '../engine/state';
 import { getState, refresh, replaceState, toast } from '../ui/store';
 import { setSignedIn } from '../engine/multipliers';
 import { boostText } from '../content/balance';
+import { stageSummary } from '../engine/progress';
 import { getAuth, getSupabase, initAuth, onAuthChange } from './auth';
 import { ONLINE_CONFIGURED, SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
 
@@ -20,6 +21,10 @@ export interface FriendSummary {
   villaLifetime?: string;
   playTimeSec?: number;
   events?: GameEvent[];
+  /** When the save was started (ms). */
+  startedAt?: number;
+  /** Villa stages reached: [stage, date ms, play seconds] (null when unknown). */
+  stages?: [number, number | null, number | null][];
 }
 
 export interface Friend {
@@ -174,6 +179,8 @@ function summary(s: GameState): FriendSummary {
     villaLifetime: fmt(s.lifetime.villa),
     playTimeSec: Math.floor(s.playTimeSec),
     events: s.events.slice(0, 5),
+    startedAt: s.createdAt,
+    stages: stageSummary(s),
   };
 }
 
@@ -221,11 +228,40 @@ export async function poll(): Promise<void> {
     s.buffs = buffs;
     social.lastSync = Date.now();
     social.error = '';
+    await Promise.all([uploadProgress(s), pingSession(s)]);
     if (++polls % SAVE_EVERY_POLLS === 0) await pushSave();
   } catch (e) {
     fail(e);
   }
   refresh();
+}
+
+/** Upload milestones the server hasn't seen yet. Best effort: the log stays in the save either way. */
+async function uploadProgress(s: GameState): Promise<void> {
+  const from = Math.min(s.cloud.progressSent, s.progress.length);
+  const fresh = s.progress.slice(from, from + 100);
+  if (!fresh.length) return;
+  try {
+    await rpc('log_progress', { p_entries: fresh });
+    s.cloud.progressSent = from + fresh.length;
+  } catch (e) {
+    console.warn('progress log upload failed', e);
+  }
+}
+
+/** Play sessions: a new one after a few minutes without a ping; only while the game is on screen. */
+const SESSION_GAP_MS = 3 * 60_000;
+const session = { id: '', last: 0 };
+async function pingSession(s: GameState): Promise<void> {
+  if (document.visibilityState !== 'visible') return;
+  const now = Date.now();
+  if (!session.id || now - session.last > SESSION_GAP_MS) session.id = crypto.randomUUID();
+  session.last = now;
+  try {
+    await rpc('ping_session', { p_session: session.id, p_play_sec: Math.floor(s.playTimeSec) });
+  } catch (e) {
+    console.warn('session ping failed', e);
+  }
 }
 
 function announceNew(old: Buff[], next: Buff[]) {
