@@ -113,8 +113,8 @@ export function frameUnits(s: GameState, i: number): number {
 }
 
 /** Inspiration/s from one frame. */
-export function frameRate(s: GameState, i: number): Decimal {
-  return D(frameUnits(s, i) * lightsMult(s) * openingMult(s)).mul(incomeMult(s, 'gallery'));
+export function frameRate(s: GameState, i: number, mult = incomeMult(s, 'gallery')): Decimal {
+  return D(frameUnits(s, i) * lightsMult(s) * openingMult(s)).mul(mult);
 }
 
 /** Opening Night: Amit throws a party in the gallery and the critics pay double for a while. */
@@ -122,7 +122,8 @@ export const openingMult = (s: GameState): number => boostMult(gal(s).opening);
 export const openingNight = (s: GameState): boolean => fireBoost(gal(s).opening);
 
 export function inspirationRate(s: GameState): Decimal {
-  return gal(s).frames.reduce((a, _, i) => a.add(frameRate(s, i)), D(0));
+  const mult = incomeMult(s, 'gallery');
+  return gal(s).frames.reduce((a, _, i) => a.add(frameRate(s, i, mult)), D(0));
 }
 
 /** Hang a finished painting in a frame (replacing what was there). */

@@ -209,7 +209,24 @@ export interface RigStats {
 
 export const coolerMult = (s: GameState, def: PartDef): number => 1 + def.power * (1 + 0.25 * bs(s).upg.paste);
 
+/**
+ * The rig only changes when a part is placed, moved or unplugged, the bench grows, or Thermal
+ * Paste levels up, but income asks for its stats many times a second (every game's import boost
+ * reads the Battlestation's export). Remember the last answer for that exact rig.
+ */
+let rigCache: { key: string; st: RigStats } | null = null;
+const rigKey = (s: GameState): string =>
+  `${bs(s).bench}|${bs(s).upg.paste}|` + bs(s).items.map((i) => (i.placed ? `${i.uid}:${i.id}:${i.x}:${i.y}:${i.rot}` : '')).join(',');
+
 export function rigStats(s: GameState): RigStats {
+  const key = rigKey(s);
+  if (rigCache?.key === key) return rigCache.st;
+  const st = computeRigStats(s);
+  rigCache = { key, st };
+  return st;
+}
+
+function computeRigStats(s: GameState): RigStats {
   const items = placed(s);
   const st: RigStats = { compute: 0, memory: 0, graphics: 0, storage: 0, fpga: 1, bus: 0, net: 0, models: 0, cooled: new Map() };
   if (!boardItem(s)) return st;

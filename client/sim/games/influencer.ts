@@ -1,10 +1,27 @@
 import { CELEBS, IRIT_UPGRADES } from '../../src/minigames/influencer/config';
 import * as infl from '../../src/minigames/influencer/logic';
 import { fmt } from '../../src/engine/format';
+import type { GameState } from '../../src/engine/state';
 import type { Option, SimGame } from '../bot';
+
+/**
+ * Re-seating searches every lineup, so skip it while nothing it depends on has changed since the
+ * last search (it would keep the same seats anyway).
+ */
+let seatedFor = '';
+function seatBest(s: GameState): void {
+  const f = s.games.influencer;
+  const key = JSON.stringify([f.signed, f.seats, f.seatsBought, f.upg, f.trend.niche]);
+  if (key === seatedFor) return;
+  infl.seatBest(s);
+  seatedFor = JSON.stringify([f.signed, f.seats, f.seatsBought, f.upg, f.trend.niche]);
+}
 
 export const influencerSim: SimGame = {
   id: 'influencer',
+  reset() {
+    seatedFor = '';
+  },
   options(s) {
     const f = s.games.influencer;
     const out: Option[] = [];
@@ -28,11 +45,11 @@ export const influencerSim: SimGame = {
     for (const u of IRIT_UPGRADES) add(f.upg[u.id] > 0, 'followers', infl.upgradeCost(u.id, 0), u.tier <= infl.tierOf(s));
   },
   checkIn(s, ctx) {
-    infl.seatBest(s);
-    if (ctx.bot.active) infl.goLive(s);
+    seatBest(s);
+    if (ctx.focus) infl.goLive(s);
   },
   onBuy(s, label, ctx) {
-    infl.seatBest(s);
+    seatBest(s);
     if (label.startsWith('infl:sign') || label === 'infl:seat') ctx.stamp(`${label} (${fmt(infl.followersRate(s))} 👥/s, ${s.games.influencer.seats.length} seats)`);
   },
   summary: (s) =>

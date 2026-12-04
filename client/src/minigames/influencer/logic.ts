@@ -143,15 +143,16 @@ function celebUnits(s: GameState, id: string, lineup: string[], online: boolean)
 }
 
 /** Followers/s from one seated celeb (with the trend; without going live). */
-export function celebRate(s: GameState, id: string, online = true): Decimal {
-  return D(celebUnits(s, id, inf(s).seats, online) * ringMult(s)).mul(incomeMult(s, 'influencer'));
+export function celebRate(s: GameState, id: string, online = true, mult = incomeMult(s, 'influencer')): Decimal {
+  return D(celebUnits(s, id, inf(s).seats, online) * ringMult(s)).mul(mult);
 }
 
 /** Followers/s from every seated celeb. */
 export function followersRate(s: GameState, online = true): Decimal {
   const live = online && isLive(s) ? liveMult(s) : 1;
+  const mult = incomeMult(s, 'influencer');
   return inf(s)
-    .seats.reduce((a, id) => a.add(celebRate(s, id, online)), D(0))
+    .seats.reduce((a, id) => a.add(celebRate(s, id, online, mult)), D(0))
     .mul(live);
 }
 

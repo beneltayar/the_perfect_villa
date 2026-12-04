@@ -29,14 +29,15 @@ export const cigarDuration = (s: GameState, id: CigarId): number =>
   cigarDef(id).durationSec * (1 + 0.25 * s.games.casino.upg.ashtray);
 
 /** Chips/sec from one generator type, before streak and cigar. */
-export function genBaseRate(s: GameState, id: GenId): Decimal {
+export function genBaseRate(s: GameState, id: GenId, mult = incomeMult(s, 'casino')): Decimal {
   const owned = s.games.casino.gens[id];
-  return D(genDef(id).output * owned * milestoneMult(owned) * 1.5 ** s.games.casino.upg.loose).mul(incomeMult(s, 'casino'));
+  return D(genDef(id).output * owned * milestoneMult(owned) * 1.5 ** s.games.casino.upg.loose).mul(mult);
 }
 
 /** Chips/sec from all generators, before streak and cigar. Bets and cigars are priced off this. */
 export function baseIncome(s: GameState): Decimal {
-  return GENS.reduce((a, g) => a.add(genBaseRate(s, g.id)), D(0));
+  const mult = incomeMult(s, 'casino');
+  return GENS.reduce((a, g) => a.add(genBaseRate(s, g.id, mult)), D(0));
 }
 
 /** Chips/sec including the active multipliers (streak, cigar). */
