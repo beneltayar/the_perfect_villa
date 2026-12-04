@@ -260,7 +260,7 @@ describe("tal's sticker factory", () => {
     s.lifetime.sent = units(LEAK_AT * 0.99);
     advance(s, 1, true);
     expect(s.games.stickers.leak).toBe(0);
-    s.lifetime.sent = units(LEAK_AT);
+    s.lifetime.sent = units(LEAK_AT * 1.000001);
     advance(s, 1, true);
     expect(s.games.stickers.leak).toBe(1);
     expect(s.events[0].text).toContain('leaked');

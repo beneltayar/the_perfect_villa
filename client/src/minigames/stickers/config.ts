@@ -10,9 +10,9 @@ import type { GlobalUpgradeDef } from '../../engine/types';
  * Daniella Corp pay Daniella's firm as well. At the end of tier 1, Tal's real sticker packs leak.
  *
  * Prices are written in "units" of this many Stickers Sent: one send of the first sticker for a
- * typical player when the factory opens (villa stage 11).
+ * typical player when the factory opens (villa stage 12).
  */
-export const STK_UNIT = 1e79;
+export const STK_UNIT = 3e83;
 
 /** A tap pays your Sticker Power × this many sends at the reference tap rate (for the "by hand" rate). */
 export const HAND_TAPS_PER_SEC = 3;

@@ -10,6 +10,7 @@ import { spaceGame } from './space';
 import { partyGame } from './party';
 import { lawGame } from './law';
 import { travelGame } from './travel';
+import { kitchenGame } from './kitchen';
 import { stickersGame } from './stickers';
 
 /**
@@ -20,7 +21,7 @@ import { stickersGame } from './stickers';
  * must only be read at run time, never while modules are still loading.
  */
 export function games(): GameDef[] {
-  return [otakuGame, casinoGame, battlestationGame, influencerGame, galleryGame, farmGame, shishaGame, spaceGame, partyGame, lawGame, travelGame, stickersGame];
+  return [otakuGame, casinoGame, battlestationGame, influencerGame, galleryGame, farmGame, shishaGame, spaceGame, partyGame, lawGame, travelGame, kitchenGame, stickersGame];
 }
 
 export const gameDef = (id: string): GameDef | undefined => games().find((g) => g.id === id);

@@ -3,11 +3,23 @@ import { Decimal } from './decimal';
 /**
  * K, M, B, T, then letters: a letter's place in the alphabet is its power of 1000, so after
  * T (1000⁴) comes e (1000⁵), f (1000⁶) ... z (1000²⁶), then A (1000²⁷) ... Z (1000⁵²).
+ * Then the alphabet wraps with a prime: a' (1000⁵³) ... z' ... A' ... Z' (1000¹⁰⁴), and again
+ * with a double prime: a" (1000¹⁰⁵) ... Z" (1000¹⁵⁶).
  */
 const LOWER = 'abcdefghijklmnopqrstuvwxyz';
-const SUFFIXES = ['', 'K', 'M', 'B', 'T', ...LOWER.slice(4), ...LOWER.toUpperCase()];
+const LETTERS = [...LOWER, ...LOWER.toUpperCase()];
+const SUFFIXES = [
+  '',
+  'K',
+  'M',
+  'B',
+  'T',
+  ...LETTERS.slice(4),
+  ...LETTERS.map((l) => l + "'"),
+  ...LETTERS.map((l) => l + '"'),
+];
 
-/** Compact number formatting: 999, 1.23K, 45.6M, 7.00T, 1.50e, 3.20f ... 9.99Z, then scientific. */
+/** Compact number formatting: 999, 1.23K, 45.6M, 7.00T, 1.50e ... 9.99Z, 1.00a' ... 9.99Z', 1.00a" ... 9.99Z", then scientific. */
 export function fmt(x: Decimal | number): string {
   const d = x instanceof Decimal ? x : new Decimal(x);
   if (d.lt(0)) return '-' + fmt(d.neg());
