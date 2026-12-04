@@ -1902,11 +1902,17 @@ main {
 }
 .eli-avatar {
   position: relative;
-  width: 64px;
+  width: 84px;
   flex: none;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   line-height: 1;
   animation: munch 0.45s ease-out;
+}
+.eli-avatar .eli-svg {
+  display: block;
+  transition: width 0.3s ease-out;
 }
 .eli-nom {
   position: absolute;

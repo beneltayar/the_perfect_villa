@@ -43,6 +43,7 @@ import {
   upgradeShown,
   type TapResult,
 } from './logic';
+import { EliSvg } from './EliSvg';
 import { clunkSound, comboSound, digSound, giantSound, harvestSound, munchSound, plantSound, waterSound } from './sfx';
 
 const COLOR = CURRENCIES.cabbage.color;
@@ -133,19 +134,22 @@ function EliCard() {
   const n = eatCount(s);
   const cost = eatCost(s, n);
   const [say, setSay] = useState<{ t: string; k: number } | null>(null);
+  const [munching, setMunching] = useState(false);
   const next = nextMilestone(f.eli);
   const size = 1 + Math.min(0.7, Math.log10(1 + f.eli) / 4.5);
   const feed = () => {
     wakeAudio();
     if (!act((st) => feedEli(st))) return;
     munchSound();
+    setMunching(true);
+    setTimeout(() => setMunching(false), 700);
     setSay((p) => ({ t: ELI_SAYS[Math.floor(Math.random() * ELI_SAYS.length)], k: (p?.k ?? 0) + 1 }));
   };
   return (
     <div class="card eli-card">
       <div class="eli-row">
-        <div class="eli-avatar" key={say?.k ?? 0} style={{ fontSize: `${1.9 * size}rem` }}>
-          🧑‍🌾
+        <div class="eli-avatar" key={say?.k ?? 0}>
+          <EliSvg body munch={munching} cls="eli-face" style={{ width: `${48 * size}px` }} />
           {say && <span class="eli-nom">nom!</span>}
         </div>
         <div class="grow">
