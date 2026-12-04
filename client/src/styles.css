@@ -1785,6 +1785,18 @@ main {
 .err {
   color: var(--danger);
 }
+/* Battlestation: a new motherboard waits until the old one is unplugged. */
+.board-lock {
+  margin: 8px 0 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed #facc15;
+  background: color-mix(in srgb, #facc15 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
 .account .small {
   margin-top: 6px;
 }

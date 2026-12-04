@@ -14,6 +14,7 @@ import {
   benchMaxed,
   benchSize,
   bitsRate,
+  boardItem,
   buyBench,
   buyPart,
   buyUpgrade,
@@ -611,6 +612,7 @@ function Supplier() {
             >
               {KIND_META[k].name}
             </div>
+            {k === 'board' && <BoardLock />}
             {parts.map((p) => (
               <PartCard key={p.id} p={p} />
             ))}
@@ -629,12 +631,40 @@ function Supplier() {
   );
 }
 
+/** Above the motherboards while one is plugged in: a rig takes one board, so the old one comes off first. */
+function BoardLock() {
+  const s = useGame();
+  const old = boardItem(s);
+  if (!old) return null;
+  const od = partDef(old.id);
+  const others = placed(s).length - 1;
+  return (
+    <div class="board-lock small">
+      <div>
+        🔌 <b>One motherboard per rig.</b> To buy or use another board, unplug your {od.icon} {od.name} first
+        {others > 0 ? `: its ${others} part${others === 1 ? '' : 's'} come off with it, ready to plug back in.` : '.'}
+      </div>
+      <button
+        class="btn small"
+        onClick={() => {
+          setUi({ bsHold: null, bsSel: old.uid });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      >
+        ⏏ Show me the old board
+      </button>
+    </div>
+  );
+}
+
 function PartCard({ p }: { p: PartDef }) {
   const s = useGame();
   const cost = priceOf(s, p);
   const owned = ownedCount(s, p.id);
   const spare = spareOf(s, p.id);
   const isNew = !s.games.battlestation.seen.includes(p.id);
+  // A rig takes one motherboard: a new one can't be bought or used while the old one is plugged in (see BoardLock).
+  const boardLocked = p.kind === 'board' && !!boardItem(s);
   return (
     <div class="card part">
       <div class="card-head">
@@ -658,13 +688,13 @@ function PartCard({ p }: { p: PartDef }) {
       {spare ? (
         <button
           class={'btn wide use-btn' + tut(s, `bs-buy-${p.id}`)}
-          disabled={ui.bsHold?.uid === spare.uid}
+          disabled={boardLocked || ui.bsHold?.uid === spare.uid}
           onClick={() => {
             startHold(s, spare);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          {ui.bsHold?.uid === spare.uid ? '✋ In your hand' : '🔧 Use'}
+          {boardLocked ? '🔌 Unplug the old board first' : ui.bsHold?.uid === spare.uid ? '✋ In your hand' : '🔧 Use'}
         </button>
       ) : (
         <BuyButton
@@ -673,7 +703,7 @@ function PartCard({ p }: { p: PartDef }) {
           cur="bits"
           cost={cost}
           tutId={`bs-buy-${p.id}`}
-          disabled={s.currencies.bits.lt(cost)}
+          disabled={boardLocked || s.currencies.bits.lt(cost)}
           onClick={() =>
             act((st) => {
               const it = buyPart(st, p.id);
@@ -683,7 +713,7 @@ function PartCard({ p }: { p: PartDef }) {
               }
             })
           }
-          label="Buy & place"
+          label={boardLocked ? '🔌 Unplug old board first' : 'Buy & place'}
         />
       )}
     </div>
