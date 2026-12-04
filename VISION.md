@@ -70,7 +70,7 @@ Everyone gets the same experience, in the same order:
 | 8 | **Avramoon: Space Agency** | Villa stage 7 |
 | 9 | **Ido: Party Empire** | Villa stage 8 |
 | 10 | **Daniella: Law Firm** | Villa stage 9 |
-| 11 | **Artyum & Nastya: Wild Israel Tours** | Villa stage 10 |
+| 11 | **Artyum & Nastia: Wild Israel Tours** | Villa stage 10 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -403,11 +403,11 @@ A PC-building puzzle instead of a generator list.
 - **Exports:** the standard lifetime export. From the tenth game on, each game takes outside
   boosts from its 8 strongest sources only (§8), so adding games never runs away.
 
-### 5.11 Artyum & Nastya: Wild Israel Tours (nature trips) · **Trail Marks** · sand · *unlocks 11th*
+### 5.11 Artyum & Nastia: Wild Israel Tours (nature trips) · **Trail Marks** · sand · *unlocks 11th*
 
 - **Core loop:** the married couple run nature trips around Israel. Every destination has a
   jeep: tap tourists aboard (six seats), send it off, and the 20-second trip pays a fare when
-  it gets back. Artyum and Nastya ride along in one jeep (tap a pin on the map, or *Ride
+  it gets back. Artyum and Nastia ride along in one jeep (tap a pin on the map, or *Ride
   along*), and its trip shows in the **viewfinder**: animals peek out from behind rocks, waves
   and bushes for about a second. Tap one to photograph it: every photo adds +20% to that trip's
   tips (about ×3.5 for a trip where you catch everything).
@@ -422,7 +422,7 @@ A PC-building puzzle instead of a generator list.
   Safari, where you look for glowing eyes in the dark. Each pays ×4 the last. **Bigger Bus** per
   destination is the endless sink (milestone doublings).
 - **Upgrades (gentle):** vehicles (minivan → 4×4 → safari truck → desert rover → hot-air balloon
-  → helicopter, ×1.5 each), Hummus Stop and Artyum's Stories (+25% per level), Nastya's
+  → helicopter, ×1.5 each), Hummus Stop and Artyum's Stories (+25% per level), Nastia's
   Telephoto Lens (animals stay longer), Hiking Boots (shorter trips), Sunset Spots (longer
   Golden Hour); tier 2 adds Desert Lodges (×1.5 per level) and the Pro Camera (stronger
   Golden Hour).

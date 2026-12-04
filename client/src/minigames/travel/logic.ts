@@ -161,7 +161,7 @@ export function nextStep(s: GameState, id: string): boolean {
   return board(s, id) || depart(s, id);
 }
 
-/** Artyum and Nastya hop into this jeep: its trip is the one in the viewfinder. */
+/** Artyum and Nastia hop into this jeep: its trip is the one in the viewfinder. */
 export function rideAlong(s: GameState, id: string): boolean {
   const p = tv(s);
   if (!jeepOf(s, id) || p.ride === id) return false;
@@ -339,7 +339,7 @@ export function nextDest(s: GameState): { d: DestDef; cost: Decimal } | null {
   return d ? { d, cost: units(d.cost) } : null;
 }
 
-/** Buy the next destination. It opens once Artyum and Nastya scout it. */
+/** Buy the next destination. It opens once Artyum and Nastia scout it. */
 export function buyDest(s: GameState): boolean {
   const next = nextDest(s);
   if (!next || !isAvailable(s, next.d) || !spend(s, 'marks', next.cost)) return false;

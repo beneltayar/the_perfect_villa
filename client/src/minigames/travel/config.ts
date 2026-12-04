@@ -1,10 +1,10 @@
 import type { GlobalUpgradeDef } from '../../engine/types';
 
 /**
- * Artyum & Nastya's Wild Israel Tours: nature trips around Israel.
+ * Artyum & Nastia's Wild Israel Tours: nature trips around Israel.
  *
  * Every destination has a jeep. Tap tourists aboard, send it off, and the trip pays a fare when it
- * gets back. Artyum and Nastya ride along in one jeep: its trip shows in the viewfinder, where
+ * gets back. Artyum and Nastia ride along in one jeep: its trip shows in the viewfinder, where
  * animals peek out from behind rocks and bushes for a moment. Tap one to photograph it: every photo
  * adds to that trip's tips. A new destination opens only after the couple scout it and photograph
  * its signature animal. The staff take the steps over one by one (a booking desk fills the jeeps,
@@ -187,7 +187,7 @@ export interface TravelUpgDef {
 export const TRAVEL_UPGRADES: TravelUpgDef[] = [
   { id: 'hummus', name: 'Hummus Stop', icon: '🧆', desc: 'Every fare +25% per level. Nobody complains after hummus.', base: 100, growth: 30, max: 10, tier: 1 },
   { id: 'stories', name: "Artyum's Stories", icon: '🗣️', desc: 'Every fare +25% per level. Did you know hyraxes are related to elephants?', base: 1e4, growth: 30, max: 10, tier: 1 },
-  { id: 'lens', name: "Nastya's Telephoto Lens", icon: '🔭', desc: 'Animals stay in view 0.3s longer per level.', base: 300, growth: 100, max: 4, tier: 1 },
+  { id: 'lens', name: "Nastia's Telephoto Lens", icon: '🔭', desc: 'Animals stay in view 0.3s longer per level.', base: 300, growth: 100, max: 4, tier: 1 },
   { id: 'boots', name: 'Hiking Boots', icon: '🥾', desc: 'Trips 10% shorter per level.', base: 1000, growth: 100, max: 5, tier: 1 },
   { id: 'sunset', name: 'Sunset Spots', icon: '🌄', desc: 'Golden Hour lasts 5s longer per level.', base: 1000, growth: 100, max: 5, tier: 1 },
   { id: 'nightvision', name: 'Night-Vision Cameras', icon: '🎥', desc: 'Trail cameras catch 10% more animals per level.', base: 1e10, growth: 100, max: 4, tier: 1 },

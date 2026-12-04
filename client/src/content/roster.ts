@@ -128,7 +128,7 @@ export const ROSTER: MinigameMeta[] = [
   },
   {
     id: 'travel',
-    friend: 'Artyum & Nastya',
+    friend: 'Artyum & Nastia',
     name: 'Wild Israel Tours',
     currency: 'marks',
     icon: '🐐',

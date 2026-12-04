@@ -7,7 +7,7 @@ export type JeepPhase = 'boarding' | 'trip' | 'back';
 export interface Jeep {
   /** Bigger Bus level (fares × this, with milestone doublings). */
   level: number;
-  /** False until Artyum and Nastya have scouted it. */
+  /** False until Artyum and Nastia have scouted it. */
   scouted: boolean;
   phase: JeepPhase;
   /** Tourists aboard (0..SEATS; fractional while the booking desk fills it). */
@@ -36,7 +36,7 @@ export interface Sighting {
 
 export interface TravelState {
   dests: Record<string, Jeep>;
-  /** The jeep Artyum and Nastya ride in: its trip is the one in the viewfinder. */
+  /** The jeep Artyum and Nastia ride in: its trip is the one in the viewfinder. */
   ride: string;
   /** A scouting trip in progress (to open a new destination). */
   scout: { id: string; t: number; found: number } | null;

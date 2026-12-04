@@ -27,7 +27,7 @@ export const travelGame: GameDef = {
   tutorial: [
     {
       id: 'travel-trip',
-      text: "Villa stage 10 opened Artyum & Nastya's Wild Israel Tours! Tap tourists into the jeep, send it off, then tap the animals that peek out in the viewfinder: every photo adds to the trip's 🥾 Trail Marks.",
+      text: "Villa stage 10 opened Artyum & Nastia's Wild Israel Tours! Tap tourists into the jeep, send it off, then tap the animals that peek out in the viewfinder: every photo adds to the trip's 🥾 Trail Marks.",
       targets: ['nav-map', 'map-travel', 'travel-jeep-mikhmoret'],
       view: 'travel',
       done: (s) => s.games.travel.trips > 0 || s.games.travel.dests.mikhmoret?.phase === 'trip',

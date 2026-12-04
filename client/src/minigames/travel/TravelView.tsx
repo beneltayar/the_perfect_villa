@@ -69,7 +69,7 @@ import {
   upgradeShown,
   vehicleOf,
 } from './logic';
-import { CoupleSvg } from './CoupleSvg';
+import { CoupleSvg, OverlookSvg } from './CoupleSvg';
 import { boardSound, buySound, departSound, goldenSound, newSpeciesSound, scoutFailSound, scoutedSound, shutterSound, tripSound } from './sfx';
 
 const COLOR = CURRENCIES.marks.color;
@@ -100,7 +100,7 @@ export function TravelView() {
   return (
     <section class="view game travel" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🐐 Artyum & Nastya's Wild Israel Tours</div>
+        <div class="game-title">🐐 Artyum & Nastia's Wild Israel Tours</div>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'travel'))}
         </div>
@@ -146,6 +146,7 @@ function ToursTab() {
   const unscouted = bought(s).filter((d) => !s.games.travel.dests[d.id].scouted);
   return (
     <>
+      <Overlook />
       <Viewfinder />
       <GoldenCard />
       <IsraelMap />
@@ -163,6 +164,39 @@ function ToursTab() {
       ))}
       <NextDest />
     </>
+  );
+}
+
+const COUPLE_SAYS: [string, string][] = [
+  ['Nastia', 'Ibexes ahead! Everybody stay very still and very quiet.'],
+  ['Artyum', 'Hats on, water bottles full. Then we go.'],
+  ['Nastia', 'That rock just moved. It’s a turtle! It’s definitely a turtle.'],
+  ['Artyum', 'The best view is always one more hill away.'],
+  ['Nastia', 'Golden hour soon. Nobody blink.'],
+  ['Artyum', 'Stay on the trail. The hoopoe doesn’t wait for latecomers.'],
+];
+
+function coupleSays(s: ReturnType<typeof useGame>): [string, string] {
+  const p = s.games.travel;
+  if (p.scout) return ['Nastia', `Shh… a ${animalDef(destDef(p.scout.id).animals[0]).name.toLowerCase()} is close. Camera ready!`];
+  const j = p.dests[p.ride];
+  if (j && j.phase === 'boarding' && j.seats === 0) return ['Artyum', `The ${destDef(p.ride).name} jeep is empty. Tap the tourists aboard!`];
+  return COUPLE_SAYS[Math.floor(Date.now() / 9000) % COUPLE_SAYS.length];
+}
+
+/** Artyum and Nastia on a hazy overlook above the valley. */
+function Overlook() {
+  const s = useGame();
+  const [who, line] = coupleSays(s);
+  return (
+    <div class="couple-overlook">
+      <OverlookSvg />
+      <CoupleSvg body cls="overlook-couple" />
+      <div class="couple-bubble">
+        <b>{who}</b>
+        <span>{line}</span>
+      </div>
+    </div>
   );
 }
 
@@ -366,7 +400,7 @@ function ScoutCard({ d }: { d: DestDef }) {
         <div class="grow">
           <div class="card-title">Scout {d.name}</div>
           <div class="muted small">
-            Artyum and Nastya go first. Photograph the {sig.icon} {sig.name} {SCOUT_NEED} times in {SCOUT_SEC}s to open it for tours.
+            Artyum and Nastia go first. Photograph the {sig.icon} {sig.name} {SCOUT_NEED} times in {SCOUT_SEC}s to open it for tours.
           </div>
         </div>
       </div>
@@ -618,7 +652,7 @@ function AgencyTab() {
         <div class="card-head">
           <CoupleSvg cls="big-face" />
           <div class="grow">
-            <div class="card-title">Artyum & Nastya</div>
+            <div class="card-title">Artyum & Nastia</div>
             <div class="muted small">
               Married, muddy and always one more trail away. {p.trips} trips, {p.photos} photos. Every photo on a trip adds +{Math.round(PHOTO_BONUS * 100)}% tips.
             </div>

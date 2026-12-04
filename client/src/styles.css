@@ -4215,6 +4215,60 @@ main {
 .couple-svg.big-face {
   width: 72px;
 }
+/* Artyum & Nastia on their overlook */
+.couple-overlook {
+  position: relative;
+  height: 118px;
+  margin: 6px 0 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #dfe5e6;
+  z-index: 1;
+}
+.overlook-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.overlook-couple {
+  position: absolute;
+  left: 6px;
+  bottom: -2px;
+  width: 128px;
+  display: block;
+}
+.couple-bubble {
+  position: absolute;
+  left: 146px;
+  right: 10px;
+  top: 14px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2a22;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px #0003;
+}
+.couple-bubble b {
+  font-size: 0.68rem;
+  color: #3f7d5a;
+}
+.couple-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 16px;
+  border: 7px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
 @media (prefers-reduced-motion: reduce) {
   .travel .spot .animal,
   .travel .spot .animal.snapped,
