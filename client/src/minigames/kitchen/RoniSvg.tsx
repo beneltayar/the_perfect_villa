@@ -1,7 +1,8 @@
 /**
- * Roni and the grandmas as flat cartoons (no photos in the repo: it's public). Roni has dark hair in
- * a high bun, a big smile and an olive apron with a grape leaf on it. Each grandma has her own hair,
- * headscarf and glasses (see GRANDMAS in config.ts).
+ * Roni and the grandmas as flat cartoons (no photos in the repo: it's public). Roni has long, straight
+ * dark hair parted in the middle, strong brows, warm brown eyes, a few freckles and a wide smile, in a
+ * cream top under an olive apron with a grape leaf on it. Each grandma has her own hair, headscarf and
+ * glasses (see GRANDMAS in config.ts).
  */
 const OUT = '#1f1a17';
 const SKIN = '#f1cdb4';
@@ -17,42 +18,59 @@ export function leafPath(): string {
   return 'M0,9 C-3,8 -6,9 -8,7 C-11,4 -10,0 -9,-2 C-11,-4 -10,-8 -6,-8 C-5,-10 -2,-11 0,-9 C2,-11 5,-10 6,-8 C10,-8 11,-4 9,-2 C10,0 11,4 8,7 C6,9 3,8 0,9 Z';
 }
 
+const FRECKLES: [number, number][] = [
+  [22.4, 33.6], [24, 34.4], [21.2, 34.8], [37.6, 33.6], [36, 34.4], [38.8, 34.8], [28.6, 32.8], [31.4, 32.8],
+];
+
 export function RoniSvg({ body = false, cls = '' }: { body?: boolean; cls?: string }) {
   return (
     <svg class={'roni-svg ' + cls} viewBox={body ? '0 0 60 80' : '0 0 60 56'} aria-label="Roni">
-      {/* the bun and the hair behind */}
-      <circle cx="30" cy="6.5" r="6.5" fill={R_HAIR} stroke={OUT} stroke-width="1" />
-      <path d="M14,30 C12,18 18,9 30,9 C42,9 48,18 46,30 C46,38 44,44 42,47 L18,47 C16,44 14,38 14,30 Z" fill={R_HAIR} stroke={OUT} stroke-width="1" />
+      {/* long, straight dark hair, behind the shoulders */}
+      <path d="M30,9.4 C18,9.4 12.4,18 12.4,30 C12.4,44 11,58 10,76 L50,76 C49,58 47.6,44 47.6,30 C47.6,18 42,9.4 30,9.4 Z" fill={R_HAIR} stroke={OUT} stroke-width="1" />
       {body && (
         <>
-          <path d="M25,44 L35,44 L35,56 L25,56 Z" fill={SKIN} />
-          <path d="M25,44 V56 M35,44 V56" stroke={OUT} stroke-width="1" />
+          <path d="M25.6,44 L34.4,44 L34.4,57 L25.6,57 Z" fill={SKIN} />
+          <path d="M25.6,44 V57 M34.4,44 V57" stroke={OUT} stroke-width="1" />
+          {/* a cream long-sleeved top */}
           <path d="M3,80 C4,66 11,59 23,56 C26,59.5 34,59.5 37,56 C49,59 56,66 57,80 Z" fill={R_TEE} stroke={OUT} stroke-width="1.2" stroke-linejoin="round" />
           {/* olive apron with a grape leaf */}
-          <path d="M18,62 L42,62 L45,80 L15,80 Z" fill={APRON} stroke={OUT} stroke-width="1.1" stroke-linejoin="round" />
-          <path d="M18,62 C16,59 16,57 17,56 M42,62 C44,59 44,57 43,56" stroke={APRON_DARK} stroke-width="1.6" fill="none" stroke-linecap="round" />
-          <g transform="translate(30 71) scale(0.42)">
+          <path d="M20,63 L40,63 L43,80 L17,80 Z" fill={APRON} stroke={OUT} stroke-width="1.1" stroke-linejoin="round" />
+          <path d="M20,63 C19,60 20.5,58 22,57.6 M40,63 C41,60 39.5,58 38,57.6" stroke={APRON_DARK} stroke-width="1.6" fill="none" stroke-linecap="round" />
+          <g transform="translate(30 71.5) scale(0.42)">
             <path d={leafPath()} fill="#c7dc8a" stroke={APRON_DARK} stroke-width="1.6" />
           </g>
         </>
       )}
-      <ellipse cx="14.4" cy="30" rx="2.8" ry="4.6" fill={SKIN} stroke={OUT} stroke-width="1" />
-      <ellipse cx="45.6" cy="30" rx="2.8" ry="4.6" fill={SKIN} stroke={OUT} stroke-width="1" />
-      <circle cx="14.4" cy="34" r="1.1" fill="#e9c46a" stroke={OUT} stroke-width="0.5" />
-      <circle cx="45.6" cy="34" r="1.1" fill="#e9c46a" stroke={OUT} stroke-width="0.5" />
-      <path d="M30,12 C39.6,12 45,18.6 45,28.6 C45,38.8 39.4,47 30,48.6 C20.6,47 15,38.8 15,28.6 C15,18.6 20.4,12 30,12 Z" fill={SKIN} stroke={OUT} stroke-width="1.3" />
-      {/* hair pulled back, a few loose strands */}
-      <path d="M15.4,25 C16,15 22,10.6 30,10.6 C38,10.6 44,15 44.6,25 C41,18.6 36,16.4 30,16.6 C24,16.4 19,18.6 15.4,25 Z" fill={R_HAIR} stroke={OUT} stroke-width="0.9" />
-      <path d="M17.2,24 C16.4,28 16.6,31 17.6,33 M42.8,24 C43.6,28 43.4,31 42.4,33" stroke={R_HAIR} stroke-width="1.1" fill="none" stroke-linecap="round" />
-      <path d="M20,23.6 q3.6,-1.8 7.2,-0.4 M32.8,23.2 q3.6,-1.4 7.2,0.4" stroke="#2a1a10" stroke-width="1.4" stroke-linecap="round" fill="none" />
-      {/* bright, smiling eyes */}
-      <path d="M21,28.6 q2.6,-2.6 5.2,0 M33.8,28.6 q2.6,-2.6 5.2,0" stroke={OUT} stroke-width="1.5" fill="none" stroke-linecap="round" />
-      <path d="M29.8,29 q-1.2,4.6 -0.2,5.8 q1.2,0.5 2.4,0" stroke={SKIN_SHADE} stroke-width="1" fill="none" stroke-linecap="round" />
-      <ellipse cx="20.6" cy="35.4" rx="3" ry="1.8" fill="#e98d86" opacity="0.45" />
-      <ellipse cx="39.4" cy="35.4" rx="3" ry="1.8" fill="#e98d86" opacity="0.45" />
-      {/* the big smile */}
-      <path d="M23.4,38.4 C25.6,44.6 34.4,44.6 36.6,38.4 Z" fill="#8a3b34" stroke={OUT} stroke-width="1" stroke-linejoin="round" />
-      <path d="M24.4,38.9 C27,40.4 33,40.4 35.6,38.9 L35.2,40 C32.6,41.2 27.4,41.2 24.8,40 Z" fill="#fff" />
+      <path d="M30,13 C39.5,13 44.6,19.6 44.6,29.4 C44.6,39.6 39,47.6 30,49 C21,47.6 15.4,39.6 15.4,29.4 C15.4,19.6 20.5,13 30,13 Z" fill={SKIN} stroke={OUT} stroke-width="1.3" />
+      {/* parted in the middle, falling past the shoulders in front */}
+      <path d="M30,10.4 C22,10.4 15.6,15.6 14.6,25 C14,33 15,42 16,50 C16.6,57 15,65 13.6,76 L15.4,74.2 L17.2,76.6 L18.8,74.4 L20.6,76 C20.6,65 20.4,57 19.6,49 C18.4,41 17.6,33 18.8,25.6 C20.4,18.6 25,15 30,14.4 Z" fill={R_HAIR} stroke={OUT} stroke-width="0.9" stroke-linejoin="round" />
+      <path d="M30,10.4 C38,10.4 44.4,15.6 45.4,25 C46,33 45,42 44,50 C43.4,57 45,65 46.4,76 L44.6,74.2 L42.8,76.6 L41.2,74.4 L39.4,76 C39.4,65 39.6,57 40.4,49 C41.6,41 42.4,33 41.2,25.6 C39.6,18.6 35,15 30,14.4 Z" fill={R_HAIR} stroke={OUT} stroke-width="0.9" stroke-linejoin="round" />
+      <path d="M17.2,30 C16.8,40 18.2,50 17,62 M42.8,30 C43.2,40 41.8,50 43,62 M24,13.4 C20.6,15 18.4,18.4 17.4,23 M36,13.4 C39.4,15 41.6,18.4 42.6,23" stroke="#4d3324" stroke-width="0.6" fill="none" stroke-linecap="round" />
+      {/* a small gold hoop peeking out */}
+      <circle cx="17.2" cy="41.4" r="1.4" fill="none" stroke="#d4a646" stroke-width="0.8" />
+      {/* strong dark brows */}
+      <path d="M19.4,23.6 C21.6,21.4 25.4,21 27.8,22.4" stroke="#24160e" stroke-width="2.1" stroke-linecap="round" fill="none" />
+      <path d="M40.6,23.6 C38.4,21.4 34.6,21 32.2,22.4" stroke="#24160e" stroke-width="2.1" stroke-linecap="round" fill="none" />
+      {/* warm brown eyes, smiling */}
+      <path d="M20.6,28.8 Q24,25.6 27.4,28.8 Q24,30.6 20.6,28.8 Z M32.6,28.8 Q36,25.6 39.4,28.8 Q36,30.6 32.6,28.8 Z" fill="#fff" />
+      <circle cx="24" cy="28.4" r="1.5" fill="#5a3a22" />
+      <circle cx="36" cy="28.4" r="1.5" fill="#5a3a22" />
+      <circle cx="24" cy="28.4" r="0.7" fill="#140b06" />
+      <circle cx="36" cy="28.4" r="0.7" fill="#140b06" />
+      <circle cx="24.6" cy="27.8" r="0.45" fill="#fff" />
+      <circle cx="36.6" cy="27.8" r="0.45" fill="#fff" />
+      <path d="M20.2,29 Q24,25.2 27.8,28.8 M32.2,28.8 Q36,25.2 39.8,29" stroke={OUT} stroke-width="1.3" fill="none" stroke-linecap="round" />
+      <path d="M21.4,29.8 q2.6,1.2 5.2,0 M33.4,29.8 q2.6,1.2 5.2,0" stroke={SKIN_SHADE} stroke-width="0.6" fill="none" stroke-linecap="round" />
+      <path d="M30,30 q-1.4,4.4 -0.4,5.4 q1.4,0.6 2.6,0" stroke={SKIN_SHADE} stroke-width="1" fill="none" stroke-linecap="round" />
+      {FRECKLES.map(([x, y]) => (
+        <circle cx={x} cy={y} r="0.35" fill="#c58f6e" opacity="0.75" />
+      ))}
+      <ellipse cx="20.8" cy="36" rx="2.8" ry="1.6" fill="#e98d86" opacity="0.4" />
+      <ellipse cx="39.2" cy="36" rx="2.8" ry="1.6" fill="#e98d86" opacity="0.4" />
+      {/* the big, wide smile */}
+      <path d="M23.4,38.8 C25.4,44.2 34.6,44.2 36.6,38.8 C32.8,39.8 27.2,39.8 23.4,38.8 Z" fill="#8a3b34" stroke={OUT} stroke-width="0.9" stroke-linejoin="round" />
+      <path d="M24.4,39.4 C27.2,40.6 32.8,40.6 35.6,39.4 L35,40.8 C32.4,41.8 27.6,41.8 25,40.8 Z" fill="#fff" />
+      <path d="M26.2,42.8 C28.2,43.9 31.8,43.9 33.8,42.8" stroke="#d27c7c" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.8" />
     </svg>
   );
 }
