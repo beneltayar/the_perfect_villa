@@ -39,6 +39,7 @@ import {
 } from './logic';
 import { DX, DY, type Port, type Shape } from './shapes';
 import type { Item } from './state';
+import { BenelSvg } from './BenelSvg';
 
 const COLOR = CURRENCIES.bits.color;
 const KIND_ORDER: PartKind[] = ['board', 'cpu', 'ram', 'gpu', 'storage', 'fpga', 'nic', 'cooler'];
@@ -117,12 +118,47 @@ function BuildTab() {
   useGame();
   return (
     <>
+      <BenelDesk />
       <HowItWorks />
       <Bench />
       <ActionBar />
       <BenchUpgrade />
       <Supplier />
     </>
+  );
+}
+
+const BENEL_SAYS = [
+  'RGB adds 10 FPS. Scientifically proven.',
+  "Just one more upgrade, then I'll sleep.",
+  'Cable management is a lifestyle.',
+  "I don't have a problem. I have a build.",
+  'Thermal paste: a pea, not a pizza.',
+  'Ctrl+S is my cardio.',
+];
+
+/** What Benel says from his desk: warnings first, otherwise small talk that changes every few seconds. */
+function benelSays(s: GameState): string {
+  if (!placed(s).some((i) => partDef(i.id).kind === 'board')) return 'No motherboard, no party. Put one on the bench!';
+  if (ui.bsHold) return 'Careful, that part is static-sensitive!';
+  return BENEL_SAYS[Math.floor(Date.now() / 9000) % BENEL_SAYS.length];
+}
+
+function BenelDesk() {
+  const s = useGame();
+  return (
+    <div class="benel-desk">
+      <span class="desk-monitor">🖥️</span>
+      <BenelSvg body cls="desk-benel" />
+      <div class="desk-top">
+        <span>⌨️</span>
+        <span>🖱️</span>
+      </div>
+      <div class="benel-bubble">
+        <b>Benel</b>
+        <span>{benelSays(s)}</span>
+      </div>
+    </div>
   );
 }
 
