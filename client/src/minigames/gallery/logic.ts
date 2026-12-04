@@ -65,8 +65,14 @@ export function buyFrame(s: GameState): boolean {
   return true;
 }
 
-/** Gilding is priced by the painting in the frame: the finer the art, the dearer the gold. */
-const gildBase = (s: GameState, i: number): Decimal => units(artDef(gal(s).frames[i].art ?? ARTS[0].id).gild);
+/**
+ * Gilding is priced by the painting the frame earns as: the finer the art, the dearer the gold.
+ * A frame the Apprentice lifts is priced like the painting it is lifted to.
+ */
+function gildBase(s: GameState, i: number): Decimal {
+  const lift = apprenticeLifts(s, i) ? apprenticeBest(s) : null;
+  return units(artDef(lift?.art ?? gal(s).frames[i].art ?? ARTS[0].id).gild);
+}
 
 export function gildCost(s: GameState, i: number, n: number): Decimal {
   return Decimal.sumGeometricSeries(n, gildBase(s, i), GILD_GROWTH, gal(s).frames[i].level - 1);
@@ -101,7 +107,8 @@ export const paintingUnits = (s: GameState, artId: string, q: number): number =>
 export function frameUnits(s: GameState, i: number): number {
   const f = gal(s).frames[i];
   if (!f.art) return 0;
-  return paintingUnits(s, f.art, f.q) * f.level * milestoneMult(f.level);
+  const own = paintingUnits(s, f.art, f.q);
+  return Math.max(own, apprenticeBest(s)?.u ?? 0) * f.level * milestoneMult(f.level);
 }
 
 /** Inspiration/s from one frame. */
@@ -125,21 +132,41 @@ export function hang(s: GameState, frame: number, artId: string, q: number): boo
   return true;
 }
 
-/** The Apprentice fills weaker frames with a copy of your best painting. */
-export function apprentice(s: GameState): void {
+/** What the Apprentice's copy of your best painting would earn, per gilding level (null without him). */
+export function apprenticeBest(s: GameState): { art: string; u: number } | null {
   const g = gal(s);
-  if (!g.upg.apprentice) return;
-  let best: { art: string; q: number; u: number } | null = null;
+  if (!g.upg.apprentice) return null;
+  let best: { art: string; u: number } | null = null;
   for (const [art, q] of Object.entries(g.best)) {
     const u = paintingUnits(s, art, q * APPRENTICE_Q);
-    if (!best || u > best.u) best = { art, q: q * APPRENTICE_Q, u };
+    if (!best || u > best.u) best = { art, u };
   }
-  if (!best) return;
+  return best;
+}
+
+/** The Apprentice is touching this frame up: it earns like his copy of your best painting. */
+export function apprenticeLifts(s: GameState, i: number): boolean {
+  const f = gal(s).frames[i];
+  const best = apprenticeBest(s);
+  return !!best && !!f?.art && paintingUnits(s, f.art, f.q) < best.u;
+}
+
+/**
+ * The Apprentice never paints over your work: weaker frames keep their painting and simply earn
+ * as if they held his copy of your best one. Empty frames get a painting of his own, picked to
+ * vary the wall (a design that isn't hanging yet, if there is one).
+ */
+export function apprentice(s: GameState): void {
+  const g = gal(s);
+  if (!g.upg.apprentice || !apprenticeBest(s)) return;
   for (const f of g.frames) {
-    if (!f.art || paintingUnits(s, f.art, f.q) < best.u) {
-      f.art = best.art;
-      f.q = best.q;
-    }
+    if (f.art) continue;
+    const shown = new Set(g.frames.map((x) => x.art));
+    // Only designs you've painted: he copies, he doesn't invent.
+    const byValue = Object.keys(g.best).sort((a, b) => artDef(b).value - artDef(a).value);
+    const art = byValue.find((a) => !shown.has(a)) ?? byValue[0];
+    f.art = art;
+    f.q = g.best[art] * APPRENTICE_Q;
   }
 }
 

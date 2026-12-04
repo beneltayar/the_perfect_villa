@@ -11,6 +11,7 @@ import { ArtSvg } from './ArtSvg';
 import { Easel } from './Easel';
 import { AMIT_UPGRADES, ARTS, MASTER_Q, TIER_NAMES, artDef, type ArtDef } from './config';
 import {
+  apprenticeLifts,
   buyCount,
   buyFrame,
   buyUpgrade,
@@ -178,6 +179,11 @@ function FrameCard({ i }: { i: number }) {
           <>
             {artDef(f.art).name} · <b>{pct(f.q)}</b>
             {f.q >= MASTER_Q && ' ⭐'}
+            {apprenticeLifts(s, i) && (
+              <span class="chip" title="The Apprentice touches this frame up: it earns like his copy of your best painting">
+                🧑‍🎨 touched up
+              </span>
+            )}
           </>
         ) : (
           <span class="muted">Nothing on the wall yet</span>

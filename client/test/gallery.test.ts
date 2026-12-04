@@ -4,7 +4,7 @@ import { deserialize, serialize } from '../src/engine/save';
 import { newGame, type GameState } from '../src/engine/state';
 import type { Pt } from '../src/minigames/gallery/art';
 import { ARTS, artDef } from '../src/minigames/gallery/config';
-import { buyFrame, buyUpgrade, frameCount, gild, hang, inspirationRate, isLearned, learn, nextFrame } from '../src/minigames/gallery/logic';
+import { apprenticeLifts, buyFrame, buyUpgrade, frameCount, frameUnits, gild, hang, inspirationRate, isLearned, learn, nextFrame, paintingUnits } from '../src/minigames/gallery/logic';
 import { resample, scorePainting, scoreStroke } from '../src/minigames/gallery/trace';
 
 function game(): GameState {
@@ -91,18 +91,32 @@ describe('gallery', () => {
     expect(learn(s, 'whale')).toBe(false);
   });
 
-  it('the apprentice copies your best painting into weaker frames', () => {
+  it('the apprentice lifts weaker frames without painting over them, and fills empty ones with variety', () => {
     const s = game();
     learn(s, 'kitty');
     buyFrame(s);
     buyFrame(s);
     hang(s, 0, 'kitty', 0.9);
     hang(s, 1, 'mochi', 1);
+    const mochiBefore = frameUnits(s, 1);
     buyUpgrade(s, 'apprentice');
     const f = s.games.gallery.frames;
-    expect(f.map((x) => x.art)).toEqual(['kitty', 'kitty', 'kitty']);
+    // Every frame keeps (or gets) its own picture: no copies of the same painting.
+    expect(f.map((x) => x.art)).toEqual(['kitty', 'mochi', 'kitty']);
+    expect(f[1].q).toBe(1);
     expect(f[2].q).toBeCloseTo(0.9 * 0.75);
+    // ...but the weak mochi frame earns like the apprentice's copy of the kitty.
+    const floor = paintingUnits(s, 'kitty', 0.9 * 0.75);
+    expect(frameUnits(s, 1)).toBeCloseTo(floor);
+    expect(frameUnits(s, 1)).toBeGreaterThan(mochiBefore);
+    expect(apprenticeLifts(s, 1)).toBe(true);
+    expect(apprenticeLifts(s, 0)).toBe(false);
     expect(artDef(f[0].art!).name).toBe('Neko Face');
+    // A new frame gets a design that isn't hanging yet, when there is one.
+    hang(s, 0, 'mochi', 0.5);
+    hang(s, 2, 'mochi', 0.5);
+    buyFrame(s);
+    expect(f.map((x) => x.art)).toEqual(['mochi', 'mochi', 'mochi', 'kitty']);
   });
 
   it('survives a save round trip', () => {

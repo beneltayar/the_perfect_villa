@@ -100,7 +100,7 @@ export const AMIT_UPGRADES: GalUpgDef[] = [
     id: 'apprentice',
     name: 'Apprentice',
     icon: '🧑‍🎨',
-    desc: `Copies your best painting into any weaker frame, at ${APPRENTICE_Q * 100}% of its quality.`,
+    desc: `Touches up weaker frames: each earns at least ${APPRENTICE_Q * 100}% of your best painting, and keeps its own picture. Empty frames get one of his.`,
     base: 1e25,
     growth: 1,
     max: 1,
