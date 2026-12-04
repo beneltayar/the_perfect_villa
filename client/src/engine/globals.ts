@@ -1,6 +1,6 @@
 import type { Decimal } from './decimal';
 import type { MinigameId } from '../content/roster';
-import { ALL_GLOBALS } from '../content/globals';
+import { allGlobals } from '../content/globals';
 import { globalCost } from '../content/balance';
 import type { GlobalUpgradeDef } from './types';
 import type { GameState } from './state';
@@ -17,11 +17,11 @@ export function isMaxed(s: GameState, def: GlobalUpgradeDef): boolean {
 }
 
 export function globalsFor(s: GameState, game: MinigameId): GlobalUpgradeDef[] {
-  return ALL_GLOBALS.filter((g) => g.game === game && (s.tiers[game] ?? 0) >= g.tier);
+  return allGlobals().filter((g) => g.game === game && (s.tiers[game] ?? 0) >= g.tier);
 }
 
 export function buyGlobal(s: GameState, id: string): boolean {
-  const def = ALL_GLOBALS.find((g) => g.id === id);
+  const def = allGlobals().find((g) => g.id === id);
   if (!def || isMaxed(s, def)) return false;
   if ((s.tiers[def.game] ?? 0) < def.tier) return false;
   const level = globalLevel(s, id);

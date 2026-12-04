@@ -1,5 +1,6 @@
 import type { GameState } from '../engine/state';
 import type { MinigameId } from './roster';
+import { games } from '../minigames/games';
 
 export interface TutStep {
   id: string;
@@ -12,7 +13,8 @@ export interface TutStep {
   ack?: boolean;
 }
 
-export const TUTORIAL: TutStep[] = [
+/** The opening steps, up to the Space Agency. Later games bring their own steps (GameDef.tutorial). */
+const BASE: TutStep[] = [
   {
     id: 'restock',
     text: "Welcome to Iftach's Otaku Shop! Customers are lining up, but the manga shelf is empty. Tap Restock.",
@@ -121,36 +123,32 @@ export const TUTORIAL: TutStep[] = [
     view: 'space',
     done: (s) => s.games.space.flights > 0,
   },
-  {
-    id: 'party-book',
-    text: "Villa stage 8 opened Ido's Party Empire! Book the living room, then sell the tickets, stock the bar and set up (any order). The party starts by itself and pays 🪩 Vibes while it runs.",
-    targets: ['nav-map', 'map-party', 'party-hall-living'],
-    view: 'party',
-    done: (s) => s.games.party.parties > 0 || s.games.party.halls.living?.phase === 'party',
-  },
-  {
-    id: 'law-case',
-    text: "Villa stage 9 opened Daniella's Law Firm! Meet the client at the door, sign every page, then file it at court. Win and the firm earns ⚖️ Fees. Stuck? Shout \"Objection!\"",
-    targets: ['nav-map', 'map-law', 'law-desk-daniella'],
-    view: 'law',
-    done: (s) => s.games.law.cases > 0 || s.games.law.desks.daniella?.phase === 'court',
-  },
 ];
+
+let cache: TutStep[] | null = null;
+/** Every step in order: the opening ones, then each game's own (read lazily: the games import this file). */
+export function tutorialSteps(): TutStep[] {
+  if (!cache) {
+    const seen = new Set(BASE.map((x) => x.id));
+    cache = [...BASE, ...games().flatMap((g) => (g.tutorial ?? []).filter((x) => !seen.has(x.id)))];
+  }
+  return cache;
+}
 
 /** Dismiss an info step. */
 export function ackTutorial(s: GameState): void {
-  if (TUTORIAL[s.tutorial.step]?.ack) s.tutorial.step++;
+  if (tutorialSteps()[s.tutorial.step]?.ack) s.tutorial.step++;
   advanceTutorial(s);
 }
 
 /** Move the tutorial forward past any completed steps. */
 export function advanceTutorial(s: GameState): void {
-  while (s.tutorial.step < TUTORIAL.length && TUTORIAL[s.tutorial.step].done(s)) s.tutorial.step++;
+  while (s.tutorial.step < tutorialSteps().length && tutorialSteps()[s.tutorial.step].done(s)) s.tutorial.step++;
 }
 
 export function currentTutStep(s: GameState): TutStep | null {
   if (s.tutorial.skipped) return null;
-  const step = TUTORIAL[s.tutorial.step];
+  const step = tutorialSteps()[s.tutorial.step];
   if (!step) return null;
   if (step.view && step.view !== 'hub' && !s.unlocked.includes(step.view)) return null;
   return step;

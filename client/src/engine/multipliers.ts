@@ -1,5 +1,5 @@
 import type { MinigameId } from '../content/roster';
-import { ALL_GLOBALS } from '../content/globals';
+import { allGlobals } from '../content/globals';
 import { HUB_STAGES } from '../content/hubStages';
 import { BOOST_CAP, MAX_IMPORT_SOURCES, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
 import { getModules } from '../minigames/registry';
@@ -14,7 +14,7 @@ export function hubMult(s: GameState): number {
 
 export function globalIncomeMult(s: GameState): number {
   let m = 1;
-  for (const g of ALL_GLOBALS) {
+  for (const g of allGlobals()) {
     if (g.effect.kind === 'incomeAll') m *= g.effect.mult ** globalLevel(s, g.id);
   }
   return m;
@@ -52,7 +52,7 @@ export const signInVillaMult = (): number => (signedIn ? SIGNED_IN_VILLA_MULT : 
 
 export function villaRateMult(s: GameState): number {
   let m = signInVillaMult();
-  for (const g of ALL_GLOBALS) {
+  for (const g of allGlobals()) {
     if (g.effect.kind === 'villaRate') m *= g.effect.mult ** globalLevel(s, g.id);
   }
   return m;
@@ -60,7 +60,7 @@ export function villaRateMult(s: GameState): number {
 
 export function offlineEff(s: GameState): number {
   let e = OFFLINE.baseEff;
-  for (const g of ALL_GLOBALS) {
+  for (const g of allGlobals()) {
     if (g.effect.kind === 'offlineEff') e += g.effect.add * globalLevel(s, g.id);
   }
   for (let i = 0; i < s.hubLevel && i < HUB_STAGES.length; i++) e += HUB_STAGES[i].offlineEff ?? 0;
@@ -69,7 +69,7 @@ export function offlineEff(s: GameState): number {
 
 export function offlineCapSec(s: GameState): number {
   let c = OFFLINE.baseCapSec;
-  for (const g of ALL_GLOBALS) {
+  for (const g of allGlobals()) {
     if (g.effect.kind === 'offlineCap') c += g.effect.addSec * globalLevel(s, g.id);
   }
   for (let i = 0; i < s.hubLevel && i < HUB_STAGES.length; i++) c += HUB_STAGES[i].offlineCapSec ?? 0;

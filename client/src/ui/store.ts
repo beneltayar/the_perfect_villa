@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { OFFLINE_THRESHOLD_SEC, TICK_MS } from '../content/balance';
-import type { CurrencyId, MinigameId } from '../content/roster';
+import { ROSTER, type CurrencyId, type MinigameId } from '../content/roster';
 import { advanceTutorial } from '../content/tutorial';
 import { hasGains, simulateOffline, type OfflineReport } from '../engine/offline';
 import { loadLocal, saveLocal } from '../engine/save';
@@ -16,8 +16,6 @@ export type GalTab = 'wall' | 'sketchbook' | 'amit' | 'global';
 export type FarmTab = 'field' | 'seeds' | 'shed' | 'global';
 export type ShishaTab = 'bar' | 'menu' | 'schneider' | 'global';
 export type SpaceTab = 'launch' | 'hangar' | 'control' | 'global';
-export type PartyTab = 'halls' | 'crew' | 'ido' | 'global';
-export type LawTab = 'office' | 'staff' | 'firm' | 'global';
 
 interface Toast {
   id: number;
@@ -47,8 +45,8 @@ export interface UiState {
   shishaHand: string | null;
   shishaPick: number | null;
   spaceTab: SpaceTab;
-  partyTab: PartyTab;
-  lawTab: LawTab;
+  /** The open tab of each game that uses GameTabs (newer games), by game id. */
+  tabs: Record<string, string>;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
@@ -60,7 +58,7 @@ export interface UiState {
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, farmTab: 'field', farmTool: { kind: 'seed', crop: 'green' }, shishaTab: 'bar', shishaHand: null, shishaPick: null, spaceTab: 'launch', partyTab: 'halls', lawTab: 'office', offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, farmTab: 'field', farmTool: { kind: 'seed', crop: 'green' }, shishaTab: 'bar', shishaHand: null, shishaPick: null, spaceTab: 'launch', tabs: {}, offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
@@ -87,12 +85,18 @@ export function act<T>(fn: (s: GameState) => T): T {
   return r;
 }
 
+/** The open tab of a game (or its first tab). */
+export const gameTab = (game: string, first: string): string => ui.tabs[game] ?? first;
+export function setGameTab(game: string, tab: string): void {
+  setUi({ tabs: { ...ui.tabs, [game]: tab } });
+}
+
 export function setUi(patch: Partial<UiState>): void {
   Object.assign(ui, patch);
   notify();
 }
 
-const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space', 'party', 'law'];
+const GAME_VIEWS: ViewId[] = ROSTER.map((m) => m.id);
 
 /** Navigate; entering a mini game puts it at the front of the quick-switch list. */
 export function go(view: ViewId): void {

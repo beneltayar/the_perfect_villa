@@ -6,9 +6,9 @@ import { fmt, fmtDuration } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
 import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
-import { Bar, BuyButton, tut, TabDot } from '../../ui/common';
+import { Bar, BuyButton, GameTabs, tut } from '../../ui/common';
 import { setSound, soundOn, wakeAudio } from '../../ui/juice';
-import { act, setUi, ui, useGame, type LawTab } from '../../ui/store';
+import { act, gameTab, useGame } from '../../ui/store';
 import { COURT_SEC, LAW_UPGRADES, OBJECTIONS, OFFICES, PAGES, RECESS_SEC, SETTLE, STAFF, TIER_NAMES, caseDef, type LawUpgId, type LawyerDef } from './config';
 import {
   autoRate,
@@ -52,12 +52,13 @@ type S = ReturnType<typeof useGame>;
 export function LawView() {
   const s = useGame();
   const tier = tierOf(s);
-  const tabs: [LawTab, string, boolean?][] = [
+  const tabs: [string, string, boolean?][] = [
     ['office', 'Office'],
     ['staff', 'Staff', upgradesReady(s, 'law')],
     ['firm', 'Firm', catalogueReady(s, 'law')],
     ['global', 'Global', globalsReady(s, 'law')],
   ];
+  const open = gameTab('law', 'office');
   useEffect(
     () =>
       onLaw((e) => {
@@ -83,18 +84,11 @@ export function LawView() {
           by hand {fmt(fullRate(s))} ⚖️/s
         </span>
       </div>
-      <div class="tabs">
-        {tabs.map(([id, label, dot]) => (
-          <button key={id} class={'tab' + (ui.lawTab === id ? ' active' : '') + tut(s, `law-tab-${id}`)} onClick={() => setUi({ lawTab: id })}>
-            {label}
-            {dot && <TabDot />}
-          </button>
-        ))}
-      </div>
-      {ui.lawTab === 'office' && <OfficeTab />}
-      {ui.lawTab === 'staff' && <StaffTab />}
-      {ui.lawTab === 'firm' && <FirmTab />}
-      {ui.lawTab === 'global' && <GlobalTab game="law" blurb="Global upgrades affect the whole game, not just the firm." />}
+      <GameTabs s={s} game="law" tabs={tabs} />
+      {open === 'office' && <OfficeTab />}
+      {open === 'staff' && <StaffTab />}
+      {open === 'firm' && <FirmTab />}
+      {open === 'global' && <GlobalTab game="law" blurb="Global upgrades affect the whole game, not just the firm." />}
     </section>
   );
 }

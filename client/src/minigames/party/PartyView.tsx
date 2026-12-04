@@ -6,9 +6,9 @@ import { fmt, fmtDuration } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
 import { catalogueReady, globalsReady, upgradesReady } from '../../ui/shopDots';
-import { Bar, BuyButton, tut, TabDot } from '../../ui/common';
+import { Bar, BuyButton, GameTabs, tut } from '../../ui/common';
 import { setSound, soundOn, wakeAudio } from '../../ui/juice';
-import { act, setUi, ui, useGame, type PartyTab } from '../../ui/store';
+import { act, gameTab, useGame } from '../../ui/store';
 import { BAR_MENU, CLEAN_SEC, CREW, IDO_SAYS, PARTY_SEC, PARTY_UPGRADES, TIER_NAMES, hallDef, type HallDef, type PartyUpgId } from './config';
 import {
   autoRate,
@@ -56,12 +56,13 @@ type S = ReturnType<typeof useGame>;
 export function PartyView() {
   const s = useGame();
   const tier = tierOf(s);
-  const tabs: [PartyTab, string, boolean?][] = [
+  const tabs: [string, string, boolean?][] = [
     ['halls', 'Halls'],
     ['crew', 'Crew', upgradesReady(s, 'party')],
     ['ido', 'Ido', catalogueReady(s, 'party')],
     ['global', 'Global', globalsReady(s, 'party')],
   ];
+  const open = gameTab('party', 'halls');
   useEffect(
     () =>
       onParty((e) => {
@@ -86,18 +87,11 @@ export function PartyView() {
           all dancing {fmt(fullRate(s))} 🪩/s
         </span>
       </div>
-      <div class="tabs">
-        {tabs.map(([id, label, dot]) => (
-          <button key={id} class={'tab' + (ui.partyTab === id ? ' active' : '') + tut(s, `party-tab-${id}`)} onClick={() => setUi({ partyTab: id })}>
-            {label}
-            {dot && <TabDot />}
-          </button>
-        ))}
-      </div>
-      {ui.partyTab === 'halls' && <HallsTab />}
-      {ui.partyTab === 'crew' && <CrewTab />}
-      {ui.partyTab === 'ido' && <IdoTab />}
-      {ui.partyTab === 'global' && <GlobalTab game="party" blurb="Global upgrades affect the whole game, not just the parties." />}
+      <GameTabs s={s} game="party" tabs={tabs} />
+      {open === 'halls' && <HallsTab />}
+      {open === 'crew' && <CrewTab />}
+      {open === 'ido' && <IdoTab />}
+      {open === 'global' && <GlobalTab game="party" blurb="Global upgrades affect the whole game, not just the parties." />}
     </section>
   );
 }

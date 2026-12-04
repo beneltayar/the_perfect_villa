@@ -4,6 +4,7 @@ import { currentTutStep } from '../content/tutorial';
 import type { Decimal } from '../engine/decimal';
 import { fmt } from '../engine/format';
 import type { GameState } from '../engine/state';
+import { gameTab, setGameTab } from './store';
 
 /** Returns ' tut-pulse' if the tutorial is pointing at this element. */
 export function tut(s: GameState, id: string): string {
@@ -54,4 +55,22 @@ export function Bar({ pct, color, pulse }: { pct: number; color?: string; pulse?
 /** A little dot on a tab: there's something new you can buy in there. */
 export function TabDot() {
   return <span class="tab-dot" title="Something new to buy" aria-label="something new to buy" />;
+}
+
+/**
+ * A game's tab bar. `tabs` are [id, label, dot?]; the open one is remembered per game (gameTab).
+ * Tutorial targets are `${game}-tab-${id}`.
+ */
+export function GameTabs({ s, game, tabs }: { s: GameState; game: string; tabs: [string, string, boolean?][] }) {
+  const open = gameTab(game, tabs[0][0]);
+  return (
+    <div class="tabs">
+      {tabs.map(([id, label, dot]) => (
+        <button key={id} class={'tab' + (open === id ? ' active' : '') + tut(s, `${game}-tab-${id}`)} onClick={() => setGameTab(game, id)}>
+          {label}
+          {dot && <TabDot />}
+        </button>
+      ))}
+    </div>
+  );
 }

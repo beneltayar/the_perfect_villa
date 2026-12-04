@@ -22,10 +22,7 @@ import { FLAVORS, SHISHA_UPGRADES } from '../minigames/shisha/config';
 import * as shisha from '../minigames/shisha/logic';
 import { SPACE_UPGRADES } from '../minigames/space/config';
 import * as space from '../minigames/space/logic';
-import { CREW, PARTY_UPGRADES } from '../minigames/party/config';
-import * as party from '../minigames/party/logic';
-import { LAW_UPGRADES, STAFF } from '../minigames/law/config';
-import * as law from '../minigames/law/logic';
+import { gameDef } from '../minigames/games';
 
 const can = (s: GameState, cur: CurrencyId, cost: Decimal | null | undefined): boolean => !!cost && s.currencies[cur].gte(cost);
 
@@ -83,14 +80,8 @@ export function upgradesReady(s: GameState, game: MinigameId): boolean {
       if (pilot && pilot.tier <= tier && can(s, 'miles', pilot.cost)) return true;
       return spaceUpgReady(s, 'control');
     }
-    case 'party': {
-      if (CREW.some((c) => !s.games.party.crew[c.id] && can(s, 'vibes', party.crewCost(c.id)))) return true;
-      return partyUpgReady(s, ['blast', 'decor']);
-    }
-    case 'law': {
-      if (STAFF.some((x) => !s.games.law.staff[x.id] && can(s, 'fees', law.staffCost(x.id)))) return true;
-      return lawUpgReady(s, ['library']);
-    }
+    default:
+      return gameDef(game)?.upgradesReady?.(s) ?? false;
   }
 }
 
@@ -118,34 +109,14 @@ export function catalogueReady(s: GameState, game: MinigameId): boolean {
       if (boost && boost.tier <= tier && can(s, 'miles', boost.cost)) return true;
       return spaceUpgReady(s, 'hangar');
     }
-    case 'party': {
-      const bar = party.nextBar(s);
-      if (bar && bar.tier <= party.tierOf(s) && can(s, 'vibes', bar.cost)) return true;
-      return partyUpgReady(s, ['lights', 'sound', 'turntables', 'elite', 'playlist']);
-    }
-    case 'law': {
-      const off = law.nextOffice(s);
-      if (off && off.tier <= law.tierOf(s) && can(s, 'fees', off.cost)) return true;
-      return lawUpgReady(s, ['coffee', 'suits', 'witnesses', 'pointing', 'corner', 'evidence']);
-    }
     default:
-      return false;
+      return gameDef(game)?.catalogueReady?.(s) ?? false;
   }
 }
 
 function spaceUpgReady(s: GameState, tab: 'hangar' | 'control'): boolean {
   const u = s.games.space.upg;
   return SPACE_UPGRADES.some((d) => d.tab === tab && space.upgradeShown(s, d.id) && u[d.id] < d.max && can(s, 'miles', space.upgradeCost(d.id, u[d.id])));
-}
-
-function partyUpgReady(s: GameState, ids: string[]): boolean {
-  const u = s.games.party.upg;
-  return PARTY_UPGRADES.some((d) => ids.includes(d.id) && party.upgradeShown(s, d.id) && u[d.id] < d.max && can(s, 'vibes', party.upgradeCost(d.id, u[d.id])));
-}
-
-function lawUpgReady(s: GameState, ids: string[]): boolean {
-  const u = s.games.law.upg;
-  return LAW_UPGRADES.some((d) => ids.includes(d.id) && law.upgradeShown(s, d.id) && u[d.id] < d.max && can(s, 'fees', law.upgradeCost(d.id, u[d.id])));
 }
 
 /** Any of the game's tabs has a dot (for the map). */
