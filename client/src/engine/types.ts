@@ -37,4 +37,9 @@ export interface MinigameModule {
   tick(state: GameState, ctx: TickCtx, dt: number): void;
   /** Permanent multipliers this mini game grants to others (VISION §6). */
   exports?(state: GameState): Partial<Record<MinigameId, number>>;
+  /**
+   * A deal with one particular game, bought inside this one (Tal's office supplies for Daniella
+   * Corp pay Daniella's firm too). Unlike exports, deals don't count toward the strongest-8 limit.
+   */
+  deals?(state: GameState): Partial<Record<MinigameId, number>>;
 }

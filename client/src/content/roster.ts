@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party' | 'law' | 'travel' | 'kitchen';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes' | 'fees' | 'marks' | 'rolls';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party' | 'law' | 'travel' | 'kitchen' | 'stickers';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes' | 'fees' | 'marks' | 'rolls' | 'sent';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -22,6 +22,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   fees: { id: 'fees', name: 'Fees', color: '#93c5fd', icon: '⚖️' },
   marks: { id: 'marks', name: 'Trail Marks', color: '#d9a25f', icon: '🥾' },
   rolls: { id: 'rolls', name: 'Rolls', color: '#a3b84a', icon: '🫔' },
+  sent: { id: 'sent', name: 'Stickers Sent', color: '#4ade80', icon: '💬' },
 };
 
 export interface MinigameMeta {
@@ -143,6 +144,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'rolls',
     icon: '🫔',
     tagline: 'Tight as a cigar, or Savta will know.',
+    playable: true,
+  },
+  {
+    id: 'stickers',
+    friend: 'Tal',
+    name: 'Sticker Factory',
+    currency: 'sent',
+    icon: '🏭',
+    tagline: "If these leak, it's seven life sentences.",
     playable: true,
   },
 ];

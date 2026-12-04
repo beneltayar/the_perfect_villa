@@ -38,9 +38,19 @@ export function buffMult(s: GameState): number {
   return Math.min(1 + add, BOOST_CAP);
 }
 
+/** Deals other open games made with this one (MinigameModule.deals), multiplied together. */
+export function dealMult(s: GameState, game: MinigameId): number {
+  let m = 1;
+  for (const mod of getModules()) {
+    if (mod.id === game || !s.unlocked.includes(mod.id) || !mod.deals) continue;
+    m *= mod.deals(s)[game] ?? 1;
+  }
+  return m;
+}
+
 /** Everything that multiplies a mini game's income from outside it. */
 export function incomeMult(s: GameState, game: MinigameId): number {
-  return hubMult(s) * globalIncomeMult(s) * importMult(s, game) * buffMult(s);
+  return hubMult(s) * globalIncomeMult(s) * importMult(s, game) * buffMult(s) * dealMult(s, game);
 }
 
 /** Set by the sync layer; not saved, so it only applies while signed in on this device. */

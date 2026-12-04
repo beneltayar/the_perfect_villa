@@ -12,6 +12,7 @@
     "lights": { "active": 57779, "semi": 89910 },
     "guesthouse": { "active": 75434, "semi": 113190 },
     "pond": { "active": 97210, "semi": 143550 },
-    "pergola": { "active": 124328, "semi": 179760 }
+    "pergola": { "active": 124328, "semi": 179760 },
+    "irondome": { "active": 155330, "semi": 224340 }
   }
 }

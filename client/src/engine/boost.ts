@@ -1,7 +1,8 @@
 /**
  * A temporary boost you fire by hand (VISION §5): it multiplies a game's income for a short while,
- * then needs a cooldown. The balance sim doesn't fire the ones built on this helper, so they're
- * pure upside for players who come back.
+ * then needs a cooldown. The balance sim fires a game's boost only while it's the newest game open
+ * (`ctx.focus`), where a player's attention is; in every other game it's upside for players who
+ * come back.
  */
 export interface Boost {
   /** Seconds left while it's on, and until it can be fired again. */

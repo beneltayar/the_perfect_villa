@@ -23,7 +23,8 @@ export interface HubStage {
 // Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
 // stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
 // stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h,
-// stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h, stage 12 ≈ 34.5 / 50 h.
+// stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h, stage 12 ≈ 34.5 / 50 h,
+// stage 13 ≈ 43 / 62.5 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -181,7 +182,20 @@ export const HUB_STAGES: HubStage[] = [
     unlockTiers: { kitchen: 2 },
     offlineEff: 0.12,
     offlineCapSec: 10 * 3600,
-    unlockText: "Grape Leaves: The Mahshi Table",
+    unlockGames: ['stickers'],
+    unlockText: "Grape Leaves: The Mahshi Table · Tal's Sticker Factory",
+  },
+  {
+    id: 'irondome',
+    name: 'Install the Iron Dome',
+    icon: '🛡️',
+    desc: 'Tal insisted. The radar doubles as a sticker antenna.',
+    cost: { villa: 5e131, sakura: 1e96, chips: 1e94, bits: 3e101, followers: 5e110, inspiration: 3e113, cabbage: 4e116, puffs: 3e117, miles: 1e119, vibes: 5e99, fees: 1.5e100, marks: 3e99, rolls: 1e98, sent: 2e97 },
+    mult: 20,
+    unlockTiers: { stickers: 2 },
+    offlineEff: 0.13,
+    offlineCapSec: 11 * 3600,
+    unlockText: 'Sticker Factory: Seven Life Sentences',
   },
 ];
 

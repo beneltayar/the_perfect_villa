@@ -72,6 +72,7 @@ Everyone gets the same experience, in the same order:
 | 10 | **Daniella: Law Firm** | Villa stage 9 |
 | 11 | **Artyum & Nastia: Wild Israel Tours** | Villa stage 10 |
 | 12 | **Roni: Grape Leaves** | Villa stage 11 |
+| 13 | **Tal: Sticker Factory** | Villa stage 12 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -482,6 +483,47 @@ A PC-building puzzle instead of a generator list.
   efficiency), Savta's Tupperware (offline time).
 - **Exports:** the standard lifetime export.
 
+### 5.13 Tal: Sticker Factory (group-chat clicker) · **Stickers Sent** · chat green · *unlocks 13th*
+
+- **Core loop:** Tal won't stop sending stickers to the group chat. The screen is the lower
+  half of his phone: the chat, a message box, and a tray with two squares. **＋ New sticker**
+  makes the next one; the square beside it **sends** a sticker on every tap (a different one
+  each time). Every send pays your **Sticker Power**: the worth of every sticker in the pack,
+  added up. Sent stickers land in the chat two to a row, loading the way a real one does.
+- **The studio:** a new sticker arrives ruined four ways. One button lights up at a time
+  (Warp it, Make it AI, More offensive, Shittier): smash it a few times, then the next, before
+  the time runs out. Then the same four become sliders, to ruin it again your own way, and
+  Save puts it in the pack. The sliders are a toy: they never change earnings.
+- **Packs:** 20 cartoon stickers of the other friends in four packs (Good Morning, Spicy;
+  tier 2: Roast Night, Daniella Said No), each sticker worth ×3 the last. A pack opens once
+  enough stickers were sent.
+- **The Leak:** late in tier 1 Tal's real sticker packs leak (a news flash, Tal's line,
+  Daniella's panic) and the Leaked pack opens: the group's real stickers, each worth 1.5× a
+  cartoon of the same price. Their sliders bend the photo itself: Fisheye, Skew, Blender and
+  Shittier.
+- **Temporary boost (the spam meter):** tapping fills it, and it drains when you stop
+  (Determination raises its floor). Full, the phone's send button turns green: **SPAM!**
+  floods the screen for 30 seconds at ×2, then a 20-second break. It stands in for the shared
+  boost button: a session is earned by tapping, not by waiting out a cooldown.
+- **Upgrades (gentle):** Iron Dome Food (+25% per tap per level), Overflexibility (two-handed
+  sending: one more sticker per tap), Bolder Fashion Choices (six suits, about ×1.5 each, every
+  one with its own backdrop behind Tal), Group Admin (longer sessions); tier 2 adds the Sticker
+  Antenna (×1.5 per level) and Broadcast Lists (stronger sessions).
+- **Automation:** the **WhatsApp API** Sticker Bot (Starter → Enterprise) sends by itself,
+  offline too; Faster Internet speeds it up (and stickers stop having to load). **AI
+  (Artificial Indian)** taps for you, slowly at first: his taps count like yours and fill the
+  spam meter. Your own thumbs always beat the bot.
+- **The deal with Daniella:** Office Supplies for Daniella Corp (stapler → shredder → corner
+  office) are legal cover: ×1.5 to every send per level, and the same ×1.5 to Daniella's Law
+  Firm (§6).
+- **Tal's lines:** now and then he types one of his three catchphrases in the message box.
+  The stickers wait while it can be read, then pour out together.
+- **Tiers:** 1. *Group Chat Menace* (villa stage 12, Build the Vine Pergola). 2. *Seven Life
+  Sentences* (villa stage 13, Install the Iron Dome).
+- **Global upgrades:** Viral Status (Villa Coins), Scheduled Messages (offline efficiency),
+  Chat Backup (offline time).
+- **Exports:** the standard lifetime export, plus the deal above.
+
 ### 5.13 Future slots (4)
 
 Reserved for the rest of the group. Each one must follow the template above (including
@@ -512,6 +554,9 @@ for juggling comes from the shape of the economy:
   How you rotate between them is up to you.
 - **Every mini game must export to at least 2** others and **import from at least 1**.
   The matrix is a data table, so new mini games plug straight in.
+- **Deals.** A mini game can also sell a boost to one particular game: Tal's Office Supplies
+  for Daniella Corp multiply Daniella's Law Firm ×1.5 per level. A deal sits on top of the
+  other game's strongest-8 imports (§8), so it stays as gentle as an internal upgrade.
 
 | From \ To      | Otaku Shop       | Casino           | Battlestation     | Influencer Hub   | Gallery          | Villa   |
 |----------------|------------------|------------------|-------------------|------------------|------------------|---------|
