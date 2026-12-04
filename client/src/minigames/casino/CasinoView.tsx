@@ -33,6 +33,7 @@ import {
   tierOf,
   upgradeCost,
 } from './logic';
+import { SkuchiSvg } from './SkuchiSvg';
 
 const COLOR = CURRENCIES.chips.color;
 
@@ -128,6 +129,30 @@ const RESULT_TEXT: Record<string, string> = {
   bust: 'Bust!',
 };
 
+const SKUCHI_IDLE = [
+  'Place your bets, place your bets!',
+  "The house always wins. I'm the house.",
+  'Feeling lucky? I can tell.',
+  'Cards are fresh, smoke is thick.',
+  'One more hand never hurt anyone.',
+];
+
+const SKUCHI_RESULT: Record<string, string> = {
+  win: 'Nice hand. Don’t get used to it.',
+  blackjack: 'Blackjack?! Who taught you that?',
+  push: 'A tie. Boring, but fair.',
+  lose: 'Thanks for the chips, my friend!',
+  bust: 'Bust! Greedy, greedy.',
+};
+
+/** What Skuchi says at the table: he reacts to the hand, and makes small talk between hands. */
+function skuchiSays(s: ReturnType<typeof useGame>): string {
+  const h = s.games.casino.hand;
+  if (h.phase === 'player') return 'Hit or stand? Take your time… but not too much.';
+  if (h.phase === 'done') return SKUCHI_RESULT[h.result] ?? 'Again?';
+  return SKUCHI_IDLE[Math.floor(Date.now() / 9000) % SKUCHI_IDLE.length];
+}
+
 function BlackjackTable() {
   const s = useGame();
   const h = s.games.casino.hand;
@@ -135,6 +160,13 @@ function BlackjackTable() {
   const bet = betAmount(s);
   return (
     <div class="card table">
+      <div class="dealer-bar">
+        <SkuchiSvg dealer cls="dealer-skuchi" />
+        <div class="skuchi-bubble">
+          <b>Skuchi</b>
+          <span>{skuchiSays(s)}</span>
+        </div>
+      </div>
       <div class="table-felt">
         <div class="hand-row">
           <span class="hand-label">Dealer {h.phase === 'done' ? handValue(h.dealer).total : ''}</span>

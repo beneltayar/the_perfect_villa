@@ -789,6 +789,59 @@ main {
   margin-top: 6px;
 }
 
+/* Skuchi deals from behind the table */
+.dealer-bar + .table-felt {
+  border-radius: 0 0 12px 12px;
+}
+.dealer-bar {
+  position: relative;
+  height: 92px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 20% 0%, #5a1a2a, #2a0d16 70%);
+}
+.dealer-bar .skuchi-svg {
+  display: block;
+}
+.dealer-skuchi {
+  position: absolute;
+  left: 12px;
+  bottom: -6px;
+  width: 76px;
+}
+.skuchi-bubble {
+  position: absolute;
+  left: 100px;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2a1a22;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 2px 6px #0004;
+}
+.skuchi-bubble b {
+  font-size: 0.68rem;
+  color: #b0122e;
+}
+.skuchi-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  margin-top: -7px;
+  border: 7px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
+
 /* Same height while dealing or playing so the floor below never jumps. */
 .bj-controls {
   min-height: 112px;
