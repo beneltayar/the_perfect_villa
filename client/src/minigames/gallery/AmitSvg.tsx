@@ -4,7 +4,7 @@ const HAIR = '#3b2620';
 
 /**
  * Amit: dark hair pulled back into a bun with a loose wisp, dark arched brows, warm brown eyes
- * and a huge smile (plus a dab of paint on one cheek). `body` adds her shoulders in a maroon
+ * and a huge smile. `body` adds her shoulders in a maroon
  * top with a laced neckline (viewBox 60×80).
  */
 export function AmitSvg({ body = false, cls = '' }: { body?: boolean; cls?: string }) {
@@ -47,8 +47,6 @@ export function AmitSvg({ body = false, cls = '' }: { body?: boolean; cls?: stri
       <path d="M20.1,28 l0.8,0.6 q2.5,-2.2 5,0 M39.9,28 l-0.8,0.6 q-2.5,-2.2 -5,0" stroke={OUT} stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
       <ellipse cx="19.6" cy="34.6" rx="2.5" ry="1.4" fill="#f09a8e" opacity="0.35" />
       <ellipse cx="40.4" cy="34.6" rx="2.5" ry="1.4" fill="#f09a8e" opacity="0.35" />
-      {/* a dab of paint */}
-      <path d="M38.6,36.8 c1.1,-0.9 2.6,-0.4 2.4,0.8 c-0.2,1.1 -1.8,1.5 -2.6,0.8 c-0.4,-0.4 -0.3,-1.1 0.2,-1.6 Z" fill="#60a5fa" />
       <path d="M29.6,29.2 q-1.1,4.6 0.2,5.8 q1.2,0.6 2.4,-0.2" stroke="#dba088" stroke-width="1.1" fill="none" stroke-linecap="round" />
       {/* the big smile */}
       <path d="M23.4,38.4 C25.4,45.2 34.8,45.2 36.8,38.2 C32.6,39.5 27.6,39.5 23.4,38.4 Z" fill="#b84a52" stroke="#963a42" stroke-width="0.6" />
