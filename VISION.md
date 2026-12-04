@@ -184,13 +184,15 @@ A PC-building puzzle instead of a generator list.
   2. *Overclocking (villa stage 3):* fans and coolers on fan headers multiply the CPUs and
      GPUs they touch, so placement matters beyond the sockets. Server Blade and Mainframe
      Backplane.
-  3. *Quantum Computing (villa stage 10):* the 14×14 **Quantum Lattice**, built so the best
+  3. *Quantum Computing (villa stage 4, with Amit's Gallery):* the 14×14 **Quantum Lattice**
+     (stocked once lifetime Bits reach the Qubit era, around villa stage 6), built so the best
      parts click into place: four bays, each exactly a Qubit Core between two LN2 Pots
      (every Qubit cooled twice), and an edge slot sized for each of the best parts (HBM,
      Crystal Storage, the Quad-SLI between two Tower Coolers, FPGA Clusters, Fiber NIC).
      A few plain CPU and fan sockets on the edge leave room for older parts. The bench grows
-     to 20×20. It's the end-game rig, so it opens with the last villa stage, where it can't
-     rush the villa's pacing.
+     to 20×20. A full Lattice is ~1000× the best Mainframe rig; the boost it sends every
+     game through Benel's export is absorbed by villa stages 6 and 7 giving ×18 and ×15
+     instead of ×20 (tuned in the simulator).
   4. Ideas for later: *Streaming* (viewers, sponsors), *LAN Tournaments*.
 - **Upgrades:** BIOS Overclock (compute), RGB Lighting (bonus per distinct part model),
   Thermal Paste (cooler strength).
@@ -504,7 +506,8 @@ Hub Upgrades are big, rare purchases made on the hub. They are the fixed points 
 rest of the balance is built around.
 
 - **Each Hub Upgrade multiplies all income by ×20.** This is the default and the main
-  balancing knob, and it can differ per Hub Upgrade.
+  balancing knob, and it can differ per Hub Upgrade. (Stages 6 and 7 give ×18 and ×15 to absorb the Quantum
+  Lattice.)
 - **Each one unlocks new gameplay:** new tiers inside mini games, the next mini game,
   and so on.
 - **Hub Upgrades are the villa's construction stages** (rooms and features). Buying

@@ -196,7 +196,7 @@ export const PARTS: PartDef[] = [
   { id: 'qubit', name: 'Qubit Core', kind: 'cpu', icon: '⚛️', tier: 2, power: 3000, price: 1e41, unlock: 5e40,
     art: ['##.', '.##', '..c'],
     flavor: 'Both on and off. Mostly on. Clicks into a Quantum Lattice bay between two LN2 Pots.' },
-  { id: 'quantum', name: 'Quantum Lattice', kind: 'board', icon: '🔮', tier: 3, power: 7, price: 1e74, unlock: 1e73,
+  { id: 'quantum', name: 'Quantum Lattice', kind: 'board', icon: '🔮', tier: 3, power: 7, price: 1e43, unlock: 5e42,
     // Four bays, each exactly a Qubit Core plus two LN2 Pots. Every edge slot is sized for the
     // best part of its kind: HBM and Crystal on top and left, the Quad-SLI between two Tower
     // Coolers below, FPGA Clusters and a Fiber NIC on the right. A few plain CPU and fan sockets
@@ -237,7 +237,7 @@ export function workbenchSize(level: number): { w: number; h: number } {
 /** Workbench cost: base × e^(a·L + b·L²) — tracks the motherboard ladder (bigger boards need bigger benches). */
 export const WORKBENCH = { base: 10, a: 0.19, b: 0.0423 };
 /** Past 16×16 (tier 3) the bench grows to 20×20, room for every slot around the Quantum Lattice. */
-export const WORKBENCH_XL = { from: 26, base: 1e73, growth: 1.5 };
+export const WORKBENCH_XL = { from: 26, base: 2e42, growth: 2 };
 
 export type BsUpgId = 'overclock' | 'rgb' | 'paste';
 

@@ -72,10 +72,10 @@ export const HUB_STAGES: HubStage[] = [
     cost: { villa: 5e35, sakura: 1e30, chips: 2e31, bits: 3e29, followers: 1e28 },
     mult: 20,
     unlockGames: ['gallery'],
-    unlockTiers: { influencer: 2 },
+    unlockTiers: { influencer: 2, battlestation: 3 },
     offlineEff: 0.04,
     offlineCapSec: 2 * 3600,
-    unlockText: "Amit's Gallery · Influencer Hub: Blue Check",
+    unlockText: "Amit's Gallery · Influencer Hub: Blue Check · Battlestation: Quantum Computing",
   },
   {
     id: 'windows',
@@ -96,7 +96,9 @@ export const HUB_STAGES: HubStage[] = [
     icon: '🌳',
     desc: 'Trees, a lawn, and a suspicious number of cabbage beds.',
     cost: { villa: 1e71, sakura: 1e49, chips: 1e49, bits: 3e51, followers: 5e62, inspiration: 5e62, cabbage: 1e58 },
-    mult: 20,
+    // ×18, not ×20: the Quantum Lattice (Battlestation tier 3) arrives in this era and its rig
+    // lifts every game through Benel's export. Tuned in the simulator to keep the villa's pace.
+    mult: 18,
     unlockGames: ['shisha'],
     unlockTiers: { farm: 2 },
     offlineEff: 0.06,
@@ -109,7 +111,8 @@ export const HUB_STAGES: HubStage[] = [
     icon: '🌅',
     desc: 'Somewhere to sit, sip and watch the sunset. Schneider already moved in.',
     cost: { villa: 2e83, sakura: 2e57, chips: 3e57, bits: 2e59, followers: 5e72, inspiration: 1e72, cabbage: 3e76, puffs: 3e65 },
-    mult: 20,
+    // ×15 for the same reason as the garden's ×18.
+    mult: 15,
     unlockGames: ['space'],
     unlockTiers: { shisha: 2 },
     offlineEff: 0.07,
@@ -149,10 +152,10 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Somewhere for friends to crash after the party. Daniella drew up the house rules.',
     cost: { villa: 3e114, sakura: 3e82, chips: 1.5e81, bits: 1.5e84, followers: 1e98, inspiration: 4e99, cabbage: 1e103, puffs: 4e103, miles: 3e104, vibes: 5e85, fees: 5e80 },
     mult: 20,
-    unlockTiers: { law: 2, battlestation: 3 },
+    unlockTiers: { law: 2 },
     offlineEff: 0.1,
     offlineCapSec: 8 * 3600,
-    unlockText: 'Law Firm: Big Law · Battlestation: Quantum Computing',
+    unlockText: 'Law Firm: Big Law',
   },
 ];
 
