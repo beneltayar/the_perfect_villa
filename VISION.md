@@ -159,7 +159,8 @@ Every mini game follows the same contract so we can add new ones quickly:
 
 A PC-building puzzle instead of a generator list.
 
-- **Workbench:** a grid that starts at 3×3 and is bought up to 16×16 with Bits.
+- **Workbench:** a grid that starts at 3×3 and is bought up to 16×16 with Bits (20×20 in
+  tier 3, room for every slot around the Quantum Lattice).
 - **Motherboard:** one per rig. Its edges carry coloured sockets: CPU, RAM, PCIe, IDE,
   M.2 and fan headers. Later boards have funky shapes, holes (a hole ringed by four CPU
   sockets fits the 3-plug *Tri-Core Trident*, then the 4-plug *Monolith*), corner tabs and
@@ -181,9 +182,16 @@ A PC-building puzzle instead of a generator list.
 - **Tiers:**
   1. *Garage Build:* 4 motherboards, CPUs, RAM, GPUs, drives, FPGA, LAN card.
   2. *Overclocking (villa stage 3):* fans and coolers on fan headers multiply the CPUs and
-     GPUs they touch, so placement matters beyond the sockets. Server Blade, Mainframe
-     Backplane and the 14×14 Quantum Lattice.
-  3. Ideas for later: *Streaming* (viewers, sponsors), *LAN Tournaments*.
+     GPUs they touch, so placement matters beyond the sockets. Server Blade and Mainframe
+     Backplane.
+  3. *Quantum Computing (villa stage 10):* the 14×14 **Quantum Lattice**, built so the best
+     parts click into place: four bays, each exactly a Qubit Core between two LN2 Pots
+     (every Qubit cooled twice), and an edge slot sized for each of the best parts (HBM,
+     Crystal Storage, the Quad-SLI between two Tower Coolers, FPGA Clusters, Fiber NIC).
+     A few plain CPU and fan sockets on the edge leave room for older parts. The bench grows
+     to 20×20. It's the end-game rig, so it opens with the last villa stage, where it can't
+     rush the villa's pacing.
+  4. Ideas for later: *Streaming* (viewers, sponsors), *LAN Tournaments*.
 - **Upgrades:** BIOS Overclock (compute), RGB Lighting (bonus per distinct part model),
   Thermal Paste (cooler strength).
 - **Global upgrades:** Mechanical Keyboard (all income), Crypto Miner (Villa Coins),

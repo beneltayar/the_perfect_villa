@@ -7,9 +7,9 @@
     "roof": { "active": 9529, "semi": 15180 },
     "windows": { "active": 19894, "semi": 29580 },
     "garden": { "active": 30712, "semi": 46320 },
-    "terrace": { "active": 38410, "semi": 61500 },
-    "pool": { "active": 46509, "semi": 81000 },
-    "lights": { "active": 57654, "semi": 105990 },
-    "guesthouse": { "active": 74135, "semi": 136890 }
+    "terrace": { "active": 38410, "semi": 60450 },
+    "pool": { "active": 46509, "semi": 78180 },
+    "lights": { "active": 57654, "semi": 100920 },
+    "guesthouse": { "active": 74135, "semi": 129330 }
   }
 }

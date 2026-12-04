@@ -140,7 +140,7 @@ export const PARTS: PartDef[] = [
     art: ['####', '####', '####', '.pp.'],
     flavor: 'Weighs more than your desk.' },
 
-  // ---------------- tier 2: overclocking ----------------
+  // ---------------- tier 2: overclocking (tier 3 at the end: the Quantum Lattice) ----------------
   { id: 'fan', name: 'Case Fan', kind: 'cooler', icon: '🌀', tier: 2, power: 0.3, price: 1e15, unlock: 0e-4,
     art: ['#', 'f'],
     flavor: 'Touching CPUs and GPUs run ×1.3.' },
@@ -195,25 +195,31 @@ export const PARTS: PartDef[] = [
     flavor: 'Liquid nitrogen. ×5 to whatever it touches.' },
   { id: 'qubit', name: 'Qubit Core', kind: 'cpu', icon: '⚛️', tier: 2, power: 3000, price: 1e41, unlock: 5e40,
     art: ['##.', '.##', '..c'],
-    flavor: 'Both on and off. Mostly on.' },
-  { id: 'quantum', name: 'Quantum Lattice', kind: 'board', icon: '🔮', tier: 2, power: 7, price: 1e43, unlock: 5e42,
+    flavor: 'Both on and off. Mostly on. Clicks into a Quantum Lattice bay between two LN2 Pots.' },
+  { id: 'quantum', name: 'Quantum Lattice', kind: 'board', icon: '🔮', tier: 3, power: 7, price: 1e74, unlock: 1e73,
+    // Four bays, each exactly a Qubit Core plus two LN2 Pots. Every edge slot is sized for the
+    // best part of its kind: HBM and Crystal on top and left, the Quad-SLI between two Tower
+    // Coolers below, FPGA Clusters and a Fiber NIC on the right. A few plain CPU and fan sockets
+    // on the edges give older parts (RGB Lighting loves variety) a home outside the bays.
     art: [
-      '.i.ifccccf..c.',
-      '.############c',
-      'r############p',
-      'r#cf######fc#p',
-      'r############p',
-      'm####cccc####.',
-      'm####c..c####i',
-      'm####c..c####i',
-      '.####rrrr####.',
-      'p############.',
-      'p##c######c##p',
-      'p############p',
-      '.############.',
-      '.pp.pp.ff.mm..',
+      '.rr.rr..m.f.m.c.',
+      '.##############.',
+      '.##############p',
+      'm##############.',
+      '.##..f###..f###p',
+      '.##f.c###f.c###.',
+      'r##############p',
+      'r##############.',
+      '.##############p',
+      '.##..f###..f###.',
+      '.##f.c###f.c###.',
+      'm##############p',
+      '.##############.',
+      '.##############c',
+      '.##############c',
+      '...fpp.pp.f.p.p.',
     ],
-    flavor: 'The final motherboard. Fills the whole bench.' },
+    flavor: 'The final motherboard. Four Qubit bays, and a slot for every one of the best parts.' },
 ];
 
 export const partDef = (id: string): PartDef => {
@@ -222,14 +228,16 @@ export const partDef = (id: string): PartDef => {
   return p;
 };
 
-/** Workbench sizes by level: 3×3, 4×3, 4×4, 5×4 … 16×16. */
-export const WORKBENCH_MAX_LEVEL = 26;
+/** Workbench sizes by level: 3×3, 4×3, 4×4, 5×4 … 16×16 (level 26) … 20×20 (level 34). */
+export const WORKBENCH_MAX_LEVEL = 34;
 export function workbenchSize(level: number): { w: number; h: number } {
   const l = Math.min(level, WORKBENCH_MAX_LEVEL);
   return { w: 3 + Math.ceil(l / 2), h: 3 + Math.floor(l / 2) };
 }
 /** Workbench cost: base × e^(a·L + b·L²) — tracks the motherboard ladder (bigger boards need bigger benches). */
 export const WORKBENCH = { base: 10, a: 0.19, b: 0.0423 };
+/** Past 16×16 (tier 3) the bench grows to 20×20, room for every slot around the Quantum Lattice. */
+export const WORKBENCH_XL = { from: 26, base: 1e73, growth: 1.5 };
 
 export type BsUpgId = 'overclock' | 'rgb' | 'paste';
 
@@ -262,6 +270,7 @@ export const BS_UPGRADES: BsUpgDef[] = [
 export const TIER_NAMES: Record<number, string> = {
   1: 'Garage Build',
   2: 'Overclocking',
+  3: 'Quantum Computing',
 };
 
 export const BS_GLOBALS: GlobalUpgradeDef[] = [

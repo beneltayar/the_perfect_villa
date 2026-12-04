@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { D } from '../src/engine/decimal';
 import { newGame, type GameState } from '../src/engine/state';
-import { BITS_UNIT, PARTS, partDef, workbenchSize } from '../src/minigames/battlestation/config';
+import { BITS_UNIT, PARTS, WORKBENCH_MAX_LEVEL, partDef, workbenchSize } from '../src/minigames/battlestation/config';
 import {
+  benchMaxed,
+  buyBench,
   buyPart,
+  canBuy,
   checkFit,
+  coolerMult,
   layout,
   placeItem,
+  repairRig,
   rigPower,
   rigStats,
   shapeOf,
@@ -28,8 +33,8 @@ function game(): GameState {
 function benchWith(boardId: string): GameState {
   const s = game();
   const b = s.games.battlestation;
-  b.bench = 26;
-  const { w, h } = workbenchSize(26);
+  b.bench = WORKBENCH_MAX_LEVEL;
+  const { w, h } = workbenchSize(WORKBENCH_MAX_LEVEL);
   const sh = shapeOf(boardId, 0);
   b.items = [{ uid: 1, id: boardId, paid: D(0), placed: true, x: Math.floor((w - sh.w) / 2), y: Math.floor((h - sh.h) / 2), rot: 0 }];
   b.nextUid = 2;
@@ -171,5 +176,79 @@ describe('buying and selling', () => {
     s.currencies.bits = D(partDef('floppy').price * BITS_UNIT);
     expect(buyPart(s, 'floppy')).not.toBeNull();
     expect(s.currencies.bits.toNumber()).toBe(0);
+  });
+});
+
+describe('quantum lattice (tier 3)', () => {
+  /** The Lattice at (2,2) on the 20×20 bench, with everything owned and maxed Thermal Paste. */
+  function lattice(): GameState {
+    const s = game();
+    s.tiers.battlestation = 3;
+    const b = s.games.battlestation;
+    b.bench = WORKBENCH_MAX_LEVEL;
+    b.upg.paste = 10;
+    b.items = [{ uid: 1, id: 'quantum', paid: D(0), placed: true, x: 2, y: 2, rot: 0 }];
+    b.nextUid = 2;
+    return s;
+  }
+  const give = (s: GameState, id: string) => {
+    const b = s.games.battlestation;
+    const it = { uid: b.nextUid++, id, paid: D(0), placed: false, x: 0, y: 0, rot: 0 };
+    b.items.push(it);
+    return it.uid;
+  };
+  /** The four bays' top-left corners on the bench (board at 2,2). */
+  const BAYS = [
+    [4, 5],
+    [10, 5],
+    [4, 10],
+    [10, 10],
+  ];
+
+  it('each bay takes a Qubit Core between two LN2 Pots, so every Qubit is cooled twice', () => {
+    const s = lattice();
+    for (const [x, y] of BAYS) {
+      expect(placeItem(s, give(s, 'qubit'), x, y, 0)).toBe(true);
+      expect(placeItem(s, give(s, 'ln2'), x + 2, y, 2)).toBe(true); // top right, plugged into the board above
+      expect(placeItem(s, give(s, 'ln2'), x, y + 1, 0)).toBe(true); // bottom left, plugged into the board below
+    }
+    const st = rigStats(s);
+    const ln2 = coolerMult(s, partDef('ln2'));
+    const qubits = s.games.battlestation.items.filter((i) => i.id === 'qubit');
+    for (const q of qubits) expect(st.cooled.get(q.uid)).toBeCloseTo(ln2 * ln2);
+    expect(st.compute).toBeCloseTo(4 * partDef('qubit').power * ln2 * ln2);
+  });
+
+  it('opens with tier 3: the Lattice and the bench past 16×16', () => {
+    const s = game();
+    s.currencies.bits = D('1e300');
+    s.games.battlestation.bench = 26;
+    expect(benchMaxed(s)).toBe(true);
+    expect(canBuy(s, partDef('quantum'))).toBe(false);
+    s.tiers.battlestation = 3;
+    expect(benchMaxed(s)).toBe(false);
+    expect(buyBench(s)).toBe(true);
+    expect(workbenchSize(WORKBENCH_MAX_LEVEL)).toEqual({ w: 20, h: 20 });
+    expect(canBuy(s, partDef('quantum'))).toBe(true);
+  });
+
+  it('a saved rig that no longer fits goes back to the bin, and Benel says so', () => {
+    const s = lattice();
+    const q = give(s, 'qubit');
+    expect(placeItem(s, q, BAYS[0][0], BAYS[0][1], 0)).toBe(true);
+    // An old save: a Qubit sitting where no socket is any more, overlapping the board.
+    s.games.battlestation.items.push({ uid: 99, id: 'qubit', paid: D(0), placed: true, x: 6, y: 6, rot: 0 });
+    expect(repairRig(s)).toBe(1);
+    expect(s.games.battlestation.items.find((i) => i.uid === 99)!.placed).toBe(false);
+    expect(s.games.battlestation.items.find((i) => i.uid === q)!.placed).toBe(true);
+    expect(s.games.battlestation.notice).toMatch(/bin/);
+    // A board that no longer fits the bench takes everything off it.
+    s.games.battlestation.bench = 20;
+    expect(repairRig(s)).toBe(2);
+    expect(s.games.battlestation.items.every((i) => !i.placed)).toBe(true);
+    // Placing a part clears the message.
+    s.games.battlestation.bench = WORKBENCH_MAX_LEVEL;
+    placeItem(s, 1, 2, 2, 0);
+    expect(s.games.battlestation.notice).toBe('');
   });
 });

@@ -25,6 +25,8 @@ export interface BattleState {
   seen: string[];
   /** WiFi Surge: Bits ×2 for a while. */
   surge: Boost;
+  /** Something Benel wants to tell you (e.g. a redesigned part went back to the bin). */
+  notice: string;
 }
 
 export function newBattle(): BattleState {
@@ -39,6 +41,7 @@ export function newBattle(): BattleState {
     upg: { overclock: 0, rgb: 0, paste: 0 },
     seen: ['breadboard', 'potato'],
     surge: newBoost(),
+    notice: '',
   };
 }
 

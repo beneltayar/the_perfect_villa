@@ -149,10 +149,10 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Somewhere for friends to crash after the party. Daniella drew up the house rules.',
     cost: { villa: 3e114, sakura: 3e82, chips: 1.5e81, bits: 1.5e84, followers: 1e98, inspiration: 4e99, cabbage: 1e103, puffs: 4e103, miles: 3e104, vibes: 5e85, fees: 5e80 },
     mult: 20,
-    unlockTiers: { law: 2 },
+    unlockTiers: { law: 2, battlestation: 3 },
     offlineEff: 0.1,
     offlineCapSec: 8 * 3600,
-    unlockText: 'Law Firm: Big Law',
+    unlockText: 'Law Firm: Big Law · Battlestation: Quantum Computing',
   },
 ];
 

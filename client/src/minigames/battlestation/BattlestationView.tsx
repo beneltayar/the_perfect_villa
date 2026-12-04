@@ -162,6 +162,7 @@ const BENEL_SAYS = [
 
 /** What Benel says from his desk: warnings first, otherwise small talk that changes every few seconds. */
 function benelSays(s: GameState): string {
+  if (s.games.battlestation.notice) return s.games.battlestation.notice;
   if (!placed(s).some((i) => partDef(i.id).kind === 'board')) return 'No motherboard, no party. Put one on the bench!';
   if (ui.bsHold) return 'Careful, that part is static-sensitive!';
   return BENEL_SAYS[Math.floor(Date.now() / 9000) % BENEL_SAYS.length];

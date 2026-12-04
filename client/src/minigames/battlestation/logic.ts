@@ -11,6 +11,7 @@ import {
   PARTS,
   WORKBENCH,
   WORKBENCH_MAX_LEVEL,
+  WORKBENCH_XL,
   partDef,
   workbenchSize,
   type BsUpgId,
@@ -174,8 +175,40 @@ export function placeItem(s: GameState, uid: number, x: number, y: number, rot: 
   if (!it || it.placed) return false;
   if (!checkFit(s, it.id, x, y, rot).ok) return false;
   Object.assign(it, { placed: true, x, y, rot: ((rot % 4) + 4) % 4 });
+  bs(s).notice = '';
   return true;
 }
+
+/**
+ * When an update reshapes a part, a saved rig can hold parts that no longer fit (a board too big
+ * for its spot, a plug that lost its socket). Nothing is lost: those parts go back to the bin and
+ * Benel says so. Returns how many parts were unplugged.
+ */
+export function repairRig(s: GameState): number {
+  const board = boardItem(s);
+  let n = 0;
+  if (board) {
+    const { w, h } = benchSize(s);
+    const off = shapeOf(board.id, board.rot).cells.some(([cx, cy]) => board.x + cx < 0 || board.y + cy < 0 || board.x + cx >= w || board.y + cy >= h);
+    if (off) {
+      n = placed(s).length;
+      unplug(s, board.uid);
+    }
+  }
+  // Take every part off, then put each back in its saved spot, in order: the first of two
+  // overlapping parts keeps its place.
+  const parts = placed(s).filter((it) => partDef(it.id).kind !== 'board');
+  for (const it of parts) it.placed = false;
+  for (const it of parts) {
+    if (checkFit(s, it.id, it.x, it.y, it.rot).ok) it.placed = true;
+    else n++;
+  }
+  if (n) bs(s).notice = `I redesigned some parts, so ${n === 1 ? 'one part' : `${n} parts`} went back to your bin. Plug ${n === 1 ? 'it' : 'them'} back in!`;
+  return n;
+}
+
+/** Saves already checked for parts that no longer fit (once per loaded save). */
+const repaired = new WeakSet<GameState>();
 
 /** Take a part off the workbench into the bin. Unplugging the board unplugs everything. */
 export function unplug(s: GameState, uid: number): void {
@@ -290,8 +323,12 @@ export const wifiSurge = (s: GameState): boolean => fireBoost(bs(s).surge);
 // ---------- upgrades ----------
 
 export const benchCost = (s: GameState, level = bs(s).bench): Decimal =>
-  units(WORKBENCH.base * Math.exp(WORKBENCH.a * level + WORKBENCH.b * level * level));
-export const benchMaxed = (s: GameState): boolean => bs(s).bench >= WORKBENCH_MAX_LEVEL;
+  level >= WORKBENCH_XL.from
+    ? units(WORKBENCH_XL.base * WORKBENCH_XL.growth ** (level - WORKBENCH_XL.from))
+    : units(WORKBENCH.base * Math.exp(WORKBENCH.a * level + WORKBENCH.b * level * level));
+/** The biggest bench for now: 16×16 until tier 3 (Quantum Computing) opens the last levels. */
+export const benchCap = (s: GameState): number => (tierOf(s) >= 3 ? WORKBENCH_MAX_LEVEL : WORKBENCH_XL.from);
+export const benchMaxed = (s: GameState): boolean => bs(s).bench >= benchCap(s);
 
 export function buyBench(s: GameState): boolean {
   if (benchMaxed(s) || !spend(s, 'bits', benchCost(s))) return false;
@@ -315,6 +352,10 @@ export function buyUpgrade(s: GameState, id: BsUpgId): boolean {
 // ---------- tick ----------
 
 function tick(s: GameState, ctx: TickCtx, dt: number): void {
+  if (!repaired.has(s)) {
+    repaired.add(s);
+    repairRig(s);
+  }
   const income = bitsRate(s).mul(dt);
   if (income.gt(0)) ctx.earn('bits', income);
   tickBoost(bs(s).surge, dt);
