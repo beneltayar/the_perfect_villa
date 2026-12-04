@@ -38,6 +38,7 @@ import {
   unseat,
   upgradeCost,
 } from './logic';
+import { IritSvg } from './IritSvg';
 
 const COLOR = CURRENCIES.followers.color;
 
@@ -151,6 +152,41 @@ function BuyAmtToggle() {
   );
 }
 
+const IRIT_SAYS = [
+  'Ring light on, good side out.',
+  "If you didn't post it, did it even happen?",
+  'Collabs are just friendships with analytics.',
+  'Engagement is up, my coffee is down.',
+  'New follower! Hi, mom.',
+  'Swipe up for my morning routine.',
+];
+
+/** What Irit says in the studio: live and the lineup first, otherwise small talk that changes every few seconds. */
+function iritSays(s: ReturnType<typeof useGame>): string {
+  const f = s.games.influencer;
+  if (isLive(s)) return "Hi besties, we're LIVE! Smash that like!";
+  if (f.seats.length < seatCount(s)) return 'An empty seat is a wasted post. Fill it!';
+  if (bestLineup(s).some((id) => !f.seats.includes(id))) return `${NICHES[f.trend.niche].icon} ${NICHES[f.trend.niche].name} is trending. Reshuffle the lineup!`;
+  return IRIT_SAYS[Math.floor(Date.now() / 9000) % IRIT_SAYS.length];
+}
+
+function IritStudio() {
+  const s = useGame();
+  const live = isLive(s);
+  return (
+    <div class={'irit-studio' + (live ? ' live' : '')}>
+      <span class="ring-light" />
+      <IritSvg body cls="studio-irit" />
+      {live && <span class="live-badge">🔴 LIVE</span>}
+      <span class="studio-phone">🤳</span>
+      <div class="irit-bubble">
+        <b>Irit</b>
+        <span>{iritSays(s)}</span>
+      </div>
+    </div>
+  );
+}
+
 function StudioTab() {
   const s = useGame();
   const f = s.games.influencer;
@@ -159,6 +195,7 @@ function StudioTab() {
   const pick = ui.inflPick;
   return (
     <>
+      <IritStudio />
       <div class="row between">
         <span class="muted small">
           {f.seats.length}/{seatCount(s)} seats. Only seated celebs post.
@@ -388,7 +425,7 @@ function IritTab() {
     <>
       <div class="card irit">
         <div class="card-head">
-          <span class="big-icon">💁‍♀️</span>
+          <IritSvg cls="big-face" />
           <div class="grow">
             <div class="card-title">Irit</div>
             <div class="muted small">Knows everyone. Has a ring light for every occasion.</div>
