@@ -22,24 +22,24 @@ export function SkuchiSvg({ dealer = false, cls = '' }: { dealer?: boolean; cls?
           <circle cx="30" cy="75" r="0.9" fill="#d4af37" />
         </>
       )}
-      <ellipse cx="11.2" cy="31" rx="4.2" ry="6.4" fill={SKIN} stroke={OUT} stroke-width="1.2" />
-      <ellipse cx="48.8" cy="31" rx="4.2" ry="6.4" fill={SKIN} stroke={OUT} stroke-width="1.2" />
-      <path d="M10.5,28 q1.6,2.5 0.6,5.5 M49.5,28 q-1.6,2.5 -0.6,5.5" stroke="#d49a84" stroke-width="1" fill="none" stroke-linecap="round" />
-      <ellipse cx="30" cy="30.5" rx="18.6" ry="22" fill={SKIN} stroke={OUT} stroke-width="1.3" />
+      <ellipse cx="12.9" cy="31" rx="3.9" ry="6.2" fill={SKIN} stroke={OUT} stroke-width="1.2" />
+      <ellipse cx="47.1" cy="31" rx="3.9" ry="6.2" fill={SKIN} stroke={OUT} stroke-width="1.2" />
+      <path d="M12.3,28 q1.5,2.5 0.6,5.4 M47.7,28 q-1.5,2.5 -0.6,5.4" stroke="#d49a84" stroke-width="1" fill="none" stroke-linecap="round" />
+      <path d="M30,8.5 C40.5,8.5 46.3,16.5 46.3,28 C46.3,41.5 39,52.5 30,52.5 C21,52.5 13.7,41.5 13.7,28 C13.7,16.5 19.5,8.5 30,8.5 Z" fill={SKIN} stroke={OUT} stroke-width="1.3" />
       {/* faded sides */}
-      <path d="M12.4,22 C12,26 12.3,29 12.9,31.5 C13.6,28 14,24 15,20 Z M47.6,22 C48,26 47.7,29 47.1,31.5 C46.4,28 46,24 45,20 Z" fill={HAIR} opacity="0.35" />
+      <path d="M14,22 C13.6,26 13.9,29 14.5,31.5 C15.2,28 15.6,24 16.6,20 Z M46,22 C46.4,26 46.1,29 45.5,31.5 C44.8,28 44.4,24 43.4,20 Z" fill={HAIR} opacity="0.35" />
       {/* the crop on top, parted on his right and swept across */}
       <path
-        d="M12.6,24 C11,13.5 18,4.5 30,4.2 C42,4 49,11.5 47.4,24 C46.6,19.5 45,16.5 42.5,14.6 C38,12.2 33,11.8 28,12.2 C22,12.8 17.5,15.2 15,18.2 C13.8,20 13,22 12.6,24 Z"
+        d="M14.7,24 C13.3,13.5 19.4,4.5 30,4.2 C40.6,4 46.7,11.5 45.3,24 C44.6,19.5 43.2,16.5 41,14.6 C37,12.2 32.6,11.8 28.2,12.2 C23,12.8 19,15.2 16.8,18.2 C15.7,20 15,22 14.7,24 Z"
         fill={HAIR}
         stroke={OUT}
         stroke-width="1"
       />
-      <path d="M22,6.4 C28,1.6 39,2 44.5,8.4 C38.5,5.6 30,4.6 22,6.4 Z" fill={HAIR} stroke={OUT} stroke-width="1" stroke-linejoin="round" />
-      <path d="M19.5,8.5 C18.8,10.8 18.3,12.8 17.8,15" stroke="#3b2618" stroke-width="1" fill="none" stroke-linecap="round" />
-      <path d="M21.5,8.2 C28,5.8 37,6.6 43.5,11.6 M24,11.4 C30,9 37,9.6 42,13" stroke="#7a5236" stroke-width="1.1" fill="none" stroke-linecap="round" />
-      <path d="M17.5,23.6 q4.5,-2.4 9,-0.6 M33.5,23 q4.5,-1.8 9,0.6" stroke={HAIR} stroke-width="2.2" stroke-linecap="round" fill="none" />
-      {/* blue, smiling eyes */}
+      <path d="M23,6.4 C28.5,1.6 38,2 43,8.4 C37.5,5.6 30.5,4.6 23,6.4 Z" fill={HAIR} stroke={OUT} stroke-width="1" stroke-linejoin="round" />
+      <path d="M20.2,8.5 C19.5,10.8 19,12.8 18.6,15" stroke="#3b2618" stroke-width="1" fill="none" stroke-linecap="round" />
+      <path d="M22,8.2 C28,5.8 36,6.6 42,11.6 M24.5,11.4 C30,9 36,9.6 40.5,13" stroke="#7a5236" stroke-width="1.1" fill="none" stroke-linecap="round" />
+      <path d="M18.5,23.6 q4.3,-2.3 8.4,-0.6 M33.1,23 q4.3,-1.8 8.4,0.6" stroke={HAIR} stroke-width="2.2" stroke-linecap="round" fill="none" />
+      {/* blue eyes */}
       <ellipse cx="22" cy="28.6" rx="2.7" ry="1.8" fill="#fff" />
       <ellipse cx="38" cy="28.6" rx="2.7" ry="1.8" fill="#fff" />
       <circle cx="22.3" cy="28.6" r="1.5" fill="#4f86c6" />
@@ -49,18 +49,17 @@ export function SkuchiSvg({ dealer = false, cls = '' }: { dealer?: boolean; cls?
       <circle cx="22.9" cy="28" r="0.45" fill="#fff" />
       <circle cx="38.9" cy="28" r="0.45" fill="#fff" />
       <path d="M19.2,28.2 q2.8,-2.2 5.6,0 M35.2,28.2 q2.8,-2.2 5.6,0" stroke={OUT} stroke-width="1" fill="none" stroke-linecap="round" />
-      <path d="M19.6,31 q2.4,1.3 4.8,0 M35.6,31 q2.4,1.3 4.8,0" stroke="#d49a84" stroke-width="0.8" fill="none" stroke-linecap="round" />
-      <ellipse cx="17" cy="34.5" rx="2.8" ry="1.5" fill="#ec9d88" opacity="0.4" />
-      <ellipse cx="43" cy="34.5" rx="2.8" ry="1.5" fill="#ec9d88" opacity="0.4" />
+      <ellipse cx="18.8" cy="34.5" rx="2.3" ry="1.3" fill="#ec9d88" opacity="0.3" />
+      <ellipse cx="41.2" cy="34.5" rx="2.3" ry="1.3" fill="#ec9d88" opacity="0.3" />
       <path d="M29.4,28.5 q-1.3,5.6 0.2,7 q1.4,0.8 2.8,-0.3" stroke="#d39a82" stroke-width="1.3" fill="none" stroke-linecap="round" />
       {/* a trimmed beard, light on the cheeks and fuller on the chin */}
       <path
-        d="M12.8,32.5 C13.5,45 20,53 30,53 C40,53 46.5,45 47.2,32.5 C45.5,38.5 43,42.5 40,44 C36.5,45.5 34,44.6 30,44.6 C26,44.6 23.5,45.5 20,44 C17,42.5 14.5,38.5 12.8,32.5 Z"
+        d="M13.9,32.5 C14.8,44 21.5,52.5 30,52.5 C38.5,52.5 45.2,44 46.1,32.5 C44.4,38.5 42,42.5 39,44 C35.8,45.5 33.5,44.6 30,44.6 C26.5,44.6 24.2,45.5 21,44 C18,42.5 15.6,38.5 13.9,32.5 Z"
         fill={BEARD}
         opacity="0.7"
       />
-      <path d="M12.8,32.5 C13.5,45 20,53 30,53 C40,53 46.5,45 47.2,32.5" stroke={OUT} stroke-width="0.6" fill="none" opacity="0.5" />
-      <path d="M23,45.5 C24,51 27,53.6 30,53.6 C33,53.6 36,51 37,45.5 C34.5,47 32,47.6 30,47.6 C28,47.6 25.5,47 23,45.5 Z" fill="#6b4226" />
+      <path d="M13.9,32.5 C14.8,44 21.5,52.5 30,52.5 C38.5,52.5 45.2,44 46.1,32.5" stroke={OUT} stroke-width="0.6" fill="none" opacity="0.5" />
+      <path d="M23.5,45.5 C24.5,50.5 27.2,53.1 30,53.1 C32.8,53.1 35.5,50.5 36.5,45.5 C34.2,47 32,47.6 30,47.6 C28,47.6 25.8,47 23.5,45.5 Z" fill="#6b4226" />
       <path d="M22.6,38.6 C25.5,36.6 28,36.8 30,37.6 C32,36.8 34.5,36.6 37.4,38.6 C34.5,39.3 32,39 30,38.8 C28,39 25.5,39.3 22.6,38.6 Z" fill={BEARD} />
       {/* big grin */}
       <path d="M22.4,39.4 C24.6,46 35.4,46 37.6,39.4 C33,40.5 27,40.5 22.4,39.4 Z" fill="#7a2e2a" stroke="#5c211e" stroke-width="0.6" />
