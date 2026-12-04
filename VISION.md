@@ -70,6 +70,7 @@ Everyone gets the same experience, in the same order:
 | 8 | **Avramoon: Space Agency** | Villa stage 7 |
 | 9 | **Ido: Party Empire** | Villa stage 8 |
 | 10 | **Daniella: Law Firm** | Villa stage 9 |
+| 11 | **Artyum & Nastya: Wild Israel Tours** | Villa stage 10 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -402,7 +403,42 @@ A PC-building puzzle instead of a generator list.
 - **Exports:** the standard lifetime export. From the tenth game on, each game takes outside
   boosts from its 8 strongest sources only (§8), so adding games never runs away.
 
-### 5.11 Future slots (6)
+### 5.11 Artyum & Nastya: Wild Israel Tours (nature trips) · **Trail Marks** · sand · *unlocks 11th*
+
+- **Core loop:** the married couple run nature trips around Israel. Every destination has a
+  jeep: tap tourists aboard (six seats), send it off, and the 20-second trip pays a fare when
+  it gets back. Artyum and Nastya ride along in one jeep (tap a pin on the map, or *Ride
+  along*), and its trip shows in the **viewfinder**: animals peek out from behind rocks, waves
+  and bushes for about a second. Tap one to photograph it: every photo adds +20% to that trip's
+  tips (about ×3.5 for a trip where you catch everything).
+- **Rare sightings:** the hoopoe (Israel's national bird) can turn up anywhere and counts as
+  three photos; the Arabian leopard, at Ein Gedi only, counts as ten.
+- **Field Guide:** the first photo of each species (31 of them) adds +5% to every fare.
+- **Installing a destination:** buying one doesn't open it. The couple scout it first: in the
+  viewfinder, photograph its signature animal three times in 25 seconds (the first crane at the
+  Hula, the first ibex at Ein Gedi).
+- **Destinations:** Mikhmoret Turtle Beach, Hula Valley, Mount Carmel, Ein Gedi, Ramon Crater;
+  then (tier 2) Gamla, Mount Hermon, Hai-Bar Yotvata, Eilat Coral Reef and the Arava Night
+  Safari, where you look for glowing eyes in the dark. Each pays ×4 the last. **Bigger Bus** per
+  destination is the endless sink (milestone doublings).
+- **Upgrades (gentle):** vehicles (minivan → 4×4 → safari truck → desert rover → hot-air balloon
+  → helicopter, ×1.5 each), Hummus Stop and Artyum's Stories (+25% per level), Nastya's
+  Telephoto Lens (animals stay longer), Hiking Boots (shorter trips), Sunset Spots (longer
+  Golden Hour); tier 2 adds Desert Lodges (×1.5 per level) and the Pro Camera (stronger
+  Golden Hour).
+- **Automation (Staff):** a Booking Desk fills the jeeps, Local Guides send them off, Trail
+  Cameras photograph 35% of the animals (Night-Vision Cameras raise it to 75%), including the
+  ones you miss on the couple's trip. With all three the agency runs offline; your own photos
+  still beat the cameras.
+- **Temporary boost:** **Golden Hour**: the light turns perfect, trips pay ×2 and animals come
+  out more often for 30 seconds, then a 2½-minute cooldown.
+- **Tiers:** 1. *Day Trips* (villa stage 10). 2. *Desert Expeditions* (villa stage 11, Dig the
+  Nature Pond).
+- **Global upgrades:** Souvenir Shop (Villa Coins), Night Safari Permit (offline efficiency),
+  Camping Gear (offline time).
+- **Exports:** the standard lifetime export.
+
+### 5.12 Future slots (5)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the

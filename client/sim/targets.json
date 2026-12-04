@@ -10,6 +10,7 @@
     "terrace": { "active": 37189, "semi": 56310 },
     "pool": { "active": 45833, "semi": 70980 },
     "lights": { "active": 57779, "semi": 89910 },
-    "guesthouse": { "active": 75434, "semi": 113190 }
+    "guesthouse": { "active": 75434, "semi": 113190 },
+    "pond": { "active": 97210, "semi": 143550 }
   }
 }

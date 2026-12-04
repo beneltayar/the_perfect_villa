@@ -3870,3 +3870,361 @@ main {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------- Wild Israel Tours */
+.travel .viewfinder-card {
+  padding: 8px;
+}
+.travel .scene {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 3px solid #1f1a17;
+  background: linear-gradient(#8ecae6 0 45%, #219ebc 45% 58%, #f4d58d 58%);
+  touch-action: manipulation;
+  user-select: none;
+}
+.travel .scene::before {
+  /* the viewfinder's corner marks */
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff9 0 0) left top / 14px 2px no-repeat,
+    linear-gradient(#fff9 0 0) left top / 2px 14px no-repeat,
+    linear-gradient(#fff9 0 0) right top / 14px 2px no-repeat,
+    linear-gradient(#fff9 0 0) right top / 2px 14px no-repeat,
+    linear-gradient(#fff9 0 0) left bottom / 14px 2px no-repeat,
+    linear-gradient(#fff9 0 0) left bottom / 2px 14px no-repeat,
+    linear-gradient(#fff9 0 0) right bottom / 14px 2px no-repeat,
+    linear-gradient(#fff9 0 0) right bottom / 2px 14px no-repeat;
+}
+.travel .scene-marsh {
+  background: linear-gradient(#a8dadc 0 45%, #74a57f 45% 60%, #6a994e 60%);
+}
+.travel .scene-forest {
+  background: linear-gradient(#b7e4c7 0 40%, #40916c 40%, #2d6a4f);
+}
+.travel .scene-cliffs {
+  background: linear-gradient(#ffd6a5 0 30%, #c08552 30% 70%, #8c5a3c 70%);
+}
+.travel .scene-crater {
+  background: linear-gradient(#ffcf99 0 40%, #d08c4a 40% 62%, #b5651d 62%);
+}
+.travel .scene-golan {
+  background: linear-gradient(#cde7f0 0 42%, #b8a45c 42%, #9c8c4c);
+}
+.travel .scene-snow {
+  background: linear-gradient(#dbe9f6 0 42%, #f8fafc 42%);
+}
+.travel .scene-desert {
+  background: linear-gradient(#ffe8b0 0 42%, #e7b36a 42%, #e0a458);
+}
+.travel .scene-reef {
+  background: linear-gradient(#90e0ef, #48cae4 40%, #0077b6);
+}
+.travel .scene-night {
+  background: linear-gradient(#0b1026 0 45%, #1b2440 45%, #121a30);
+}
+.travel .scene.golden::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(#ff9f1c55, #ffbf6955 50%, #f9844a44);
+  mix-blend-mode: multiply;
+  animation: golden-shimmer 2.4s ease-in-out infinite alternate;
+}
+@keyframes golden-shimmer {
+  to {
+    opacity: 0.6;
+  }
+}
+.travel .scene.scouting {
+  border-color: #fde047;
+}
+.travel .scene-sun {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-size: 1.3rem;
+}
+.travel .spot {
+  position: absolute;
+  width: 56px;
+  height: 64px;
+  transform: translateX(-50%);
+}
+.travel .spot .cover {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  transform: translateX(-50%);
+  font-size: 1.7rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.travel .spot .animal {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 1;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 2.5rem;
+  line-height: 56px;
+  cursor: pointer;
+  animation: peek 0.22s ease-out both;
+  filter: drop-shadow(0 2px 2px #0006);
+}
+.travel .spot .animal.snapped {
+  animation: bolt 0.5s ease-in forwards;
+}
+.travel .spot .animal.hoopoe {
+  filter: sepia(1) saturate(4) hue-rotate(-15deg) drop-shadow(0 0 6px #fbbf24);
+}
+.travel .spot .animal.legend {
+  filter: drop-shadow(0 0 10px #fde047);
+}
+.travel .spot .eyes {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: #fde047;
+  text-shadow: 0 0 6px #fde047;
+}
+@keyframes peek {
+  from {
+    transform: translateY(70%) scale(0.8);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes bolt {
+  0% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: translateY(80%) scale(0.8);
+    opacity: 0;
+  }
+}
+.travel .scene-idle {
+  position: absolute;
+  inset: auto 0 40% 0;
+  z-index: 3;
+  text-align: center;
+  font-weight: 700;
+  color: #1f1a17;
+  text-shadow: 0 1px 0 #fff8;
+}
+.travel .scene-night .scene-idle {
+  color: #e2e8f0;
+  text-shadow: none;
+}
+.travel .snap-flash {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 92%;
+  padding: 4px 10px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: #fffdf5;
+  color: #1f1a17;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: snap-pop 0.3s ease-out;
+}
+.travel .snap-flash .small {
+  white-space: normal;
+}
+@keyframes snap-pop {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    box-shadow: 0 0 0 200px #fff8;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 0 0 #fff0;
+  }
+}
+.travel .view-status {
+  padding: 6px 2px 0;
+}
+.golden-card {
+  --boost: #ea580c;
+}
+.golden-card.live .boost-art {
+  animation: clink 1.4s ease-in-out infinite;
+}
+.travel .map-card {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.travel .israel-map {
+  flex: none;
+  width: 104px;
+  height: auto;
+}
+.travel .israel-map .land {
+  fill: #d9b77e;
+  stroke: #7c5a2e;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.travel .israel-map .lake {
+  fill: #48cae4;
+  stroke: #1d7a99;
+  stroke-width: 0.6;
+}
+.travel .pin {
+  cursor: pointer;
+}
+.travel .pin circle {
+  fill: #fffdf5;
+  stroke: #1f1a17;
+  stroke-width: 1;
+}
+.travel .pin text {
+  font-size: 7px;
+  pointer-events: none;
+}
+.travel .pin-locked {
+  cursor: default;
+}
+.travel .pin-locked circle {
+  fill: #a39cb8;
+  r: 2.5;
+}
+.travel .pin-locked text {
+  display: none;
+}
+.travel .pin-unscouted circle {
+  fill: #fde047;
+  stroke-dasharray: 2 1.5;
+}
+.travel .pin-ride circle {
+  fill: var(--accent);
+  stroke-width: 1.6;
+}
+.travel .map-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.travel .jeep.riding {
+  border-color: var(--accent);
+}
+.travel .ride-chip {
+  white-space: nowrap;
+}
+.travel .small-btn {
+  flex: none;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+.travel .jeep-stage {
+  margin: 6px 0;
+  border-radius: 10px;
+}
+.travel .seats {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 1.4rem;
+}
+.travel .tour-seat {
+  opacity: 0.45;
+}
+.travel .tour-seat.taken {
+  opacity: 1;
+  animation: peek 0.18s ease-out;
+}
+.travel .hop-btn {
+  min-height: 46px;
+}
+.travel .auto-line {
+  text-align: center;
+  padding: 8px;
+}
+.travel .road {
+  position: relative;
+  height: 26px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, #6b5a45 0 14px, #7a6850 14px 28px);
+}
+.travel .road .vehicle {
+  position: absolute;
+  top: 0;
+  font-size: 1.3rem;
+  transform: scaleX(-1);
+  transition: left 0.1s linear;
+}
+.travel .trip-back {
+  text-align: center;
+  padding: 6px;
+}
+.travel .back-big {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+.travel .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px;
+}
+.travel .guide-entry {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  opacity: 0.6;
+}
+.travel .guide-entry.seen {
+  opacity: 1;
+}
+.travel .guide-icon {
+  font-size: 1.6rem;
+}
+.travel .tiny {
+  font-size: 0.75rem;
+}
+.couple-svg.big-face {
+  width: 72px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel .spot .animal,
+  .travel .spot .animal.snapped,
+  .travel .tour-seat.taken,
+  .travel .snap-flash,
+  .travel .scene.golden::after,
+  .golden-card.live .boost-art {
+    animation: none;
+  }
+  .travel .road .vehicle {
+    transition: none;
+  }
+}

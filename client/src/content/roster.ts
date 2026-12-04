@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party' | 'law';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes' | 'fees';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party' | 'law' | 'travel';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes' | 'fees' | 'marks';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -20,6 +20,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   miles: { id: 'miles', name: 'Moon Miles', color: '#2dd4bf', icon: '🌙' },
   vibes: { id: 'vibes', name: 'Vibes', color: '#e879f9', icon: '🪩' },
   fees: { id: 'fees', name: 'Fees', color: '#93c5fd', icon: '⚖️' },
+  marks: { id: 'marks', name: 'Trail Marks', color: '#d9a25f', icon: '🥾' },
 };
 
 export interface MinigameMeta {
@@ -123,6 +124,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'fees',
     icon: '⚖️',
     tagline: 'Objection! (Sustained.)',
+    playable: true,
+  },
+  {
+    id: 'travel',
+    friend: 'Artyum & Nastya',
+    name: 'Wild Israel Tours',
+    currency: 'marks',
+    icon: '🐐',
+    tagline: 'Ibex on the left, ibex on the right.',
     playable: true,
   },
 ];
