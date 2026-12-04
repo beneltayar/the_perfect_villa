@@ -3087,6 +3087,18 @@ main {
   gap: 8px;
   animation: slidein 0.25s ease-out;
 }
+.space .avramoon-svg {
+  display: block;
+  flex: none;
+}
+.space .says-avramoon {
+  width: 30px;
+}
+.space .control-avramoon {
+  width: 60px;
+  align-self: flex-end;
+  margin-bottom: -12px;
+}
 .space .hangar-hero {
   display: flex;
   align-items: center;

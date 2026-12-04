@@ -63,6 +63,7 @@ import {
   upgradeCost,
   upgradeShown,
 } from './logic';
+import { AvramoonSvg } from './AvramoonSvg';
 import {
   chuteSound,
   countdownBeep,
@@ -356,7 +357,7 @@ function LaunchTab() {
       <OrbitStrip />
       {say && (
         <div key={say} class="card avramoon-says">
-          <span class="big-icon">👨‍🚀</span> <i>“{say}”</i>
+          <AvramoonSvg cls="says-avramoon" /> <i>“{say}”</i>
         </div>
       )}
       <FuelCard />
@@ -629,7 +630,7 @@ function ControlTab() {
     <>
       <div class="card">
         <div class="card-head">
-          <span class="big-icon">👨‍🚀</span>
+          <AvramoonSvg body cls="control-avramoon" />
           <div class="grow">
             <div class="card-title">Avramoon</div>
             <div class="muted small">
