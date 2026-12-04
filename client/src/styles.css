@@ -97,11 +97,86 @@ main {
   top: 0;
   z-index: 10;
   display: flex;
+  align-items: flex-start;
   gap: 6px;
   padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
   background: linear-gradient(var(--bg) 75%, transparent);
+}
+.topbar-pills {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/* music button and its little panel */
+.music {
+  position: relative;
+  flex-shrink: 0;
+}
+.music-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.music-btn.off {
+  opacity: 0.6;
+}
+.music-panel {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: 220px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.music-now {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.music-now b {
+  color: var(--text);
+  font-weight: 600;
+}
+.music-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.music-row input[type='range'] {
+  flex: 1;
+  accent-color: #ff7eb6;
+}
+.music-toggle {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+.music-toggle.on {
+  background: #ff7eb6;
+  border-color: #ff7eb6;
+  color: #1a1724;
+  font-weight: 700;
 }
 .pill {
   display: flex;

@@ -22,6 +22,11 @@ export function setSound(on: boolean): void {
 /** Create or wake the audio context. Call from a tap so mobile browsers allow it. */
 export function wakeAudio(): AudioContext | null {
   if (!soundOn()) return null;
+  return audioContext();
+}
+
+/** The one audio context shared by sound effects and music, created and woken on demand. */
+export function audioContext(): AudioContext | null {
   try {
     if (!ctx) {
       const C = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
