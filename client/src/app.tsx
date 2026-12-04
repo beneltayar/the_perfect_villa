@@ -7,6 +7,7 @@ import { GalleryView } from './minigames/gallery/GalleryView';
 import { FarmView } from './minigames/farm/FarmView';
 import { ShishaView } from './minigames/shisha/ShishaView';
 import { SpaceView } from './minigames/space/SpaceView';
+import { PartyView } from './minigames/party/PartyView';
 import { ComingSoonView } from './ui/ComingSoonView';
 import { FriendsView } from './ui/FriendsView';
 import { HubView } from './ui/HubView';
@@ -30,6 +31,7 @@ function CurrentView() {
   if (v === 'farm' && s.unlocked.includes('farm')) return <FarmView />;
   if (v === 'shisha' && s.unlocked.includes('shisha')) return <ShishaView />;
   if (v === 'space' && s.unlocked.includes('space')) return <SpaceView />;
+  if (v === 'party' && s.unlocked.includes('party')) return <PartyView />;
   return <ComingSoonView id={v as MinigameId} />;
 }
 

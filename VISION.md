@@ -68,6 +68,7 @@ Everyone gets the same experience, in the same order:
 | 6 | **Eli: Cabbage Farm** | Villa stage 5 |
 | 7 | **Schneider: Shisha Bar** | Villa stage 6 |
 | 8 | **Avramoon: Space Agency** | Villa stage 7 |
+| 9 | **Ido: Party Empire** | Villa stage 8 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -304,7 +305,39 @@ A PC-building puzzle instead of a generator list.
   Spare Fuel Tanks (offline time). No "all income" global.
 - **Exports:** the standard lifetime export.
 
-### 5.9 Future slots (8)
+### 5.9 Ido: Party Empire (party pipeline) · **Vibes** · magenta · *unlocks 9th*
+
+- **Core loop:** Ido is the group's organizer and an ex-DJ. Each hall runs a party
+  pipeline: **book** it, then **sell the tickets**, **stock the bar** and **set it up**
+  (in any order). The party starts by itself, pays Vibes for 15 seconds while the crowd
+  dances, then the hall needs a 4-second clean-up. By hand: one tap books, four sell a
+  full house, one stocks the bar, three set up.
+- **Halls:** the living room, a rooftop, a basement club, a beach bar and a warehouse
+  rave, then (tier 2) a yacht, a castle, the villa pool, a stadium festival and
+  Avramoon's Moon Base. Each holds twice the guests at twice the ticket price (×4 a
+  party). **Expand** a hall for more guests (the main lever and the endless sink:
+  guests × level, doubling at milestones).
+- **Upgrades (Ido):** the bar menu (beer → wine → cocktails → champagne → signature
+  shots → liquid gold, each ×1.5), Better Lighting and Sound System (+25% per level),
+  Elite Society (tier 2, ticket prices ×1.5 per level). Kept deliberately gentle: the
+  boosts from the other games already grow fast at this point, so each buy is a step,
+  not a leap.
+- **Temporary boost:** Ido drops a DJ set: every party ×2 for 30 seconds, then he needs
+  a 2.5-minute break. Pro Turntables make sets longer, Hit Playlist (tier 2) stronger.
+- **Automation (the Crew):** a Booking Agent, a Bar Supplier, a Promoter (sells a full
+  house in 12s) and a Setup Crew (10s). Each takes one step off your hands in every
+  hall; with all four, parties run while you're away. Social Media Blast and Decor Kits
+  speed the promoter and setup crew up. Tapping always beats them.
+- **Tiers:**
+  1. *House Parties* (villa stage 8): five halls, four bar menus, the crew.
+  2. *Nightlife Mogul* (villa stage 9): five more halls, two more bar menus, Elite
+     Society, Hit Playlist.
+  3. Later ideas: themed nights, a guest list of the group's friends, festival tours.
+- **Global upgrades:** Afterparty (Villa Coins), All-Nighter (offline efficiency),
+  Coat Check (offline time). No "all income" global.
+- **Exports:** the standard lifetime export.
+
+### 5.10 Future slots (7)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the

@@ -761,6 +761,246 @@ main {
   font-weight: 700;
 }
 
+/* ---------- Ido's Party Empire ---------- */
+.party .dj-booth {
+  position: relative;
+  height: 96px;
+  margin: 6px 0 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: radial-gradient(ellipse at 50% 0%, #3b0a4f, #150a24 70%);
+}
+.party .dj-booth.live {
+  border-color: #e879f9;
+  box-shadow: 0 0 18px #e879f955;
+  animation: dj-pulse 0.5s ease-in-out infinite;
+}
+.party .disco {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  font-size: 1.3rem;
+  transform: translateX(-50%);
+}
+.party .dj-booth.live .disco {
+  animation: disco-spin 1.6s linear infinite;
+}
+.party .beam {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 3px;
+  height: 140px;
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.party .dj-booth.live .beam {
+  opacity: 0.28;
+  animation: beam-sweep 1.8s ease-in-out infinite alternate;
+}
+.party .b1 {
+  background: linear-gradient(#f0abfc, transparent);
+}
+.party .b2 {
+  background: linear-gradient(#67e8f9, transparent);
+  animation-delay: -0.6s !important;
+}
+.party .b3 {
+  background: linear-gradient(#fde047, transparent);
+  animation-delay: -1.2s !important;
+}
+.party .dj-ido {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 58px;
+  align-self: flex-end;
+  margin-bottom: -12px;
+  transform-origin: 50% 100%;
+}
+.party .ido-svg {
+  display: block;
+  flex: none;
+}
+.party .dj-booth.live .dj-ido {
+  animation: dj-bob 0.5s ease-in-out infinite;
+}
+.party .dj-info {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: #f5d0fe;
+  line-height: 1.25;
+}
+.party .dj-btn {
+  position: relative;
+  flex: none;
+  max-width: 44%;
+  min-height: 52px;
+  font-weight: 800;
+}
+.party .dj-btn.on {
+  background: #e879f9;
+  color: #2a0a33;
+}
+.party .hall-stage {
+  min-height: 86px;
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 10px;
+}
+.party .hall-stage .step-book {
+  min-height: 60px;
+  font-size: 1.05rem;
+}
+.party .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.party .step {
+  position: relative;
+  overflow: hidden;
+  min-height: 74px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.party .step:not(:disabled):active {
+  transform: scale(0.96);
+}
+.party .step.done {
+  border-color: #4ade80;
+}
+.party .step.auto {
+  border-style: dashed;
+}
+.party .step-icon {
+  position: relative;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.party .step-label {
+  position: relative;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.party .step-sub {
+  position: relative;
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+.party .step-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+.party .dance-floor {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4c1d95, #831843, #4c1d95);
+  background-size: 200% 100%;
+  animation: floor-glow 3s linear infinite;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.party .hall.dj .dance-floor {
+  animation-duration: 0.8s;
+  box-shadow: 0 0 14px #e879f988;
+}
+.party .crowd {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  font-size: 1.35rem;
+}
+.party .crowd span {
+  display: inline-block;
+  animation: dance 0.5s ease-in-out infinite alternate;
+}
+.party .hall.dj .crowd span {
+  animation-duration: 0.25s;
+}
+.party .party-line {
+  color: #fdf4ff;
+  text-align: center;
+}
+.party .cleanup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 4px;
+}
+@keyframes dance {
+  from {
+    transform: translateY(0) rotate(-6deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+@keyframes disco-spin {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+@keyframes beam-sweep {
+  from {
+    transform: rotate(-55deg);
+  }
+  to {
+    transform: rotate(55deg);
+  }
+}
+@keyframes dj-bob {
+  50% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+@keyframes dj-pulse {
+  50% {
+    box-shadow: 0 0 26px #e879f988;
+  }
+}
+@keyframes floor-glow {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party .dj-booth.live,
+  .party .dj-booth.live .disco,
+  .party .dj-booth.live .beam,
+  .party .dj-booth.live .dj-ido,
+  .party .dance-floor,
+  .party .crowd span {
+    animation: none;
+  }
+}
+
 /* ---------- hub ---------- */
 .villa-card {
   text-align: center;

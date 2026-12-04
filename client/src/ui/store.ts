@@ -16,6 +16,7 @@ export type GalTab = 'wall' | 'sketchbook' | 'amit' | 'global';
 export type FarmTab = 'field' | 'seeds' | 'shed' | 'global';
 export type ShishaTab = 'bar' | 'menu' | 'schneider' | 'global';
 export type SpaceTab = 'launch' | 'hangar' | 'control' | 'global';
+export type PartyTab = 'halls' | 'crew' | 'ido' | 'global';
 
 interface Toast {
   id: number;
@@ -45,6 +46,7 @@ export interface UiState {
   shishaHand: string | null;
   shishaPick: number | null;
   spaceTab: SpaceTab;
+  partyTab: PartyTab;
   offline: OfflineReport | null;
   toasts: Toast[];
   rates: Partial<Record<CurrencyId, number>>;
@@ -56,7 +58,7 @@ export interface UiState {
 }
 
 let state: GameState = newGame();
-export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, farmTab: 'field', farmTool: { kind: 'seed', crop: 'green' }, shishaTab: 'bar', shishaHand: null, shishaPick: null, spaceTab: 'launch', offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
+export const ui: UiState = { view: 'otaku', otakuTab: 'shelves', casinoTab: 'floor', bsTab: 'build', inflTab: 'studio', inflPick: null, galTab: 'wall', galPick: null, galEasel: null, galFresh: null, farmTab: 'field', farmTool: { kind: 'seed', crop: 'green' }, shishaTab: 'bar', shishaHand: null, shishaPick: null, spaceTab: 'launch', partyTab: 'halls', offline: null, toasts: [], rates: {}, recent: ['otaku'], bsHold: null, bsSel: 0 };
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
@@ -88,7 +90,7 @@ export function setUi(patch: Partial<UiState>): void {
   notify();
 }
 
-const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space'];
+const GAME_VIEWS: ViewId[] = ['otaku', 'casino', 'battlestation', 'influencer', 'gallery', 'farm', 'shisha', 'space', 'party'];
 
 /** Navigate; entering a mini game puts it at the front of the quick-switch list. */
 export function go(view: ViewId): void {

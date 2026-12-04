@@ -121,6 +121,13 @@ export const TUTORIAL: TutStep[] = [
     view: 'space',
     done: (s) => s.games.space.flights > 0,
   },
+  {
+    id: 'party-book',
+    text: "Villa stage 8 opened Ido's Party Empire! Book the living room, then sell the tickets, stock the bar and set up (any order). The party starts by itself and pays 🪩 Vibes while it runs.",
+    targets: ['nav-map', 'map-party', 'party-hall-living'],
+    view: 'party',
+    done: (s) => s.games.party.parties > 0 || s.games.party.halls.living?.phase === 'party',
+  },
 ];
 
 /** Dismiss an info step. */

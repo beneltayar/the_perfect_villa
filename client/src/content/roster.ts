@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -18,6 +18,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   cabbage: { id: 'cabbage', name: 'Cabbages', color: '#86d65a', icon: '🥬' },
   puffs: { id: 'puffs', name: 'Puffs', color: '#94a3b8', icon: '💨' },
   miles: { id: 'miles', name: 'Moon Miles', color: '#2dd4bf', icon: '🌙' },
+  vibes: { id: 'vibes', name: 'Vibes', color: '#e879f9', icon: '🪩' },
 };
 
 export interface MinigameMeta {
@@ -103,6 +104,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'miles',
     icon: '🚀',
     tagline: 'One small click for a man.',
+    playable: true,
+  },
+  {
+    id: 'party',
+    friend: 'Ido',
+    name: 'Party Empire',
+    currency: 'vibes',
+    icon: '🪩',
+    tagline: "Everyone's invited. Ido already made the playlist.",
     playable: true,
   },
 ];
