@@ -39,10 +39,10 @@ export const partySim: SimGame = {
       let taps = (ctx.mem.taps ?? 0) + 4 * ctx.dt;
       for (const id of halls) while (taps >= 1 && party.nextStep(s, id)) taps--;
       ctx.mem.taps = Math.min(taps, 4);
-      party.djSet(s);
+      if (ctx.focus) party.djSet(s);
     } else if (ctx.sinceCheck >= 0 && ctx.sinceCheck < ctx.dt) {
       for (const id of halls) for (let k = 0; k < 12 && party.nextStep(s, id); k++);
-      party.djSet(s);
+      if (ctx.focus) party.djSet(s);
     }
   },
   onBuy(s, label, ctx) {

@@ -50,10 +50,10 @@ export const spaceSim: SimGame = {
     if (ctx.bot.active) {
       if (r.phase === 'pad') space.launch(s);
       if (r.phase === 'countdown' || r.phase === 'burn') r.thr = Math.max(r.thr, 0.85);
-      space.deploy(s);
+      if (ctx.focus) space.deploy(s);
     } else {
       if (ctx.sinceCheck >= 0 && ctx.sinceCheck < ctx.dt) space.launch(s);
-      if (ctx.sinceCheck < 3) space.deploy(s);
+      if (ctx.focus && ctx.sinceCheck < 3) space.deploy(s);
     }
   },
   onBuy(s, label, ctx) {

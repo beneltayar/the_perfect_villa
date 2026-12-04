@@ -25,7 +25,7 @@ export const otakuSim: SimGame = {
   checkIn(s, ctx) {
     if (ctx.t === 0) otaku.restock(s, 'manga');
     for (const c of CATS) if (s.games.otaku.shelves[c.id].owned > 0 && s.games.otaku.shelves[c.id].stock <= 0) otaku.restock(s, c.id);
-    if (ctx.bot.active && otaku.canPreorder(s)) otaku.preorder(s);
+    if (ctx.focus && otaku.canPreorder(s)) otaku.preorder(s);
   },
   summary: (s) => `sakura=${fmt(s.lifetime.sakura)}`,
 };

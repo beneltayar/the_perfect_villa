@@ -75,7 +75,7 @@ function tally(s: GameState): Tally {
 // and the costs of the stages built so far. Later stages and newer games can change freely. Bump
 // SIM_VERSION when this runner itself changes how bots play; pass `fresh` to ignore the cache.
 
-const SIM_VERSION = 2;
+const SIM_VERSION = 3;
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const SIM_GAMES_DIR = fileURLToPath(new URL('./games/', import.meta.url));
 const CACHE = fileURLToPath(new URL('./.cache/', import.meta.url));
@@ -180,7 +180,7 @@ function run(bot: Bot, maxSec: number, stopWhenDone: boolean) {
     const data: Checkpoint = { fp: fingerprint(unlocked, s.hubLevel), unlocked, save: serialize(s), t, nextCheck, rngState, mem, firsts: [...firsts], log, samples, stages };
     writeFileSync(cacheFile(bot, s.hubLevel), JSON.stringify(data));
   };
-  const ctxFor = (g: SimGame): SimCtx => ({ bot, t, dt, sinceCheck: t - (nextCheck - bot.checkEvery), mem: (mem[g.id] ??= {}), stamp });
+  const ctxFor = (g: SimGame): SimCtx => ({ bot, t, dt, sinceCheck: t - (nextCheck - bot.checkEvery), focus: g.id === unlockedGames(s).at(-1)?.id, mem: (mem[g.id] ??= {}), stamp });
   const boosts = () => unlockedGames(s).map((g) => `${g.id} ×${fmt(incomeMult(s, g.id))}`).join(', ');
 
   while (t < maxSec) {

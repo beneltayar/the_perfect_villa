@@ -7,7 +7,8 @@ import type { Option, SimGame } from '../bot';
 /**
  * Daniella's Law Firm: the reference example for a new game's sim bot (see CONTRIBUTING.md).
  * `options` lists every purchase, `tally` counts items for the progression chart, and `tick` plays
- * the manual steps the way a real player would.
+ * the manual steps the way a real player would. Like every bot, it fires the game's temporary
+ * boost only while this is the newest game (`ctx.focus`).
  */
 export const lawSim: SimGame = {
   id: 'law',
@@ -44,10 +45,10 @@ export const lawSim: SimGame = {
       let taps = (ctx.mem.taps ?? 0) + 3 * ctx.dt;
       for (const id of desks) while (taps >= 1 && law.nextStep(s, id)) taps--;
       ctx.mem.taps = Math.min(taps, 3);
-      law.object(s);
+      if (ctx.focus) law.object(s);
     } else if (ctx.sinceCheck >= 0 && ctx.sinceCheck < ctx.dt) {
       for (const id of desks) for (let k = 0; k < 8 && law.nextStep(s, id); k++);
-      law.object(s);
+      if (ctx.focus) law.object(s);
     }
   },
   onBuy(s, label, ctx) {

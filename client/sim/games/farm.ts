@@ -100,6 +100,7 @@ export const farmSim: SimGame = {
     for (const u of FARM_UPGRADES) add(f.upg[u.id] > 0, 'cabbage', farm.upgradeCost(u.id, 0), farm.upgradeShown(s, u.id));
   },
   checkIn(s, ctx) {
+    if (ctx.focus) farm.cabbageRain(s);
     if (ctx.t < (ctx.mem.nextTend ?? 0)) return;
     tendFarm(s);
     ctx.mem.nextTend = ctx.t + (ctx.bot.active ? 5 : 0);

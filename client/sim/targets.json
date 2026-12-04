@@ -2,14 +2,14 @@
   "tolerance": 0.25,
   "stages": {
     "lot": { "active": 279, "semi": 630 },
-    "foundations": { "active": 1605, "semi": 2580 },
-    "walls": { "active": 3848, "semi": 6660 },
-    "roof": { "active": 8832, "semi": 16830 },
-    "windows": { "active": 14327, "semi": 30960 },
-    "garden": { "active": 22458, "semi": 48090 },
-    "terrace": { "active": 32155, "semi": 64080 },
-    "pool": { "active": 41903, "semi": 83310 },
-    "lights": { "active": 55055, "semi": 108330 },
-    "guesthouse": { "active": 73541, "semi": 138030 }
+    "foundations": { "active": 1578, "semi": 2580 },
+    "walls": { "active": 4074, "semi": 6540 },
+    "roof": { "active": 9541, "semi": 15180 },
+    "windows": { "active": 20979, "semi": 29580 },
+    "garden": { "active": 31892, "semi": 46320 },
+    "terrace": { "active": 42965, "semi": 61500 },
+    "pool": { "active": 54632, "semi": 81000 },
+    "lights": { "active": 70536, "semi": 105990 },
+    "guesthouse": { "active": 94186, "semi": 136890 }
   }
 }

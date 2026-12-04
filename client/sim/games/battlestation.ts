@@ -81,6 +81,9 @@ export const battlestationSim: SimGame = {
     add(b.bench > 0, 'bits', bs.benchCost(s, 0));
     for (const u of BS_UPGRADES) add(b.upg[u.id] > 0, 'bits', bs.upgradeCost(s, u.id, 0), u.tier <= bs.tierOf(s));
   },
+  checkIn(s, ctx) {
+    if (ctx.focus) bs.wifiSurge(s);
+  },
   // Rebuild the rig when there's meaningfully more to spend (or a new part model arrived).
   tick(s, ctx) {
     const m = ctx.mem;

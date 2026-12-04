@@ -33,6 +33,11 @@ export interface SimCtx {
   /** Seconds since the last check-in (0 on a check-in tick). */
   sinceCheck: number;
   /**
+   * This is the newest open game, the one the player is focused on. Only it fires its temporary
+   * boost: nobody runs every boost in every game at once.
+   */
+  focus: boolean;
+  /**
    * This game's own numbers that must survive a checkpoint (timers, tap budgets). Store plain
    * numbers only; it's saved and restored with the cached villa-stage checkpoints.
    */

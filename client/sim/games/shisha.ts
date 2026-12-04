@@ -43,6 +43,7 @@ export const shishaSim: SimGame = {
   },
   // The semi-idle player serves a few customers at each check-in.
   checkIn(s, ctx) {
+    if (ctx.focus) shisha.puffPuffPass(s);
     if (!ctx.bot.active) for (let k = 0; k < 4; k++) shisha.waiterAct(s);
   },
   // The active player handles one customer every 1.5s.

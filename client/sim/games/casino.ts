@@ -43,7 +43,7 @@ export const casinoSim: SimGame = {
     playHand(s);
   },
   checkIn(s, ctx) {
-    if (ctx.bot.active && casino.tierOf(s) >= 2 && s.games.casino.cigar.t <= 0) {
+    if (ctx.focus && casino.tierOf(s) >= 2 && s.games.casino.cigar.t <= 0) {
       if (!casino.lightCigar(s, 'cuban')) casino.lightCigar(s, 'cigarillo');
     }
   },

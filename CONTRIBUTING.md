@@ -68,8 +68,8 @@ Copy its folder and rename things.
 - **A temporary boost you trigger by hand**, with a cooldown ("Objection!", Ido's DJ set,
   Eli's Cabbage Rain). The default is ×2 for 30 s, then 150 s to recharge: use `fireBoost`
   from `engine/boost.ts` and the shared `BoostCard` button (`ui/BoostCard.tsx`). It gives
-  players a reason to come back. The sim bots don't fire them, so they don't move the balance
-  targets.
+  players a reason to come back. The sim fires a boost only while its game is the newest one
+  open, since that's where a player's attention is.
 - **Gentle internal upgrades:** steps of ×1.25 to ×4, not leaps. The boosts from other games
   already grow fast late in the villa, so steep internal multipliers make a whole tier sell out
   in minutes.
@@ -102,8 +102,8 @@ Then, outside the folder (one or two lines each):
    `client/sim/games/index.ts`. It says what a player can buy (`options`), what counts as owning
    something for the progression chart (`tally`), and how a player plays by hand (`tick`): the
    active bot taps about 3 times a second; the semi-idle one works everything once every 30
-   seconds. Don't fire the temporary boost in the bot: boosts are a bonus on top of the
-   balance, not part of it. CI refuses to run without it.
+   seconds. Fire the temporary boost only when `ctx.focus` is true (your game is the newest
+   one open): nobody runs every boost in every game at once. CI refuses to run without a bot.
 6. `client/test/<id>.test.ts`: tests for the core loop, the automation and the boost (see
    `test/law.test.ts`).
 7. `VISION.md` §5: a short section describing the game, and the unlock row in §4.

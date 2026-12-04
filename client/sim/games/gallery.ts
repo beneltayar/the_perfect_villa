@@ -32,6 +32,7 @@ export const gallerySim: SimGame = {
   },
   // Paint the best design you know into the weakest frame (painting takes a while).
   checkIn(s, ctx) {
+    if (ctx.focus) gal.openingNight(s);
     if (ctx.t < (ctx.mem.paintFreeAt ?? 0)) return;
     const best = gal.bestLearned(s);
     const q = ctx.bot.active ? 0.9 : 0.8;
