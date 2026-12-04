@@ -113,6 +113,18 @@ main {
   border-radius: 12px;
   padding: 5px 10px 5px 8px;
   flex-shrink: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.pill:hover {
+  background: color-mix(in srgb, var(--c) 10%, var(--panel));
+}
+.pill.active {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--panel));
 }
 .pill-icon {
   font-size: 1.1rem;
