@@ -3672,6 +3672,749 @@ main {
   }
 }
 
+/* ---------- Tal's Sticker Factory ---------- */
+.spam-card {
+  --boost: #16a34a;
+}
+/* Tal in his suit, in front of that suit's backdrop (tal/Scene.tsx draws what stands in the sky). */
+.stickers .stk-hero {
+  height: 132px;
+  padding: 8px 8px 8px 104px;
+  background: linear-gradient(#1e1b4b, #6d28d9 62%, #fb923c);
+}
+.stickers .stk-hero.scene-irondome {
+  background: linear-gradient(#7dd3fc, #bae6fd 55%, #fde68a);
+}
+.stickers .stk-hero.scene-leopard {
+  background: radial-gradient(circle at 66% 20%, #581c87, #1a0b2e 70%);
+}
+.stickers .stk-hero.scene-pink {
+  background: linear-gradient(#7e22ce, #ec4899 45%, #fb923c 70%);
+}
+.stickers .stk-hero.scene-sequin {
+  background: linear-gradient(#7f1d1d, #450a0a);
+}
+.stickers .stk-hero.scene-robe {
+  background: #2a1f4d;
+}
+.stickers .stk-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stickers .stk-tal {
+  position: absolute;
+  left: 8px;
+  bottom: -6px;
+  width: 88px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 4px #0009);
+  -webkit-tap-highlight-color: transparent;
+}
+.stickers .stk-tal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: stk-in 0.18s ease-out;
+}
+.stickers .stk-tal:active {
+  transform: scale(0.94);
+}
+.stickers .stk-hero.live .stk-tal {
+  animation: stk-shake 0.28s linear infinite;
+}
+.stickers .stk-hero-info {
+  position: relative;
+  align-self: stretch;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #0b0f14c7;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.stickers .stk-meter {
+  position: relative;
+  margin-top: 5px;
+}
+.stickers .stk-hero-info .mute-btn {
+  margin: -8px -8px -8px 0;
+  padding: 8px;
+  font-size: 1.05rem;
+}
+.stickers .stk-stats {
+  margin-top: 5px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stickers .stk-meter .bar {
+  height: 10px;
+  margin: 0;
+}
+.stickers .stk-meter .bar > * {
+  transition: width 0.15s linear;
+}
+/* Determination: the mark the meter never drains below. */
+.stickers .stk-meter i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #fff;
+}
+
+/* The lower half of Tal's phone, tilted back a little, its top fading away. .stk-frame is the
+   titanium band (lit from the sides, with a bevel and two antenna lines); the glass sits inside it. */
+.stickers .stk-stage {
+  perspective: 1100px;
+  margin: 2px 0 6px;
+  scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 6px);
+}
+/* Room for the tutorial card under the phone. */
+.stickers .stk-stage.guided {
+  margin-bottom: 60px;
+  scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 150px);
+}
+.stickers .stk-phone {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0 6px 22px;
+  transform: rotateX(13deg);
+  transform-origin: 50% 100%;
+}
+/* The phone's shadow, and its glow in a Spam Session: a layer of its own behind the band, so the
+   fade on the band never crops it. It starts below the fade. */
+.stickers .stk-phone::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 120px;
+  bottom: 24px;
+  border-radius: 0 0 50px 50px;
+  box-shadow: 0 16px 22px 2px #000000b3;
+  transition: box-shadow 0.3s;
+}
+.stickers .stk-phone.spam::before {
+  box-shadow: 0 0 30px 12px #4ade8099;
+}
+.stickers .stk-frame {
+  position: relative;
+  padding: 0 9px 9px;
+  border-radius: 0 0 52px 52px;
+  background: linear-gradient(90deg, #6f7279 0, #f3f4f6 3px, #c3c6cc 6px, #7c7f87 10px, #a9acb3 30%, #8b8e96 50%, #a9acb3 70%, #7c7f87 calc(100% - 10px), #c3c6cc calc(100% - 6px), #f3f4f6 calc(100% - 3px), #6f7279 100%);
+  box-shadow:
+    inset 0 -1px 0 1px #ffffff40,
+    inset 0 -5px 5px -2px #0000008c;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+}
+/* Antenna lines across the band, and the side button. */
+.stickers .stk-frame::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 74px;
+  height: 3px;
+  background: linear-gradient(90deg, #4b4d53 0 9px, transparent 9px calc(100% - 9px), #4b4d53 calc(100% - 9px));
+}
+.stickers .stk-phone::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 96px;
+  width: 4px;
+  height: 58px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #8b8e96, #e4e6ea 60%, #6f7279);
+}
+.stickers .stk-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* At least this tall; on a short screen the studio may make it a little taller. */
+  min-height: clamp(340px, calc(100dvh - 372px), 560px);
+  overflow: hidden;
+  border: 3px solid #040405;
+  border-top: 0;
+  border-radius: 0 0 43px 43px;
+  background: #0b1014;
+  box-shadow: 0 0 0 1px #2d2f34;
+}
+/* Glass: a soft diagonal reflection, and the home bar. */
+.stickers .stk-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 38%, #ffffff0d 44%, #ffffff05 56%, transparent 62%);
+}
+.stickers .stk-screen::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 112px;
+  height: 4px;
+  margin-left: -56px;
+  border-radius: 2px;
+  background: #ffffff66;
+  pointer-events: none;
+}
+
+.stickers .stk-feed {
+  flex: 1 1 0px;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 6px 10px;
+  background: radial-gradient(#ffffff0a 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+.stickers .stk-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-touch-callout: none;
+  user-select: none;
+  pointer-events: none;
+}
+/* Tal's stickers: two to a line, on his side of the chat. */
+.stickers .stk-pair {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+/* Each one goes out the way a real one does: a grey tile with a spinner and a clock, then the
+   sticker, one tick, two blue ticks. --t is how long that takes (Faster Internet cuts it). */
+.stickers .stk-msg {
+  --t: var(--send, 0.5s);
+  position: relative;
+  width: min(calc(50% - 3px), 132px);
+  aspect-ratio: 1;
+  animation: stk-in 0.16s ease-out;
+}
+.stickers .stk-msg.fresh {
+  --t: var(--load, 2s);
+}
+.stickers .stk-msg.gold {
+  filter: drop-shadow(0 0 6px #facc15);
+}
+.stickers .stk-msg::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 16px;
+  background: #1a252c;
+  animation: stk-out 0.18s var(--t) forwards;
+}
+.stickers .stk-msg::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border-radius: 50%;
+  border: 3px solid #ffffff33;
+  border-top-color: #fff;
+  background: #00000066;
+  animation:
+    stk-spin 0.8s linear infinite,
+    stk-out 0.15s var(--t) forwards;
+}
+.stickers .stk-msg .stk-img {
+  position: relative;
+  animation: stk-load var(--t) ease-in both;
+}
+.stickers .stk-meta {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: #0b1014cc;
+  color: #b6c2c9;
+  font-size: 0.58rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+.stickers .stk-meta b {
+  font-weight: 400;
+}
+.stickers .stk-clock {
+  position: absolute;
+  right: 5px;
+  font-size: 0.5rem;
+  animation: stk-out 0.01s var(--t) forwards;
+}
+.stickers .stk-ticks {
+  opacity: 0;
+  letter-spacing: -3px;
+  padding-right: 3px;
+  animation:
+    stk-seen-in 0.01s var(--t) forwards,
+    stk-seen 0.2s calc(var(--t) + 0.6s) forwards;
+}
+/* Fast internet, or a sticker that was here before the chat was closed: nothing to wait for. It is simply there, already delivered. */
+.stickers .stk-msg.old::before,
+.stickers .stk-msg.old::after,
+.stickers .stk-msg.old .stk-clock,
+.stickers .stk-phone.fast .stk-msg:not(.fresh)::before,
+.stickers .stk-phone.fast .stk-msg:not(.fresh)::after,
+.stickers .stk-phone.fast .stk-msg:not(.fresh) .stk-clock,
+.stickers .stk-phone.fastest .stk-msg::before,
+.stickers .stk-phone.fastest .stk-msg::after,
+.stickers .stk-phone.fastest .stk-msg .stk-clock {
+  display: none;
+}
+.stickers .stk-msg.old,
+.stickers .stk-msg.old .stk-img,
+.stickers .stk-phone.fast .stk-msg:not(.fresh) .stk-img,
+.stickers .stk-phone.fastest .stk-msg .stk-img {
+  animation: none;
+}
+.stickers .stk-phone.fast .stk-msg:not(.fresh) .stk-ticks,
+.stickers .stk-phone.fastest .stk-msg .stk-ticks {
+  opacity: 1;
+  animation: stk-seen 0.2s 0.5s forwards;
+}
+.stickers .stk-msg.old .stk-ticks {
+  opacity: 1;
+  color: #53bdeb;
+  animation: none;
+}
+.stickers .stk-read {
+  float: right;
+  margin: 5px 0 0 10px;
+  color: #53bdeb;
+  font-size: 0.58rem;
+  font-style: normal;
+  letter-spacing: -1px;
+}
+.stickers .stk-row,
+.stickers .stk-sys {
+  flex: none;
+  display: flex;
+  animation: stk-in 0.16s ease-out;
+}
+.stickers .stk-row p {
+  max-width: 86%;
+  margin: 2px 0;
+  padding: 6px 10px;
+  border-radius: 4px 12px 12px 12px;
+  background: #1d2830;
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+.stickers .stk-row b {
+  display: block;
+  font-size: 0.72rem;
+}
+.stickers .stk-row.me {
+  justify-content: flex-end;
+}
+.stickers .stk-row.me p {
+  border-radius: 12px 4px 12px 12px;
+  background: #15402a;
+}
+.stickers .stk-sys {
+  justify-content: center;
+}
+.stickers .stk-sys span {
+  margin: 2px 0;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: #1b2a33;
+  color: #9fb3bf;
+  font-size: 0.7rem;
+}
+
+.stickers .stk-editor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #111a20;
+  border-top: 1px solid #1f2c34;
+}
+.stickers .stk-preview {
+  flex: none;
+  width: 108px;
+  height: 108px;
+}
+.stickers .stk-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stickers .stk-edit-side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stickers .stk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.stickers .stk-fix {
+  min-height: 44px;
+  padding: 2px 4px;
+  font-size: 0.7rem;
+  line-height: 1.15;
+}
+.stickers .stk-fix:not(.lit):not(:disabled) {
+  opacity: 0.4;
+}
+.stickers .stk-fix.lit {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 30%, var(--panel2));
+  box-shadow: 0 0 12px var(--accent);
+}
+.stickers .stk-editor .bar {
+  height: 6px;
+  margin-top: 0;
+}
+.stickers .stk-slider {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.66rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.stickers .stk-slider input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+/* A photo's warps go both ways: a mark shows the middle, where nothing is bent. */
+.stickers .stk-slider.two-way {
+  position: relative;
+}
+.stickers .stk-slider.two-way::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: #ffffff66;
+  pointer-events: none;
+}
+.stickers .stk-edit-btns {
+  display: flex;
+  gap: 6px;
+}
+.stickers .stk-edit-btns .primary {
+  flex: 1;
+}
+/* Save fills up before it can be pressed (1.5 s, the same as SAVE_WAIT_MS in StickersView). */
+.stickers .stk-save.waiting {
+  opacity: 1;
+  color: #ffffffa6;
+  background: linear-gradient(90deg, var(--accent) 50%, #2b3a33 50%) 100% 0 / 200% 100%;
+  animation: stk-arm 1.5s linear forwards;
+}
+
+.stickers .stk-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #121b21;
+}
+.stickers .stk-box {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 14px;
+  border-radius: 19px;
+  background: #1f2c34;
+  color: #7c8b95;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+/* The box grows with a long line, like a real one, so the whole of it can be read. */
+.stickers .stk-box.typing {
+  height: auto;
+  min-height: 38px;
+  padding: 8px 14px;
+  color: #e9edef;
+  white-space: normal;
+  line-height: 1.3;
+}
+.stickers .stk-box.typing span::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 15px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: var(--accent);
+}
+.stickers .stk-send {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 20px;
+  background: #1f2c34;
+  color: #4d5a63;
+  font-weight: 900;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.stickers .stk-send.ready {
+  background: var(--accent);
+  color: #06250f;
+  cursor: pointer;
+  box-shadow: 0 0 14px var(--accent);
+  animation: throb 0.9s ease-in-out infinite;
+}
+.stickers .stk-send.live {
+  background: #fde047;
+  color: #422006;
+}
+.stickers .stk-send-word {
+  overflow: hidden;
+  animation: stk-word 0.4s ease-out both;
+}
+
+/* The sticker tray: two squares, New sticker and the sticker to send. */
+.stickers .stk-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 20px;
+  background: #0f171c;
+}
+.stickers .stk-note {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.stickers .stk-key {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  padding: 5px;
+  border: 0;
+  border-radius: 14px;
+  background: #1f2c34;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.05s;
+}
+.stickers .stk-key:active:not(:disabled) {
+  transform: scale(0.92);
+  background: #2a3942;
+}
+.stickers .stk-key:disabled {
+  cursor: default;
+}
+.stickers .stk-key {
+  position: relative;
+}
+.stickers .stk-finger {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 1.25rem;
+  font-style: normal;
+  line-height: 1;
+  pointer-events: none;
+  animation: stk-poke 1s ease-in-out infinite;
+}
+.stickers .stk-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.68rem;
+  line-height: 1.15;
+}
+.stickers .stk-new b {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.stickers .stk-new:disabled {
+  color: var(--muted);
+}
+.stickers .stk-new:disabled b {
+  color: #55636c;
+}
+
+/* Number pops and the Spam Session's stickers: a click-through layer on <body> (ui/fxLayer.ts). */
+.stk-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stk-pop {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: 900;
+  color: #4ade80;
+  text-shadow:
+    0 1px 0 #000,
+    0 0 6px #000;
+}
+.stk-pop.gold {
+  font-size: 1.1rem;
+  color: #facc15;
+}
+.stk-burst {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+}
+
+@keyframes stk-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes stk-load {
+  from {
+    filter: blur(9px);
+    opacity: 0.55;
+  }
+  85% {
+    filter: blur(6px);
+    opacity: 0.7;
+  }
+}
+@keyframes stk-seen-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes stk-seen {
+  to {
+    opacity: 1;
+    color: #53bdeb;
+  }
+}
+@keyframes stk-arm {
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes stk-poke {
+  0%,
+  60%,
+  100% {
+    transform: translate(4px, 5px);
+  }
+  80% {
+    transform: translate(0, 0) scale(0.9);
+  }
+}
+@keyframes stk-shake {
+  25% {
+    transform: translate(-1px, 1px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(1px, -1px) rotate(2deg);
+  }
+}
+@keyframes stk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes stk-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes stk-word {
+  from {
+    max-width: 0;
+    opacity: 0;
+  }
+  to {
+    max-width: 70px;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stickers .stk-phone {
+    transform: none;
+  }
+  .stickers .stk-msg,
+  .stickers .stk-row,
+  .stickers .stk-sys,
+  .stickers .stk-send.ready,
+  .stickers .stk-send-word,
+  .stickers .stk-tal svg,
+  .stickers .stk-save.waiting,
+  .stickers .stk-finger,
+  .stickers .stk-hero.live .stk-tal {
+    animation: none;
+  }
+}
+
+/* A short screen (a small phone inside a browser): a slimmer bar for Tal and a shorter phone, so
+   the sticker to tap stays above the nav. */
+@media (max-height: 620px) {
+  .stickers .stk-hero {
+    height: 104px;
+    padding: 6px 6px 6px 82px;
+  }
+  .stickers .stk-hero-info {
+    padding: 3px 10px;
+  }
+  .stickers .stk-tal {
+    width: 66px;
+  }
+  .stickers .stk-hint {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stickers .stk-screen {
+    min-height: 280px;
+  }
+}
+
 /* ---------- temporary boosts (ui/BoostCard) ---------- */
 .boost-card {
   position: relative;

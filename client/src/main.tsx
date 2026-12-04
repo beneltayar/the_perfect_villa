@@ -1,11 +1,25 @@
 import { render } from 'preact';
 import { App } from './app';
-import { startGame } from './ui/store';
+import { go, replaceState, startGame } from './ui/store';
 import { startSync } from './net/sync';
 import './styles.css';
 
+// Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2) opens Tal's Sticker Factory on a demo save.
+const demo = import.meta.env.DEV && location.hash.startsWith('#play-stickers');
+if (demo) {
+  // Block every save write, so a real save is never touched.
+  const real = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k: string, v: string) {
+    if (!k.startsWith('perfect-villa:save')) real.call(this, k, v);
+  };
+}
 startGame();
-startSync();
+if (demo) {
+  void import('./minigames/stickers/demo').then((m) => {
+    replaceState(m.demoState(location.hash));
+    go('stickers');
+  });
+} else startSync();
 
 if (import.meta.env.DEV) {
   // Debug handle for testing in the browser console.

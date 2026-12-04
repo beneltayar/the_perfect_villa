@@ -44,6 +44,7 @@ import {
   winChance,
 } from './logic';
 import { DaniellaSvg } from './DaniellaSvg';
+import { OFFICE_MULT } from '../stickers/config';
 import { buySound, doorbellSound, fileSound, gavelSound, objectionSound, settleSound, signSound, winSound } from './sfx';
 
 const COLOR = CURRENCIES.fees.color;
@@ -399,6 +400,7 @@ function FirmTab() {
             <div class="muted small">
               Founder and managing partner. {f.cases} cases, {f.won} won, {f.objections} objections (all sustained).
             </div>
+            {s.unlocked.includes('stickers') && s.games.stickers.office > 0 && <div class="small" style={{ color: '#4ade80', marginTop: 4 }}>📎 Retained by Tal: legal fees ×{fmt(OFFICE_MULT ** s.games.stickers.office)}</div>}
           </div>
         </div>
       </div>

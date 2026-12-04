@@ -23,7 +23,7 @@ export interface HubStage {
 // Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
 // stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
 // stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h,
-// stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h.
+// stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h, stage 12 ≈ 34 / 50 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -165,10 +165,23 @@ export const HUB_STAGES: HubStage[] = [
     desc: 'Reeds, lilies and two rescued turtles. Artyum and Nastia say it is for the wildlife.',
     cost: { villa: 8e120, sakura: 2e87, chips: 1e87, bits: 3e92, followers: 5e102, inspiration: 3e104, cabbage: 1e108, puffs: 2e108, miles: 1e110, vibes: 5e91, fees: 2e89, marks: 1e85 },
     mult: 20,
+    unlockGames: ['stickers'],
     unlockTiers: { travel: 2 },
     offlineEff: 0.11,
     offlineCapSec: 9 * 3600,
-    unlockText: 'Wild Israel Tours: Desert Expeditions',
+    unlockText: "Wild Israel Tours: Desert Expeditions · Tal's Sticker Factory",
+  },
+  {
+    id: 'irondome',
+    name: 'Install the Iron Dome',
+    icon: '🛡️',
+    desc: 'Tal insisted. The radar doubles as a sticker antenna.',
+    cost: { villa: 2e126, sakura: 2e91, chips: 1.5e91, bits: 2e97, followers: 1e107, inspiration: 2.5e109, cabbage: 6e112, puffs: 4.5e112, miles: 1.4e114, vibes: 1.5e96, fees: 2.5e96, marks: 5e93, sent: 7e92 },
+    mult: 20,
+    unlockTiers: { stickers: 2 },
+    offlineEff: 0.12,
+    offlineCapSec: 10 * 3600,
+    unlockText: 'Sticker Factory: Seven Life Sentences',
   },
 ];
 

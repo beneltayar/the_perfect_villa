@@ -11,6 +11,7 @@
     "pool": { "active": 45833, "semi": 70980 },
     "lights": { "active": 57779, "semi": 89910 },
     "guesthouse": { "active": 75434, "semi": 113190 },
-    "pond": { "active": 97210, "semi": 143550 }
+    "pond": { "active": 97210, "semi": 143550 },
+    "irondome": { "active": 123056, "semi": 180570 }
   }
 }

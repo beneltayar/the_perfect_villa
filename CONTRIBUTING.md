@@ -108,10 +108,34 @@ Then, outside the folder (one or two lines each):
    `test/law.test.ts`).
 7. `VISION.md` §5: a short section describing the game, and the unlock row in §4.
 
+### Exports and deals
+
+The `MinigameModule` in `logic.ts` says how your game boosts the others (VISION §6):
+
+- **`exports`** (every game has one): the permanent boost it gives every other game. Use the
+  standard one, `exportToOthers('x', standardExport(lifetimeUnits(s)))` (see `law/logic.ts`);
+  it grows with your game's lifetime currency, counted in units. Each game takes these from its
+  8 strongest sources only, so adding games never runs away.
+- **`deals`** (optional): a boost to one particular game, bought inside yours. Tal's Office
+  Supplies for Daniella Corp return `{ law: 1.5 ** office }`, so each level multiplies
+  Daniella's Law Firm ×1.5 as well as Tal's own sends (`stickers/logic.ts`). `dealMult` in
+  `engine/multipliers.ts` folds deals into the other game's `incomeMult` on top of its imports,
+  only while your game is unlocked. Deals don't count toward the strongest-8 limit, so keep them
+  gentle steps, like the internal upgrades.
+
 ### The friend's cartoon
 
 Each game shows its friend as a flat SVG cartoon (see `law/DaniellaSvg.tsx`). Don't commit
-photos to the repo: it's public.
+photos to the repo: it's public. (The one exception is Tal's leaked sticker pack,
+`stickers/leaked/`: the group's own stickers, which the repo owner approved.)
+
+### Images and other files
+
+Load a file that ships with your game (a `.webp`, a sound) with
+`new URL('./file.webp', import.meta.url).href`, with the path written out as a literal so Vite
+finds and bundles it (see `stickers/leaked.ts`). Never use `import.meta.glob` or a static image
+import (`import pic from './pic.webp'`) in a game module: the balance sim loads the game's
+modules under Node, where both crash.
 
 ## Pull requests
 
