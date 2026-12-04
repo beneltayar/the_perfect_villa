@@ -1,55 +1,84 @@
 const OUT = '#1f1a17';
-const SKIN = '#f3cfb6';
-const HAIR = '#2e211a';
-const BEARD = '#3a2a20';
+const SKIN = '#f1d0bb';
+const HAIR = '#2b1f18';
+const BEARD = '#45322a';
+const LIPS = '#c7766c';
+const SILVER = '#c9cdd3';
+
+/** A curved banana for his shirt. */
+const Banana = ({ x, y, r = 0 }: { x: number; y: number; r?: number }) => (
+  <path
+    d="M0,0 q4,3 8,0 q-0.6,2.6 -4,2.8 q-3.4,0 -4,-2.8 Z"
+    transform={`translate(${x} ${y}) rotate(${r})`}
+    fill="#f2c94c"
+    stroke="#9a7a1c"
+    stroke-width="0.5"
+  />
+);
 
 /**
- * Iftach: short dark-brown hair swept up at the front, a full but trimmed beard and a big
- * easy smile. `body` adds his shoulders in a black tee (the viewBox grows to 60×80).
+ * Iftach: a big friendly round face, dark hair thinning at the temples, a short beard along the
+ * jaw and his silver wraparound shades. `body` adds his banana-print shirt (viewBox 60×80).
  */
 export function IftachSvg({ body = false, cls = '' }: { body?: boolean; cls?: string }) {
   return (
     <svg class={'iftach-svg ' + cls} viewBox={body ? '0 0 60 80' : '0 0 60 64'} aria-label="Iftach">
       {body && (
         <>
-          <path d="M24,52 h12 v8 h-12 Z" fill={SKIN} stroke={OUT} stroke-width="1" />
-          <path d="M2,80 C3,66 10,60 22,58 C26,62 34,62 38,58 C50,60 57,66 58,80 Z" fill="#17171a" stroke={OUT} stroke-width="1.2" />
-          <path d="M22,58 C26,63 34,63 38,58" stroke="#2c2c31" stroke-width="1.6" fill="none" />
+          <path d="M23,52 h14 v9 h-14 Z" fill={SKIN} stroke={OUT} stroke-width="1" />
+          <path d="M1,80 C2,67 9,60.5 21,58.5 L30,70 L39,58.5 C51,60.5 58,67 59,80 Z" fill="#f6eed6" stroke={OUT} stroke-width="1.2" />
+          <path d="M21,58.5 L30,70 L39,58.5 L37,57 L30,64 L23,57 Z" fill={SKIN} stroke={OUT} stroke-width="0.8" />
+          <path d="M21,58.5 L18,64 L26,66 M39,58.5 L42,64 L34,66" fill="none" stroke={OUT} stroke-width="0.9" stroke-linejoin="round" />
+          <Banana x={8} y={68} r={-20} />
+          <Banana x={44} y={66} r={15} />
+          <Banana x={18} y={75} r={10} />
+          <Banana x={38} y={75} r={-12} />
+          <rect x="49" y="73" width="6" height="2" rx="1" fill="#5fb3a1" stroke={OUT} stroke-width="0.4" transform="rotate(-30 52 74)" />
         </>
       )}
-      <ellipse cx="9.5" cy="31" rx="3.8" ry="5.5" fill={SKIN} stroke={OUT} stroke-width="1.2" />
-      <ellipse cx="50.5" cy="31" rx="3.8" ry="5.5" fill={SKIN} stroke={OUT} stroke-width="1.2" />
-      <ellipse cx="30" cy="31" rx="21.3" ry="23" fill={SKIN} stroke={OUT} stroke-width="1.3" />
-      {/* hair: a short crop, a little higher at the front, swept up and to the right */}
+      <ellipse cx="9.3" cy="33" rx="3.6" ry="5.4" fill={SKIN} stroke={OUT} stroke-width="1.2" />
+      <ellipse cx="50.7" cy="33" rx="3.6" ry="5.4" fill={SKIN} stroke={OUT} stroke-width="1.2" />
+      <ellipse cx="30" cy="32" rx="21" ry="23.2" fill={SKIN} stroke={OUT} stroke-width="1.3" />
+      
+      {/* hair: full at the sides, receding at the temples, a few strands still holding the front */}
       <path
-        d="M9.6,28 C7.5,15 15,5 29,4.5 C43,4 53,12 50.4,28 C49,23 48,20 46,18 C42,16.5 38,15 33,14.5 C27,14 20,15.5 15,18.5 C12.5,20.5 10.8,24 9.6,28 Z"
+        d="M9.6,31 C8,17 16,7.5 30,7 C44,7.5 52,17 50.4,31 C49.6,26 48.4,22 46.4,19.5 C44.6,18 42.6,17 41.4,14 C39.6,11.4 36,11.6 33.6,13.6 C32,15.6 28.6,15.8 26.6,13.6 C24.2,11.6 20.6,11.4 18.6,14 C17.4,17 15.4,18 13.6,19.5 C11.8,22.6 10.4,26 9.6,31 Z"
         fill={HAIR}
         stroke={OUT}
         stroke-width="1"
       />
-      <path d="M17,17 C21,10 30,8 38,10 M24,15 C28,10.5 36,10 43,13.5 M40,15 C44,13 47,14 48.5,17" stroke="#4a372b" stroke-width="1.1" fill="none" stroke-linecap="round" />
-      <ellipse cx="25" cy="9" rx="6" ry="2" fill="#fff" opacity="0.18" transform="rotate(-12 25 9)" />
-      <path d="M16.5,24.5 q5,-2.6 10,-0.6 M33.5,23.9 q5,-2 10,0.6" stroke={HAIR} stroke-width="2.6" stroke-linecap="round" fill="none" />
-      {/* smiling eyes */}
-      <ellipse cx="22" cy="29.5" rx="2" ry="1.8" fill={OUT} />
-      <ellipse cx="38" cy="29.5" rx="2" ry="1.8" fill={OUT} />
-      <circle cx="22.7" cy="28.9" r="0.65" fill="#fff" />
-      <circle cx="38.7" cy="28.9" r="0.65" fill="#fff" />
-      <path d="M19.3,32 q2.7,1.5 5.4,0 M35.3,32 q2.7,1.5 5.4,0" stroke="#c99079" stroke-width="0.9" fill="none" stroke-linecap="round" />
-      <ellipse cx="16.5" cy="35.5" rx="3" ry="1.6" fill="#e8a08a" opacity="0.45" />
-      <ellipse cx="43.5" cy="35.5" rx="3" ry="1.6" fill="#e8a08a" opacity="0.45" />
-      <path d="M28.4,30.5 q1.6,6 3.8,5.4" stroke="#d29a82" stroke-width="1.4" fill="none" stroke-linecap="round" />
-      {/* a full beard, kept short along the jaw */}
+      <path d="M30.6,15 C29.6,16.4 28,17 26.6,17 M31.4,15 C32.2,16.2 33.4,16.8 34.6,16.8" stroke={HAIR} stroke-width="1" fill="none" stroke-linecap="round" />
+      <path d="M14,17 C16,12.5 20,10 24,9.2 M37,9.4 C42,10.6 45.4,13.4 47,17" stroke="#4a3a2e" stroke-width="0.7" fill="none" stroke-linecap="round" />
+      {/* a short beard along the jaw, fuller on the chin */}
       <path
-        d="M9.6,33 C10,47 18.5,56.5 30,56.5 C41.5,56.5 50,47 50.4,33 C48.5,39 46,43 42,44 C38,45 35,42 30,42 C25,42 22,45 18,44 C14,43 11.5,39 9.6,33 Z"
+        d="M9.8,34 C10.4,48 18.6,57.8 30,57.8 C41.4,57.8 49.6,48 50.2,34 C49.4,39.5 47.8,43.4 44.6,46 C41.6,48.4 37.6,49 34.6,49.2 C33,49.6 31.4,51 30,51 C28.6,51 27,49.6 25.4,49.2 C22.4,49 18.4,48.4 15.4,46 C12.2,43.4 10.6,39.5 9.8,34 Z"
         fill={BEARD}
         stroke={OUT}
-        stroke-width="0.9"
+        stroke-width="0.8"
       />
-      <path d="M15,44 q1.5,3.5 1,7 M21,48 q1,3 0,5.5 M39,48 q-1,3 0,5.5 M45,44 q-1.5,3.5 -1,7 M30,50.5 v3.5" stroke="#4d3a2e" stroke-width="1" fill="none" stroke-linecap="round" />
-      <path d="M22.5,41 C25.5,38.6 28,38.8 30,39.6 C32,38.8 34.5,38.6 37.5,41 C35,41.6 32,41.2 30,40.8 C28,41.2 25,41.6 22.5,41 Z" fill={BEARD} />
-      <path d="M24,42.6 q6,5.2 12,0 q-6,1.6 -12,0 Z" fill="#b4574a" stroke="#8e3f35" stroke-width="0.6" />
-      <path d="M25.5,43 q4.5,1.4 9,0" stroke="#fff" stroke-width="0.9" fill="none" opacity="0.85" />
+      <path d="M16,48 q1,2.6 0.6,4.6 M44,48 q-1,2.6 -0.6,4.6 M30,53.4 v2.4" stroke="#5b463b" stroke-width="0.7" fill="none" stroke-linecap="round" />
+      <path d="M22.6,44.4 C25.6,42 28.4,42.4 30,43.4 C31.6,42.4 34.4,42 37.4,44.4 C34.6,44.2 32,44.6 30,44.4 C28,44.6 25.4,44.2 22.6,44.4 Z" fill={BEARD} />
+      {/* lips: full, with an easy closed smile */}
+      <path d="M24.6,45.6 C27,44.4 33,44.4 35.4,45.6 C33.6,49.4 26.4,49.4 24.6,45.6 Z" fill={LIPS} stroke="#9a4f47" stroke-width="0.6" />
+      <path d="M24.6,45.6 C27.6,46.8 32.4,46.8 35.4,45.6" stroke="#9a4f47" stroke-width="0.7" fill="none" />
+      <path d="M27.4,47.8 q2.6,0.8 5.2,0" stroke="#fff" stroke-width="0.6" fill="none" opacity="0.5" />
+      <ellipse cx="15.5" cy="38.5" rx="3" ry="1.5" fill="#e79c86" opacity="0.4" />
+      <ellipse cx="44.5" cy="38.5" rx="3" ry="1.5" fill="#e79c86" opacity="0.4" />
+      {/* nose: a soft round tip */}
+      <path d="M28.2,35 C27.6,38 27,40.2 28.4,41 C29.6,41.7 30.4,41.7 31.6,41 C33,40.2 32.4,38 31.8,35" fill="#ebbfa8" stroke="#c98f78" stroke-width="0.9" stroke-linecap="round" />
+      {/* silver wraparound shades */}
+      <path d="M8,28.5 L13,28 M52,28.5 L47,28" stroke={SILVER} stroke-width="2" stroke-linecap="round" />
+      <path
+        d="M11.5,27.6 C17,25.4 24,25.6 29,27.4 L30,28.2 L31,27.4 C36,25.6 43,25.4 48.5,27.6 C48.6,31 46.6,34.4 42,35 C37.4,35.6 33.4,33.6 31.4,30.8 L30,30.2 L28.6,30.8 C26.6,33.6 22.6,35.6 18,35 C13.4,34.4 11.4,31 11.5,27.6 Z"
+        fill={SILVER}
+        stroke={OUT}
+        stroke-width="1"
+        stroke-linejoin="round"
+      />
+      <path d="M13.6,28.6 C18,27.2 23.6,27.4 27.6,29 C26.4,31.8 23,33.6 18.4,33.2 C15.4,32.9 13.6,31 13.6,28.6 Z" fill="#1c1f27" />
+      <path d="M46.4,28.6 C42,27.2 36.4,27.4 32.4,29 C33.6,31.8 37,33.6 41.6,33.2 C44.6,32.9 46.4,31 46.4,28.6 Z" fill="#1c1f27" />
+      <path d="M16,30.8 L19.5,28.2 M18.5,32.2 L23,28.6 M35.5,30.4 L39,28 M38,32.4 L42.6,28.4" stroke="#fff" stroke-width="0.9" opacity="0.35" stroke-linecap="round" />
+      <path d="M13,27.4 C18,25.8 24,26 28.4,27.6 M31.6,27.6 C36,26 42,25.8 47,27.4" stroke="#f4f6f8" stroke-width="0.7" fill="none" opacity="0.9" />
     </svg>
   );
 }
