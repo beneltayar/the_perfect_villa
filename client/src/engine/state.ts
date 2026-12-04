@@ -57,7 +57,11 @@ export interface GameState {
   /** Every milestone with its date, play time and time away (engine/progress). */
   progress: ProgressEntry[];
   /** Cloud sync bookkeeping: save_version of the last save pushed or pulled; progress entries uploaded. */
-  cloud: { lastSynced: number; progressSent: number };
+  /**
+   * lastSynced: the cloud save version this device last uploaded or loaded. unsynced: seconds
+   * this device was played on screen since then. by: the device that made this save.
+   */
+  cloud: { lastSynced: number; progressSent: number; unsynced: number; by: string };
 }
 
 export function logEvent(s: GameState, text: string): void {
@@ -84,6 +88,6 @@ export function newGame(now = Date.now()): GameState {
     buffs: [],
     events: [],
     progress: [{ key: 'start', kind: 'start', n: 0, game: 'otaku', label: 'Started the villa', t: now, playSec: 0, awaySec: 0 }],
-    cloud: { lastSynced: 0, progressSent: 0 },
+    cloud: { lastSynced: 0, progressSent: 0, unsynced: 0, by: '' },
   };
 }

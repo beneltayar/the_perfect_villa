@@ -61,6 +61,18 @@ describe('supabase rpc', () => {
     expect(await err(as('benel', 'select public.require_member()'))).toMatch('permission denied');
   });
 
+  it('only saves over the copy this device last saw', async () => {
+    const put = (data: string, v: number, base: number) => as('benel', 'select public.put_save_from($1, $2, $3) as ok', [data, v, base]);
+    expect((await as('benel', 'select public.save_version() as v'))[0].v).toBe(null);
+    expect((await put('pc', 10, 0))[0].ok).toBe(true);
+    expect((await put('phone', 20, 10))[0].ok).toBe(true);
+    // The PC still thinks the cloud is at 10: it must not overwrite the phone's progress.
+    expect((await put('stale pc', 30, 10))[0].ok).toBe(false);
+    expect(await as('benel', 'select * from public.get_save()')).toEqual([{ data: 'phone', save_version: 20 }]);
+    expect((await as('benel', 'select public.save_version() as v'))[0].v).toBe(20);
+    expect(await err(as('stranger', 'select public.save_version()'))).toMatch('Not in the group');
+  });
+
   it('stores saves and refuses older versions', async () => {
     expect((await as('benel', 'select public.put_save($1, $2) as ok', ['A', 10]))[0].ok).toBe(true);
     expect((await as('benel', 'select public.put_save($1, $2) as ok', ['old', 5]))[0].ok).toBe(false);

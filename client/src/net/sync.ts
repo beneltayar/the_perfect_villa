@@ -56,6 +56,11 @@ let polls = 0;
 
 export function startSync(): void {
   if (!ONLINE_CONFIGURED) return;
+  // Count on-screen play since the last sync: it decides whether a newer cloud save (from
+  // another device) can simply replace this one, or the player has to choose.
+  setInterval(() => {
+    if (document.visibilityState === 'visible') getState().cloud.unsynced += 1;
+  }, 1000);
   onAuthChange((a) => {
     setSignedIn(a.status === 'signedIn');
     if (a.status === 'signedIn') void onSignedIn();
@@ -65,6 +70,8 @@ export function startSync(): void {
   void initAuth();
   const flush = () => {
     if (document.visibilityState === 'hidden') void pushSave(true);
+    // Back on this device: pick up whatever another device saved meanwhile.
+    else if (signedIn()) void checkCloud();
   };
   document.addEventListener('visibilitychange', flush);
   window.addEventListener('pagehide', () => void pushSave(true));
@@ -93,11 +100,40 @@ function stopLoopTimerOnly() {
 
 // ---------- saves ----------
 
-/** The cloud copy is this same save (same start time) and hasn't been played further than this device. */
-const sameSaveNotAhead = (cloud: GameState, local: GameState) => cloud.createdAt === local.createdAt && cloud.playTimeSec <= local.playTimeSec + 1;
+/** Which browser this is (kept outside the save, which travels between devices). */
+const DEVICE_KEY = 'perfect-villa:device';
+function deviceId(): string {
+  try {
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  } catch {
+    return 'unknown';
+  }
+}
 
 /** A fresh device with barely any progress just takes the cloud save. */
 const isPristine = (s: GameState) => s.hubLevel === 0 && s.playTimeSec < 120;
+
+/**
+ * On-screen play since the last sync that a newer cloud save can overwrite without asking. Left
+ * open in the background, a device keeps ticking but nobody's playing it; whoever played last wins.
+ */
+const QUIET_SEC = 60;
+
+/** Has another device saved since this one last synced? Then load it (or ask). */
+async function checkCloud(): Promise<void> {
+  if (!signedIn() || social.cloudOffer) return;
+  try {
+    const v = await rpc<number | null>('save_version');
+    if (v !== null && v !== getState().cloud.lastSynced) await pullSave();
+  } catch (e) {
+    if (!notDeployedYet(e)) fail(e);
+  }
+}
 
 async function pullSave() {
   try {
@@ -107,20 +143,24 @@ async function pullSave() {
       await pushSave();
       return;
     }
-    if (remote.save_version <= local.cloud.lastSynced) {
+    if (remote.save_version === local.cloud.lastSynced) {
       await pushSave();
       return;
     }
     const state = deserialize(remote.data);
-    state.cloud.lastSynced = remote.save_version;
-    if (sameSaveNotAhead(state, local)) {
-      // Our own earlier upload (e.g. the last one before the tab closed): this device is at least as far along.
+    if (state.cloud.by && state.cloud.by === deviceId()) {
+      // Our own upload whose answer never arrived (the last one before the tab closed): this
+      // device is at least as far along, so save over it.
+      local.cloud.lastSynced = remote.save_version;
       await pushSave();
       return;
     }
-    if (isPristine(local)) {
+    state.cloud.lastSynced = remote.save_version;
+    state.cloud.unsynced = 0;
+    if (isPristine(local) || local.cloud.unsynced < QUIET_SEC) {
+      const fresh = isPristine(local);
       replaceState(state);
-      toast('☁️ Loaded your cloud save');
+      toast(fresh ? '☁️ Loaded your cloud save' : '☁️ Picked up where your other device left off');
     } else {
       social.cloudOffer = { state, version: remote.save_version };
       refresh();
@@ -138,15 +178,22 @@ export async function pushSave(keepalive = false): Promise<void> {
   // answer never arrives. Otherwise the next launch mistakes it for another device's save.
   const before = s.cloud.lastSynced;
   s.cloud.lastSynced = version;
+  s.cloud.by = deviceId();
   saveLocal(s);
   try {
-    const ok = await rpc<boolean>('put_save', { p_data: serialize(s), p_version: version }, keepalive);
+    // Only saves over the cloud copy this device last saw (`before`).
+    const data = serialize(s);
+    const ok = await rpc<boolean>('put_save_from', { p_data: data, p_version: version, p_base: before }, keepalive).catch((e) => {
+      if (notDeployedYet(e)) return rpc<boolean>('put_save', { p_data: data, p_version: version }, keepalive);
+      throw e;
+    });
     if (!ok) {
-      // The cloud has a newer save (another device): offer it instead of overwriting.
+      // Another device saved since: load its progress (or ask) instead of overwriting it.
       s.cloud.lastSynced = before;
       await pullSave();
       return;
     }
+    s.cloud.unsynced = 0;
     social.lastSync = version;
     social.error = '';
   } catch (e) {
@@ -162,6 +209,7 @@ export function resolveCloudOffer(useCloud: boolean): void {
     replaceState(offer.state);
     toast('☁️ Loaded your cloud save');
   } else {
+    getState().cloud.lastSynced = offer.version;
     void pushSave();
     toast("☁️ Kept this device's progress");
   }
@@ -229,7 +277,12 @@ export async function poll(): Promise<void> {
     social.lastSync = Date.now();
     social.error = '';
     await Promise.all([uploadProgress(s), pingSession(s)]);
-    if (++polls % SAVE_EVERY_POLLS === 0) await pushSave();
+    // Only the device on screen saves on a timer; one in the background saves once, as it's
+    // hidden, so it can't keep overwriting progress made elsewhere.
+    if (document.visibilityState === 'visible') {
+      await checkCloud();
+      if (++polls % SAVE_EVERY_POLLS === 0) await pushSave();
+    }
   } catch (e) {
     fail(e);
   }
@@ -295,6 +348,9 @@ function fail(e: unknown) {
 // ---------- transport ----------
 
 export class RpcError extends Error {}
+
+/** The database migration that adds this function hasn't been applied yet (right after a deploy). */
+const notDeployedYet = (e: unknown) => e instanceof RpcError && /could not find the function/i.test(e.message);
 
 /**
  * Call a Postgres function through Supabase's REST endpoint. Plain fetch (not supabase-js)
