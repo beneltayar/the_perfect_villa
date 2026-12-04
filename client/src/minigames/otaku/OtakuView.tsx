@@ -25,6 +25,7 @@ import {
   tierOf,
   upgradeCost,
 } from './logic';
+import { IftachSvg } from './IftachSvg';
 
 const COLOR = CURRENCIES.sakura.color;
 
@@ -123,12 +124,56 @@ function ShelvesTab() {
   const visible = CATS.filter((c) => s.games.otaku.shelves[c.id].owned > 0 || isCatAvailable(s, c.id));
   return (
     <>
+      <ShopCounter />
       <div class="row between">
         <span class="muted small">Restock shelves as soon as they empty.</span>
         <BuyAmtToggle />
       </div>
       {visible.map((c) => (s.games.otaku.shelves[c.id].owned > 0 ? <ShelfCard key={c.id} cat={c} /> : <LockedShelf key={c.id} cat={c} />))}
     </>
+  );
+}
+
+const IFTACH_SAYS = [
+  'Irasshaimase! Welcome in!',
+  'Volume 1 is the gateway drug.',
+  "No, it's not a body pillow. It's a collectible.",
+  'Every figure is a limited edition if you squint.',
+  'Subs or dubs? Wrong answer gets you a coupon.',
+  'I read the manga before it was cool.',
+  'Shelf space is my love language.',
+];
+
+/** What Iftach says from behind the counter: urgent things first, otherwise a quip that changes every few seconds. */
+function iftachSays(s: ReturnType<typeof useGame>): string {
+  const o = s.games.otaku;
+  const empty = CATS.find((c) => o.shelves[c.id].owned > 0 && o.shelves[c.id].stock <= 0);
+  if (empty) return `The ${empty.name.toLowerCase()} shelf is empty! Restock before they riot!`;
+  const hot = CATS.find((c) => c.id === o.hype.cat)!;
+  if (o.hype.phase === 'active') return `${hot.name} are flying off the shelves! ${hot.icon}`;
+  if (o.hype.phase === 'announce') return `New season coming. Stock up on ${hot.name.toLowerCase()}!`;
+  return IFTACH_SAYS[Math.floor(Date.now() / 9000) % IFTACH_SAYS.length];
+}
+
+function ShopCounter() {
+  const s = useGame();
+  return (
+    <div class="otaku-counter">
+      <div class="noren">
+        {['漫', '画', '屋'].map((k) => (
+          <span key={k}>{k}</span>
+        ))}
+      </div>
+      <IftachSvg body cls="counter-iftach" />
+      <div class="counter-top">
+        <span class="register">🧾</span>
+        <span class="figure">🎎</span>
+      </div>
+      <div class="iftach-bubble">
+        <b>Iftach</b>
+        <span>{iftachSays(s)}</span>
+      </div>
+    </div>
   );
 }
 

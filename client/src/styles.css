@@ -404,6 +404,111 @@ main {
   border: 1px solid #ff6a3d;
 }
 
+/* Iftach behind the shop counter */
+.otaku-counter {
+  position: relative;
+  height: 134px;
+  margin: 6px 0 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(#fbe3ec, #f4c6d6);
+}
+.otaku-counter .noren {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 20px;
+  display: flex;
+  gap: 3px;
+  padding: 0 8px;
+  background: #3b3f8f;
+}
+.otaku-counter .noren span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 0 0 4px 4px;
+  background: #3b3f8f;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.otaku-counter .iftach-svg {
+  display: block;
+}
+.counter-iftach {
+  position: absolute;
+  left: 12px;
+  bottom: -8px;
+  width: 86px;
+  animation: iftach-bob 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.otaku-counter .counter-top {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 26px;
+  background: linear-gradient(#b07443, #8a552c);
+  border-top: 3px solid #d39a62;
+  display: flex;
+  align-items: flex-start;
+  padding-left: 104px;
+  gap: 8px;
+}
+.otaku-counter .counter-top span {
+  margin-top: -16px;
+  font-size: 1.2rem;
+}
+.otaku-counter .figure {
+  margin-left: auto;
+  margin-right: 12px;
+}
+.iftach-bubble {
+  position: absolute;
+  left: 108px;
+  right: 10px;
+  top: 34px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2a1a22;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px #0002;
+  z-index: 1;
+}
+.iftach-bubble b {
+  font-size: 0.68rem;
+  color: #c2185b;
+}
+.iftach-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 14px;
+  border: 7px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
+@keyframes iftach-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .counter-iftach {
+    animation: none;
+  }
+}
+
 /* ---------- hub ---------- */
 .villa-card {
   text-align: center;
