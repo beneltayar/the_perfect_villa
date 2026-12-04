@@ -3810,6 +3810,29 @@ main {
     background-position: -16px 62px;
   }
 }
+.cabbage-shower {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 10px;
+}
+.falling-cabbage {
+  position: absolute;
+  top: -2rem;
+  animation: cabbage-fall 1.6s linear infinite;
+  filter: drop-shadow(0 2px 2px #0006);
+}
+@keyframes cabbage-fall {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(calc(100cqh + 3rem)) rotate(var(--spin, 360deg));
+  }
+}
 
 /* Puff Puff Pass: the lounge fills with a slow haze. */
 .lounge-wrap.passing {
@@ -3838,6 +3861,10 @@ main {
   .field-wrap.raining::after,
   .lounge-wrap.passing::after {
     animation: none;
+  }
+  .falling-cabbage {
+    animation: none;
+    top: var(--y);
   }
   .boost-card .boost-burst {
     display: none;

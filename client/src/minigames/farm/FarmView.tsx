@@ -474,6 +474,34 @@ function Field() {
           </div>
         );
       })}
+      {raining(s) && <CabbageShower />}
+    </div>
+  );
+}
+
+/** Fixed positions, so the shower doesn't jump around on every re-render. */
+const DROPS = Array.from({ length: 14 }, (_, k) => ({
+  left: (k * 37 + 11) % 96,
+  delay: ((k * 0.53) % 1.6).toFixed(2),
+  dur: (1.3 + ((k * 0.29) % 0.8)).toFixed(2),
+  size: 1 + ((k * 7) % 5) / 8,
+  spin: k % 2 ? 1 : -1,
+  y: (k * 23) % 85,
+}));
+
+/** Cabbage Rain: cabbages tumble out of the sky over the field. */
+function CabbageShower() {
+  return (
+    <div class="cabbage-shower" aria-hidden="true">
+      {DROPS.map((d, k) => (
+        <span
+          key={k}
+          class="falling-cabbage"
+          style={{ left: `${d.left}%`, animationDelay: `${d.delay}s`, animationDuration: `${d.dur}s`, fontSize: `${d.size}rem`, ['--spin' as string]: `${d.spin * 360}deg`, ['--y' as string]: `${d.y}%` }}
+        >
+          🥬
+        </span>
+      ))}
     </div>
   );
 }
