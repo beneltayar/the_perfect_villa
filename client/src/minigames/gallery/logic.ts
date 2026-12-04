@@ -1,3 +1,4 @@
+import { boostMult, fireBoost, tickBoost } from '../../engine/boost';
 import { D, Decimal } from '../../engine/decimal';
 import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
@@ -113,8 +114,12 @@ export function frameUnits(s: GameState, i: number): number {
 
 /** Inspiration/s from one frame. */
 export function frameRate(s: GameState, i: number): Decimal {
-  return D(frameUnits(s, i) * lightsMult(s)).mul(incomeMult(s, 'gallery'));
+  return D(frameUnits(s, i) * lightsMult(s) * openingMult(s)).mul(incomeMult(s, 'gallery'));
 }
+
+/** Opening Night: Amit throws a party in the gallery and the critics pay double for a while. */
+export const openingMult = (s: GameState): number => boostMult(gal(s).opening);
+export const openingNight = (s: GameState): boolean => fireBoost(gal(s).opening);
 
 export function inspirationRate(s: GameState): Decimal {
   return gal(s).frames.reduce((a, _, i) => a.add(frameRate(s, i)), D(0));
@@ -189,6 +194,7 @@ export function buyUpgrade(s: GameState, id: GalUpgId): boolean {
 function tick(s: GameState, ctx: TickCtx, dt: number): void {
   const income = inspirationRate(s).mul(dt);
   if (income.gt(0)) ctx.earn('inspiration', income);
+  tickBoost(gal(s).opening, dt);
 }
 
 /** Export power: a famous gallery puts everyone's business on the map. */

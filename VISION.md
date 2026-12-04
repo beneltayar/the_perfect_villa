@@ -101,6 +101,11 @@ Every mini game follows the same contract so we can add new ones quickly:
   your hands one at a time (a booking agent, a paralegal, a waiter). When the whole loop is
   automated, the game runs offline. Tapping should always beat the automation a little,
   so playing actively still pays.
+- **Installing something new takes a little hands-on work.** A new upgrade shouldn't just
+  appear: you plant the new seeds in Eli's field, paint the new design in Amit's gallery,
+  seat the new celebrity in Irit's studio, slot the new part into Benel's rig. The purchase
+  is the promise; the hands-on step is the payoff, and it's where the player sees what
+  they bought.
 - **A temporary boost that rewards coming back.** Something you trigger by hand that
   multiplies income for a short while, then needs a cooldown: Ido's DJ set, Daniella's
   "Objection!", Avramoon's satellites. It gives a reason to open the game again later,
@@ -171,6 +176,8 @@ A PC-building puzzle instead of a generator list.
   Prices are fixed (written in units of a typical player's opening income), so a player
   who arrives stronger blazes through the early catalogue: progress elsewhere is never
   punished by higher prices here.
+- **Temporary boost:** **WiFi Surge**: Benel reboots the router and every Bit flows twice
+  as fast for 30 seconds, then a 2½-minute cooldown.
 - **Tiers:**
   1. *Garage Build:* 4 motherboards, CPUs, RAM, GPUs, drives, FPGA, LAN card.
   2. *Overclocking (villa stage 3):* fans and coolers on fan headers multiply the CPUs and
@@ -224,6 +231,8 @@ A PC-building puzzle instead of a generator list.
 - **Amit:** Spotlights (×1.5 per level), Steady Hand (wider lines), Perfectionist
   (95%+ paintings earn more); tier 2 adds Famous Name (×2 per level) and an Apprentice
   who copies your best painting into weaker frames at 75% quality.
+- **Temporary boost:** **Opening Night**: Amit throws an opening and the critics pay double:
+  every painting earns ×2 for 30 seconds, then a 2½-minute cooldown.
 - **Tiers:**
   1. *Studio* (villa stage 4): six designs, six frames.
   2. *Masterpieces* (villa stage 5): four harder designs, three more frames.
@@ -253,6 +262,9 @@ A PC-building puzzle instead of a generator list.
   On bare soil the field shows how much planting the selected seed there would help.
 - **Eli eats cabbage:** feeding him is the endless sink. Every helping makes every crop
   earn +10%, doubling at the shared milestones.
+- **Temporary boost:** **Cabbage Rain**: Eli does his rain dance. For 30 seconds every tile
+  is watered and crops grow twice as fast (harvest by hand to cash in early), then a
+  2½-minute cooldown.
 - **Tiers:**
   1. *Backyard Patch* (villa stage 5): six varieties, a field up to 6×6, 8 sprinklers,
      Basket, Seed Drill, Compost Heap (×1.5 per level).
@@ -281,6 +293,8 @@ A PC-building puzzle instead of a generator list.
   offline), more couches, Premium Coals (the endless sink: +10% per bag, doubling at
   milestones), shisha types (pipes: each new one multiplies everything) and tastes
   (flavours: each one pays ×100 more; customers order from your newest three or four).
+- **Temporary boost:** **Puff Puff Pass**: Schneider passes the hookah round the room. For 30
+  seconds puffs are ×2 and nobody waiting walks out, then a 2½-minute cooldown.
 - **Tiers:**
   1. *Corner Lounge* (villa stage 6): six flavours, four pipes, 12 couches, 3 waiters.
   2. *VIP Nights* (villa stage 7): four flavours, two pipes, more couches and waiters,

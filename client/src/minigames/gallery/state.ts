@@ -1,4 +1,5 @@
 import type { GalUpgId } from './config';
+import { newBoost, type Boost } from '../../engine/boost';
 
 export interface GalFrame {
   /** The painting hanging in it (null = empty), and how well it was painted (0..1). */
@@ -16,6 +17,8 @@ export interface GalleryState {
   best: Record<string, number>;
   upg: Record<GalUpgId, number>;
   buyAmt: 1 | 10 | 'max';
+  /** Opening Night: every painting earns ×2 for a while. */
+  opening: Boost;
 }
 
 export function newGallery(): GalleryState {
@@ -25,5 +28,6 @@ export function newGallery(): GalleryState {
     best: {},
     upg: { lights: 0, steady: 0, master: 0, fame: 0, apprentice: 0 },
     buyAmt: 1,
+    opening: newBoost(),
   };
 }

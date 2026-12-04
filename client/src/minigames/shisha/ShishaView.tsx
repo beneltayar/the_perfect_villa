@@ -30,6 +30,8 @@ import {
   type Flavor,
 } from './config';
 import {
+  passLive,
+  puffPuffPass,
   buyCoal,
   buyPipe,
   buySeat,
@@ -73,7 +75,8 @@ import {
   upgradeShown,
 } from './logic';
 import type { Customer } from './state';
-import { coalSound, pickSound, seatSound, serveSound, tipSound, walkoutSound, wrongSound } from './sfx';
+import { coalSound, passSound, pickSound, seatSound, serveSound, tipSound, walkoutSound, wrongSound } from './sfx';
+import { BoostCard } from '../../ui/BoostCard';
 
 const COLOR = CURRENCIES.puffs.color;
 const face = (c: Customer) => FACES[c.id % FACES.length];
@@ -219,6 +222,7 @@ function BarTab() {
   const nextS = nextSeat(s);
   return (
     <>
+      <PassCard />
       <div class={'door' + tut(s, 'shisha-door')}>
         <span class="door-label">🚪</span>
         {queue(s).map((c) => (
@@ -230,7 +234,7 @@ function BarTab() {
         {queue(s).length === 0 && <span class="muted small">Nobody waiting…</span>}
       </div>
       <div class="muted small pad">{picked ? `Pick a couch for them. A ${picked.color < 0 ? 'VIP couch' : `${COLORS[picked.color].name.toLowerCase()} couch`} pays ×${picked.color < 0 ? MATCH_MULT * VIP_MULT : MATCH_MULT}.` : 'Tap someone at the door, then a couch.'}</div>
-      <div class="lounge-wrap">
+      <div class={'lounge-wrap' + (passLive(s) ? ' passing' : '')}>
         <div class="bar-floor">
           <SchneiderCouch />
           {seatIds(s).map((id) => {
@@ -321,6 +325,25 @@ function BarTab() {
         Served {b.served} · walked out {b.lost}
       </div>
     </>
+  );
+}
+
+function PassCard() {
+  const s = useGame();
+  return (
+    <BoostCard
+      cls="pass-card"
+      boost={s.games.shisha.pass}
+      fire={puffPuffPass}
+      sound={passSound}
+      name="Puff Puff Pass"
+      art={<SchneiderSvg puff cls="pass-face" />}
+      idle="Schneider passes the hookah round: puffs ×2 and nobody walks out, for 30s."
+      live="The hookah's going round! Puffs ×2, and everyone waits happily."
+      button="💨 Pass it on"
+      liveButton="💨"
+      burst="PUFF PUFF PASS!"
+    />
   );
 }
 

@@ -1,3 +1,4 @@
+import { boostMult, fireBoost, tickBoost } from '../../engine/boost';
 import { D, Decimal } from '../../engine/decimal';
 import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
@@ -263,7 +264,11 @@ export function rigPower(s: GameState, st = rigStats(s)): number {
   );
 }
 
-export const bitsRate = (s: GameState): Decimal => D(rigPower(s)).mul(incomeMult(s, 'battlestation'));
+export const bitsRate = (s: GameState): Decimal => D(rigPower(s)).mul(incomeMult(s, 'battlestation')).mul(surgeMult(s));
+
+/** WiFi Surge: Benel reboots the router and every Bit flows twice as fast for a while. */
+export const surgeMult = (s: GameState): number => boostMult(bs(s).surge);
+export const wifiSurge = (s: GameState): boolean => fireBoost(bs(s).surge);
 
 // ---------- upgrades ----------
 
@@ -295,6 +300,7 @@ export function buyUpgrade(s: GameState, id: BsUpgId): boolean {
 function tick(s: GameState, ctx: TickCtx, dt: number): void {
   const income = bitsRate(s).mul(dt);
   if (income.gt(0)) ctx.earn('bits', income);
+  tickBoost(bs(s).surge, dt);
 }
 
 /** Export power: lifetime Bits, amplified by network cards. */

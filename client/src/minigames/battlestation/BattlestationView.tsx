@@ -9,6 +9,7 @@ import { act, setUi, toast, ui, useGame, type BsTab } from '../../ui/store';
 import type { GameState } from '../../engine/state';
 import { BS_UPGRADES, KIND_META, PARTS, PORT_META, TIER_NAMES, partDef, workbenchSize, type PartDef, type PartKind } from './config';
 import {
+  wifiSurge,
   benchCost,
   benchMaxed,
   benchSize,
@@ -40,6 +41,8 @@ import {
 import { DX, DY, type Port, type Shape } from './shapes';
 import type { Item } from './state';
 import { BenelSvg } from './BenelSvg';
+import { BoostCard } from '../../ui/BoostCard';
+import { surgeSound } from './sfx';
 
 const COLOR = CURRENCIES.bits.color;
 const KIND_ORDER: PartKind[] = ['board', 'cpu', 'ram', 'gpu', 'storage', 'fpga', 'nic', 'cooler'];
@@ -119,12 +122,32 @@ function BuildTab() {
   return (
     <>
       <BenelDesk />
+      <SurgeCard />
       <HowItWorks />
       <Bench />
       <ActionBar />
       <BenchUpgrade />
       <Supplier />
     </>
+  );
+}
+
+function SurgeCard() {
+  const s = useGame();
+  return (
+    <BoostCard
+      cls="surge-card"
+      boost={s.games.battlestation.surge}
+      fire={wifiSurge}
+      sound={surgeSound}
+      name="WiFi Surge"
+      art="📶"
+      idle="Benel reboots the router: Bits ×2 for 30s."
+      live="Full bars! Every Bit flows twice as fast."
+      button="📶 Surge!"
+      liveButton="⚡"
+      burst="WIFI SURGE!"
+    />
   );
 }
 

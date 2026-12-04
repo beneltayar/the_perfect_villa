@@ -1,4 +1,5 @@
 import type { ShishaUpgId } from './config';
+import { newBoost, type Boost } from '../../engine/boost';
 
 export type Phase = 'queue' | 'order' | 'smoke';
 
@@ -38,6 +39,8 @@ export interface ShishaState {
   buyAmt: 1 | 10 | 'max';
   served: number;
   lost: number;
+  /** Puff Puff Pass: puffs ×2 and nobody walks out, for a while. */
+  pass: Boost;
 }
 
 export function newShisha(): ShishaState {
@@ -56,5 +59,6 @@ export function newShisha(): ShishaState {
     buyAmt: 1,
     served: 0,
     lost: 0,
+    pass: newBoost(),
   };
 }

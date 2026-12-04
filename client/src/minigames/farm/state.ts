@@ -1,4 +1,5 @@
 import { GRID, type FarmUpgId } from './config';
+import { newBoost, type Boost } from '../../engine/boost';
 
 export interface Tile {
   /** The variety growing here (null = bare soil). */
@@ -25,6 +26,8 @@ export interface FarmState {
   buyAmt: 1 | 10 | 'max';
   harvests: number;
   giants: number;
+  /** Cabbage Rain: every tile is watered and crops grow ×2 for a while. */
+  rain: Boost;
 }
 
 export const emptyTile = (): Tile => ({ crop: null, spr: false, g: 0, wet: 0 });
@@ -40,5 +43,6 @@ export function newFarm(): FarmState {
     buyAmt: 1,
     harvests: 0,
     giants: 0,
+    rain: newBoost(),
   };
 }

@@ -41,3 +41,11 @@ export function clunkSound(): void {
   tone(240, 0.1, 'square', 0.03, 0, 0.6);
   noise(0.3, 1700, 0.05, 0.08);
 }
+
+/** Cabbage Rain: a rumble of thunder, then the downpour. */
+export function rainSound(): void {
+  tone(55, 0.7, 'sine', 0.12, 0, 0.6);
+  noise(0.5, 180, 0.08, 0, 'lowpass');
+  noise(1.6, 2400, 0.05, 0.25);
+  buzz([40, 30, 60]);
+}

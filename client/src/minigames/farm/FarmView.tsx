@@ -11,6 +11,8 @@ import { act, setUi, toast, ui, useGame, type FarmTab } from '../../ui/store';
 import { CropSvg, SprinklerSvg, type Mood } from './CropSvg';
 import { ELI_SAYS, FARM_UPGRADES, GIANT_MULT, GRID, SPRINKLER_UNLOCK, TIER_NAMES, VARIETIES, WET_SEC, variety, type Variety } from './config';
 import {
+  cabbageRain,
+  raining,
   boostOf,
   buyLand,
   buySprinkler,
@@ -44,7 +46,8 @@ import {
   type TapResult,
 } from './logic';
 import { EliSvg } from './EliSvg';
-import { clunkSound, comboSound, digSound, giantSound, harvestSound, munchSound, plantSound, waterSound } from './sfx';
+import { clunkSound, comboSound, digSound, giantSound, harvestSound, munchSound, plantSound, rainSound, waterSound } from './sfx';
+import { BoostCard } from '../../ui/BoostCard';
 
 const COLOR = CURRENCIES.cabbage.color;
 
@@ -100,6 +103,7 @@ function FieldTab() {
       <Toolbar />
       <ToolInfo />
       <Field />
+      <RainCard />
       {land && tierOf(s) >= land.tier && (
         <BuyButton
           s={s}
@@ -127,6 +131,25 @@ const nextSize = (s: ReturnType<typeof useGame>) => {
   const lv = s.games.farm.land + 1;
   return { w: 3 + Math.ceil(lv / 2), h: 3 + Math.floor(lv / 2) };
 };
+
+function RainCard() {
+  const s = useGame();
+  return (
+    <BoostCard
+      cls="rain-card"
+      boost={s.games.farm.rain}
+      fire={cabbageRain}
+      sound={rainSound}
+      name="Cabbage Rain"
+      art={<EliSvg cls="rain-eli" />}
+      idle="Eli does his rain dance: every tile watered and crops grow ×2 for 30s."
+      live="It's pouring! Everything's watered and growing twice as fast."
+      button="🌧️ Rain dance"
+      liveButton="🌧️"
+      burst="CABBAGE RAIN!"
+    />
+  );
+}
 
 function EliCard() {
   const s = useGame();
@@ -376,7 +399,7 @@ function Field() {
   }, [layout, tool.kind === 'seed' ? tool.crop : tool.kind]);
 
   return (
-    <div class="field-wrap">
+    <div class={'field-wrap' + (raining(s) ? ' raining' : '')}>
       <div
         class="field"
         style={{ gridTemplateColumns: `repeat(${w}, 1fr)` }}

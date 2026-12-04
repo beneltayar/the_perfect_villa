@@ -1,5 +1,6 @@
 import { D, Decimal } from '../../engine/decimal';
 import type { BsUpgId } from './config';
+import { newBoost, type Boost } from '../../engine/boost';
 
 /** A part you own. Placed parts sit on the workbench; the rest wait in the parts bin. */
 export interface Item {
@@ -22,6 +23,8 @@ export interface BattleState {
   upg: Record<BsUpgId, number>;
   /** Part models the player has already been told about (for "new" badges). */
   seen: string[];
+  /** WiFi Surge: Bits ×2 for a while. */
+  surge: Boost;
 }
 
 export function newBattle(): BattleState {
@@ -35,6 +38,7 @@ export function newBattle(): BattleState {
     nextUid: 3,
     upg: { overclock: 0, rgb: 0, paste: 0 },
     seen: ['breadboard', 'potato'],
+    surge: newBoost(),
   };
 }
 

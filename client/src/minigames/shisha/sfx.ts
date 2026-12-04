@@ -41,3 +41,10 @@ export function coalSound(): void {
   noise(0.25, 900, 0.07, 0, 'highpass');
   tone(90, 0.2, 'sine', 0.05, 0, 1.4);
 }
+
+/** Puff Puff Pass: the hookah bubbles, then a long exhale. */
+export function passSound(): void {
+  for (let k = 0; k < 5; k++) tone(180 + Math.random() * 120, 0.08, 'sine', 0.05, k * 0.09, 1.8);
+  noise(0.8, 900, 0.05, 0.45, 'lowpass');
+  buzz([20, 20, 20]);
+}

@@ -1,3 +1,4 @@
+import { boostLive, boostMult, fireBoost, tickBoost } from '../../engine/boost';
 import { D, Decimal } from '../../engine/decimal';
 import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
@@ -101,19 +102,19 @@ export const schneiderUnits = (s: GameState): number => bestTaste(s).value * bar
 const smokingUnits = (s: GameState): number => bar(s).customers.reduce((a, c) => a + (c.phase === 'smoke' ? customerUnits(s, c) : 0), 0);
 
 /** What a customer pays themselves; Schneider takes the rest (he smokes along with every guest). */
-export const customerRate = (s: GameState, c: Customer): Decimal => D(customerUnits(s, c) * (1 - SCHNEIDER_SHARE)).mul(incomeMult(s, 'shisha'));
+export const customerRate = (s: GameState, c: Customer): Decimal => D(customerUnits(s, c) * (1 - SCHNEIDER_SHARE)).mul(incomeMult(s, 'shisha') * passMult(s));
 
 /** Schneider's couch: his own pipe plus his share of everyone smoking. */
-export const schneiderRate = (s: GameState): Decimal => D(schneiderUnits(s) + SCHNEIDER_SHARE * smokingUnits(s)).mul(incomeMult(s, 'shisha'));
+export const schneiderRate = (s: GameState): Decimal => D(schneiderUnits(s) + SCHNEIDER_SHARE * smokingUnits(s)).mul(incomeMult(s, 'shisha') * passMult(s));
 
 /** Puffs per second right now, from everyone smoking (Schneider included). */
-export const puffRate = (s: GameState): Decimal => D(schneiderUnits(s) + smokingUnits(s)).mul(incomeMult(s, 'shisha'));
+export const puffRate = (s: GameState): Decimal => D(schneiderUnits(s) + smokingUnits(s)).mul(incomeMult(s, 'shisha') * passMult(s));
 
 /** What a full bar of matched customers on the top flavour would pay per second, with tips. */
 export function fullBarRate(s: GameState): Decimal {
   const b = bar(s);
   const u = schneiderUnits(s) + bestTaste(s).value * barMult(s) * MATCH_MULT * (b.seats + b.vipSeats * VIP_MULT) * (1 + tipRate(s));
-  return D(u).mul(incomeMult(s, 'shisha'));
+  return D(u).mul(incomeMult(s, 'shisha') * passMult(s));
 }
 
 // ---------- customers ----------
@@ -204,12 +205,13 @@ function tick(s: GameState, ctx: TickCtx, dt: number): void {
   while (b.work >= 1 && waiterAct(s)) b.work -= 1;
   b.work = Math.min(b.work, Math.max(1, b.waiters));
 
-  const mult = incomeMult(s, 'shisha');
+  const mult = incomeMult(s, 'shisha') * passMult(s);
+  const passing = passLive(s);
   ctx.earn('puffs', D(schneiderUnits(s) * dt).mul(mult));
   const gone: Customer[] = [];
   for (const c of b.customers) {
     if (c.phase !== 'smoke') {
-      c.t -= dt;
+      if (!passing) c.t -= dt;
       if (c.t <= 0) {
         gone.push(c);
         b.lost++;
@@ -231,7 +233,13 @@ function tick(s: GameState, ctx: TickCtx, dt: number): void {
     }
   }
   if (gone.length) b.customers = b.customers.filter((c) => !gone.includes(c));
+  tickBoost(b.pass, dt);
 }
+
+/** Puff Puff Pass: Schneider passes the hookah round the room. Puffs ×2, and nobody waiting gives up. */
+export const passLive = (s: GameState): boolean => boostLive(bar(s).pass);
+export const passMult = (s: GameState): number => boostMult(bar(s).pass);
+export const puffPuffPass = (s: GameState): boolean => fireBoost(bar(s).pass);
 
 // ---------- flavours ----------
 

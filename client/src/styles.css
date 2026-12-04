@@ -3671,3 +3671,175 @@ main {
     animation: none;
   }
 }
+
+/* ---------- temporary boosts (ui/BoostCard) ---------- */
+.boost-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid #ffffff1a;
+}
+.boost-card .boost-art {
+  flex: none;
+  width: 44px;
+  font-size: 2rem;
+  line-height: 1;
+  text-align: center;
+}
+.boost-card .boost-art svg {
+  width: 44px;
+  height: auto;
+  display: block;
+}
+.boost-card .boost-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.boost-card .boost-btn {
+  flex: none;
+  max-width: 42%;
+  min-height: 48px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--boost, #7c3aed);
+  border-color: #ffffff55;
+}
+.boost-card .boost-btn:disabled {
+  background: var(--panel);
+  color: inherit;
+}
+.boost-card .boost-btn.on {
+  background: #fde047;
+  color: #422006;
+  opacity: 1;
+}
+.boost-card.live {
+  border-color: var(--boost, #7c3aed);
+  box-shadow: 0 0 14px -2px var(--boost, #7c3aed);
+  animation: boost-glow 1.2s ease-in-out infinite alternate;
+}
+.boost-card .boost-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  padding: 3px 10px;
+  white-space: nowrap;
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  background: var(--boost, #7c3aed);
+  border: 3px solid #fde047;
+  border-radius: 8px;
+  pointer-events: none;
+  animation: objection-slam 1.4s ease-out forwards;
+}
+.surge-card {
+  --boost: #0891b2;
+}
+.surge-card.live .boost-art {
+  animation: surge-pulse 0.5s ease-in-out infinite alternate;
+}
+.opening-card {
+  --boost: #7c3aed;
+}
+.opening-card.live .boost-art {
+  animation: clink 0.9s ease-in-out infinite;
+}
+.rain-card {
+  --boost: #2563eb;
+}
+.pass-card {
+  --boost: #64748b;
+}
+.pass-card.live .boost-art {
+  animation: clink 1.6s ease-in-out infinite;
+}
+@keyframes boost-glow {
+  to {
+    box-shadow: 0 0 22px 2px var(--boost, #7c3aed);
+  }
+}
+@keyframes surge-pulse {
+  from {
+    transform: scale(0.9);
+    filter: drop-shadow(0 0 0 #22d3ee);
+  }
+  to {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px #22d3ee);
+  }
+}
+@keyframes clink {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+/* Cabbage Rain: drops fall over the whole field. */
+.field-wrap.raining {
+  position: relative;
+}
+.field-wrap.raining::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 10px;
+  background-image: repeating-linear-gradient(105deg, transparent 0 14px, #93c5fd66 14px 15px, transparent 15px 31px);
+  background-size: 62px 62px;
+  animation: rainfall 0.45s linear infinite;
+}
+@keyframes rainfall {
+  to {
+    background-position: -16px 62px;
+  }
+}
+
+/* Puff Puff Pass: the lounge fills with a slow haze. */
+.lounge-wrap.passing {
+  position: relative;
+}
+.lounge-wrap.passing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 30% 40%, #e2e8f033, transparent 60%), radial-gradient(ellipse at 75% 65%, #e2e8f02a, transparent 55%);
+  animation: haze 3s ease-in-out infinite alternate;
+}
+@keyframes haze {
+  to {
+    transform: translateX(6%);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boost-card.live,
+  .boost-card .boost-burst,
+  .boost-card.live .boost-art,
+  .field-wrap.raining::after,
+  .lounge-wrap.passing::after {
+    animation: none;
+  }
+  .boost-card .boost-burst {
+    display: none;
+  }
+}

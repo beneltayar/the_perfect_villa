@@ -9,8 +9,11 @@ import { act, setUi, toast, ui, useGame, type GalTab } from '../../ui/store';
 import { AmitSvg } from './AmitSvg';
 import { ArtSvg } from './ArtSvg';
 import { Easel } from './Easel';
+import { BoostCard } from '../../ui/BoostCard';
+import { openingSound } from './sfx';
 import { AMIT_UPGRADES, ARTS, MASTER_Q, TIER_NAMES, artDef, type ArtDef } from './config';
 import {
+  openingNight,
   apprenticeLifts,
   buyCount,
   buyFrame,
@@ -137,12 +140,32 @@ function AmitStudio() {
   );
 }
 
+function OpeningCard() {
+  const s = useGame();
+  return (
+    <BoostCard
+      cls="opening-card"
+      boost={s.games.gallery.opening}
+      fire={openingNight}
+      sound={openingSound}
+      name="Opening Night"
+      art="🥂"
+      idle="Amit throws an opening: every painting earns ×2 for 30s."
+      live="The critics are in! Every painting earns double."
+      button="🥂 Open the doors"
+      liveButton="📸"
+      burst="OPENING NIGHT!"
+    />
+  );
+}
+
 function WallTab() {
   const s = useGame();
   const g = s.games.gallery;
   return (
     <>
       <AmitStudio />
+      <OpeningCard />
       <div class="row between">
         <span class="muted small">{g.frames.length} frames. Gild a frame to multiply what its painting earns.</span>
         <BuyAmtToggle />

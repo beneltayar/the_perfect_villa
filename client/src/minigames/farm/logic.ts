@@ -1,3 +1,4 @@
+import { boostLive, boostMult, fireBoost, tickBoost } from '../../engine/boost';
 import { D, Decimal } from '../../engine/decimal';
 import type { GameState } from '../../engine/state';
 import type { MinigameModule, TickCtx } from '../../engine/types';
@@ -158,7 +159,11 @@ export function plantGain(s: GameState, i: number, crop: string, base = fieldUni
   return base > 0 ? after / base : Infinity;
 }
 
-export const isWet = (s: GameState, i: number, ev = evaluate(s)): boolean => farm(s).tiles[i].wet > 0 || ev.sprinkled[i];
+export const isWet = (s: GameState, i: number, ev = evaluate(s)): boolean => farm(s).tiles[i].wet > 0 || ev.sprinkled[i] || raining(s);
+
+/** Cabbage Rain: Eli does a rain dance; every tile is watered and crops grow twice as fast. */
+export const raining = (s: GameState): boolean => boostLive(farm(s).rain);
+export const cabbageRain = (s: GameState): boolean => fireBoost(farm(s).rain);
 export const isRipe = (t: Tile): boolean => !!t.crop && t.g >= 1;
 
 // ---------- tile actions ----------
@@ -360,11 +365,12 @@ export function buyUpgrade(s: GameState, id: FarmUpgId): boolean {
 function tick(s: GameState, ctx: TickCtx, dt: number): void {
   const f = farm(s);
   const ev = evaluate(s);
+  const rain = raining(s);
   for (const i of owned(s)) {
     const t = f.tiles[i];
     if (t.crop && !t.spr && t.g < 1) {
-      const wetSec = ev.sprinkled[i] ? dt : Math.min(dt, t.wet);
-      t.g += wetSec * growRate(s, i, ev);
+      const wetSec = ev.sprinkled[i] || rain ? dt : Math.min(dt, t.wet);
+      t.g += wetSec * growRate(s, i, ev) * boostMult(f.rain);
     }
     t.wet = Math.max(0, t.wet - dt);
     if (!t.crop || t.g < 1) continue;
@@ -380,6 +386,7 @@ function tick(s: GameState, ctx: TickCtx, dt: number): void {
     collect(s, t, n, giant);
     if (!ctx.offline) listeners.forEach((l) => l({ i, amount, giant, crop }));
   }
+  tickBoost(f.rain, dt);
 }
 
 /** Export power: everyone in the villa eats better. */
