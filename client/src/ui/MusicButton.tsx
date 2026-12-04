@@ -1,15 +1,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { musicSettings, nowPlaying, onMusicChange, setMusicOn, setMusicView, setMusicVolume } from '../audio/music';
-import { ui } from './store';
+import { musicSettings, nowPlaying, onMusicChange, setMusicOn, setMusicVolume } from '../audio/music';
 
-/** 🎵 in the top bar: music on/off, volume, and what's playing. Also tells the music which screen is up. */
+/** 🎵 in the top bar: music on/off, volume, and what's playing. */
 export function MusicButton() {
   const [open, setOpen] = useState(false);
   const [, setV] = useState(0);
   const box = useRef<HTMLDivElement>(null);
-  const view = ui.view;
 
-  useEffect(() => setMusicView(view), [view]);
   useEffect(() => onMusicChange(() => setV((v) => v + 1)), []);
   useEffect(() => {
     if (!open) return;
