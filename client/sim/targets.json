@@ -3,13 +3,13 @@
   "stages": {
     "lot": { "active": 279, "semi": 630 },
     "foundations": { "active": 1578, "semi": 2580 },
-    "walls": { "active": 4074, "semi": 6540 },
-    "roof": { "active": 9541, "semi": 15180 },
-    "windows": { "active": 20979, "semi": 29580 },
-    "garden": { "active": 31892, "semi": 46320 },
-    "terrace": { "active": 42965, "semi": 61500 },
-    "pool": { "active": 54632, "semi": 81000 },
-    "lights": { "active": 70536, "semi": 105990 },
-    "guesthouse": { "active": 94186, "semi": 136890 }
+    "walls": { "active": 4147, "semi": 6540 },
+    "roof": { "active": 9529, "semi": 15180 },
+    "windows": { "active": 19894, "semi": 29580 },
+    "garden": { "active": 30712, "semi": 46320 },
+    "terrace": { "active": 38410, "semi": 61500 },
+    "pool": { "active": 46509, "semi": 81000 },
+    "lights": { "active": 57654, "semi": 105990 },
+    "guesthouse": { "active": 74135, "semi": 136890 }
   }
 }
