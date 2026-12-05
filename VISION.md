@@ -134,7 +134,8 @@ Every mini game follows the same contract so we can add new ones quickly:
      handle customs events).
   5. *Convention Booth:* timed convention events with special customers and
      cosplay contests.
-- **Global upgrades:** *Waifu Motivation* (all currencies ×1.5) and *Isekai Luck*
+- **Global upgrades:** *Waifu Motivation* (all currencies ×1.5, up to 21 levels: one more
+  than the other "all income" globals, which sets the pace of the whole game) and *Isekai Luck*
   (better rare-drop odds everywhere).
 - **Exports:** figures decorate the casino (more high rollers); fan art inspires the
   Gallery.
@@ -655,8 +656,10 @@ The game must stay balanced as mini games are added from 4 up to 16.
    re-prices upgrades a player is already climbing, and deep progress in one game keeps
    buying globals. (A steep `1.5^(2N)` rule was tried and walled off players who had gone
    far in the first games.) Power globals and exports both feed income back into itself.
-   Every "all income ×1.5" global has a flat cap of 20 levels, so the loop is always
-   finite and an old game's tab never turns into "check back for one more ×1.5". Once
+   Every "all income ×1.5" global has a flat cap of 20 levels (Waifu Motivation alone has
+   21: that one extra ×1.5, fed through the exports, makes every villa stage after the third
+   come about 1.5× sooner; saves that had already maxed it at 20 got the 21st level free on
+   load), so the loop is always finite and an old game's tab never turns into "check back for one more ×1.5". Once
    a game's globals are maxed, growth has to come from the newer games' own content
    (celeb ladder, Battlestation tiers), which is priced for that. A cap that rose with
    each villa stage was tried and dropped for exactly that reason. The simulator must

@@ -1,7 +1,7 @@
 import { backfillProgress } from './progress';
 import { Decimal } from './decimal';
 import { syncUnlocks } from './hub';
-import { newGame, type GameState } from './state';
+import { newGame, SAVE_VERSION, type GameState } from './state';
 
 const KEY = 'perfect-villa:save:v1';
 
@@ -41,8 +41,16 @@ export function deserialize(str: string): GameState {
   const base = newGame();
   if (!Array.isArray(raw.progress)) base.progress = [];
   const s = syncUnlocks(mergeDefaults(base, raw) as GameState);
+  migrate(s);
   backfillProgress(s);
   return s;
+}
+
+/** One-time changes for saves made by an older version of the game, by its `v`. */
+function migrate(s: GameState): void {
+  // v2: Waifu Motivation's cap went from 20 to 21. A player who had already maxed it gets the new level.
+  if (s.v < 2 && (s.globals['otaku.waifu'] ?? 0) >= 20) s.globals['otaku.waifu'] = 21;
+  s.v = SAVE_VERSION;
 }
 
 export function saveLocal(s: GameState): void {

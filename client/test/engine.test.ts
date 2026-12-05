@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { anyReady, catalogueReady, globalsReady, upgradesReady } from '../src/ui/shopDots';
 import { MILES_UNIT } from '../src/minigames/space/config';
 import { UPGRADES } from '../src/minigames/otaku/config';
-import { newGame } from '../src/engine/state';
+import { newGame, SAVE_VERSION } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { deserialize, serialize } from '../src/engine/save';
 import { simulateOffline } from '../src/engine/offline';
@@ -48,6 +48,21 @@ describe('save', () => {
     delete s.tutorial;
     const back = deserialize(JSON.stringify(s));
     expect(back.tutorial.step).toBe(0);
+  });
+
+  it('gives a v1 save that maxed Waifu Motivation (20) its new 21st level, once', () => {
+    const s = newGame(0);
+    s.v = 1;
+    s.globals['otaku.waifu'] = 20;
+    const back = deserialize(serialize(s));
+    expect(back.globals['otaku.waifu']).toBe(21);
+    expect(back.v).toBe(SAVE_VERSION);
+    // A current save at 20 has to buy the 21st level.
+    back.globals['otaku.waifu'] = 20;
+    expect(deserialize(serialize(back)).globals['otaku.waifu']).toBe(20);
+    // Below the old cap, nothing is given.
+    s.globals['otaku.waifu'] = 19;
+    expect(deserialize(serialize(s)).globals['otaku.waifu']).toBe(19);
   });
 
   it("gives an old save what its built stages unlock now (Irit's hub after stage 3)", () => {

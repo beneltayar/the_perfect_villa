@@ -16,7 +16,8 @@ import { newKitchen, type KitchenState } from '../minigames/kitchen/state';
 import { newStickers, type StickersState } from '../minigames/stickers/state';
 import { newEvilEye, type EvilEyeState } from '../minigames/evileye/state';
 
-export const SAVE_VERSION = 1;
+/** 2: Waifu Motivation's cap went from 20 to 21 (see migrate in engine/save). */
+export const SAVE_VERSION = 2;
 
 export type Wallet = Record<CurrencyId, Decimal>;
 

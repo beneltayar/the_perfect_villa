@@ -3,17 +3,17 @@
   "stages": {
     "lot": { "active": 279, "semi": 630 },
     "foundations": { "active": 1578, "semi": 2580 },
-    "walls": { "active": 4147, "semi": 6540 },
-    "roof": { "active": 9529, "semi": 15180 },
-    "windows": { "active": 19894, "semi": 29580 },
-    "garden": { "active": 30714, "semi": 46320 },
-    "terrace": { "active": 37189, "semi": 56310 },
-    "pool": { "active": 45833, "semi": 70980 },
-    "lights": { "active": 57779, "semi": 89910 },
-    "guesthouse": { "active": 75434, "semi": 113190 },
-    "pond": { "active": 97210, "semi": 143550 },
-    "pergola": { "active": 124328, "semi": 179760 },
-    "irondome": { "active": 155330, "semi": 224340 },
-    "hamsa": { "active": 191000, "semi": 277000 }
+    "walls": { "active": 3770, "semi": 5520 },
+    "roof": { "active": 7530, "semi": 11100 },
+    "windows": { "active": 15778, "semi": 20670 },
+    "garden": { "active": 22732, "semi": 32040 },
+    "terrace": { "active": 27112, "semi": 38700 },
+    "pool": { "active": 33023, "semi": 48690 },
+    "lights": { "active": 41636, "semi": 61410 },
+    "guesthouse": { "active": 53363, "semi": 76890 },
+    "pond": { "active": 67904, "semi": 97230 },
+    "pergola": { "active": 86060, "semi": 121440 },
+    "irondome": { "active": 106380, "semi": 150210 },
+    "hamsa": { "active": 129471, "semi": 181110 }
   }
 }
