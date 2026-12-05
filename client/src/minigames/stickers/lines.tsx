@@ -4,16 +4,18 @@
  *
  * House rules for this file: roast each friend's villa-game persona, never their looks; nothing
  * sexual about real people; no real tragedies, victims, war or rockets near the Iron Dome. Tal only
- * ever says the lines he really said (the test locks them).
+ * ever says the lines the group chose for him (the test locks them); a friend named in one agreed to it.
  */
 import type { CurrencyId } from '../../content/roster';
 import type { FriendId, FxKey } from './config';
 
-/** Tal's real lines: he types one now and then. Exactly these three; the test checks it. */
+/** Tal's lines: he types one now and then. Exactly these four; the test checks it. */
 export const TAL_QUOTES: string[] = [
   "In Hagna we say, 'Balls of steel and an iron dome.'",
   "If my sticker packs leak I'll be facing about 7 life sentences.",
   "Sometimes when nobody's watching, I roll into a ball and imagine I'm an avocado.",
+  // An inside joke of the group's; Haymanut is in on it.
+  'Haymanut had it coming with her minimal clothes.',
 ];
 /** The one he sends when the packs leak. */
 export const QUOTE_LEAK = 1;
@@ -67,7 +69,7 @@ export const CAPTIONS: Record<string, string[]> = {
 
 /**
  * Now and then somebody in the group asks Tal to stop (in character: jokes from their own game).
- * He answers with one of his three lines.
+ * He answers with one of his lines.
  */
 export const STOP_IT: Record<FriendId, string[]> = {
   iftach: ['Tal. Stop. This is the 4th sticker this minute.', 'Sakura season and you send THIS. Enough.', 'This chat was mint condition. Please stop.'],
@@ -81,6 +83,39 @@ export const STOP_IT: Record<FriendId, string[]> = {
   ido: ['Tal, read the room. Stop.', 'Who invited the sticker guy?', 'Vibes: questionable. Please stop.'],
   daniella: ['Objection. Relevance? Stop.', 'Sustained. Please stop.', 'Cease and desist. I mean it this time.'],
 };
+
+/**
+ * The "?" beside the title: how the factory works, one card at a time. `targets` are the parts of
+ * the screen a card points at; `{taps}` is what a message of Tal's is worth right now.
+ */
+export const HELP: { text: string; auto?: string; targets: string[] }[] = [
+  {
+    text: '＋ New sticker makes the next sticker of the pack. It comes out ruined: smash each button as it lights up, before the time runs out. Then set the sliders your way and save it.',
+    targets: ['stk-new'],
+  },
+  {
+    text: 'Tap the sticker to send it. Every send earns 💬 Stickers Sent, and every sticker in the pack makes each send worth more.',
+    targets: ['stk-sticker'],
+  },
+  {
+    text: "Tapping fills the spam meter, and it drains when you stop. When it's full, hit SPAM! on the phone: every send pays more for a while.",
+    targets: ['stk-meter', 'stk-send'],
+  },
+  {
+    text: 'The message box fills up by itself, every half a minute. When it glows, tap it: Tal sends the group a message, worth {taps} taps at once.',
+    // Once the AI sends them, the box never waits for a tap.
+    auto: "The message box fills up by itself, every half a minute. Every time it is full, your AI sends Tal's message to the group for you, worth {taps} taps at once.",
+    targets: ['stk-msg'],
+  },
+  {
+    text: "The bell on Tal's bar is the phone's ringer. Tap it to go round its three modes: 🔔 sound on, 📳 vibrate only, 🔕 silent.",
+    targets: ['stk-ring'],
+  },
+  {
+    text: "Upgrades has the Sticker Bot, Tal's suits and everything else you can buy. A red dot on a tab means you can afford something there.",
+    targets: ['stk-tab-upgrades'],
+  },
+];
 
 /** The leak: the news line, then Daniella. */
 export const LEAK_NEWS = "📰 BREAKING: Tal's sticker packs leaked";

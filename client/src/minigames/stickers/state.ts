@@ -32,6 +32,9 @@ export interface StickersState {
   spam: Boost;
   /** The spam meter, in taps: every tap fills it, and it drains while you aren't tapping. */
   meter: number;
+  /** Tal's message: the seconds it has been filling up (full at MSG_SEC), and how many were sent. */
+  msg: number;
+  msgs: number;
   /** The leak: 0 not yet, 1 it happened (the chat hasn't shown it), 2 seen. */
   leak: 0 | 1 | 2;
   /** Stickers sent in total (by hand and by bot), taps, "Forwarded many times" crits. */
@@ -50,6 +53,8 @@ export function newStickers(): StickersState {
     upg: { food: 0, internet: 0, flex: 0, ai: 0, admin: 0, determ: 0, antenna: 0, broadcast: 0 },
     spam: newBoost(),
     meter: 0,
+    msg: 0,
+    msgs: 0,
     leak: 0,
     sent: 0,
     taps: 0,

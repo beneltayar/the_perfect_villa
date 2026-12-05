@@ -188,16 +188,26 @@ export const STK_UPGRADES: StkUpgDef[] = [
   { id: 'food', name: 'Iron Dome Food', icon: '🥫', desc: 'The food in Hagna was awful. It made you stronger. Every tap sends +25% per level.', base: 800, growth: 17, max: 10, tier: 1 },
   { id: 'internet', name: 'Faster Internet', icon: '📶', desc: 'The Sticker Bot sends 25% faster per level, and stickers load quicker.', base: 6200, growth: 14, max: 12, tier: 1, maxT1: 10 },
   { id: 'flex', name: 'Overflexibility', icon: '🤸', desc: 'Two-handed sending: every tap sends one more sticker per level.', base: 2.1e6, growth: 3400, max: 3, tier: 1 },
-  { id: 'ai', name: 'AI (Artificial Indian)', icon: '🧑‍💻', desc: "The AI turned out to be a guy. He taps the sticker for you, slowly at first, and his taps count like yours: they fill the spam meter too.", base: 3.3e5, growth: 120, max: 5, tier: 1 },
-  { id: 'admin', name: 'Group Admin', icon: '👑', desc: 'Spam Session lasts 10s longer per level.', base: 1.2e5, growth: 120, max: 5, tier: 1 },
+  { id: 'ai', name: 'AI (Artificial Indian)', icon: '🧑‍💻', desc: "The AI turned out to be a guy. He taps the sticker for you, slowly at first, and his taps count like yours: they fill the spam meter too. From level 3 he also sends Tal's messages for you.", base: 3.3e5, growth: 120, max: 5, tier: 1 },
+  { id: 'admin', name: 'Group Admin', icon: '👑', desc: "Spam Session lasts 10s longer per level, and each of Tal's messages is worth 4 more taps.", base: 1.2e5, growth: 120, max: 5, tier: 1 },
   { id: 'determ', name: 'Determination', icon: '😤', desc: 'Tal never fully gives up: the spam meter never drains below 12% per level.', base: 2.5e5, growth: 76, max: 5, tier: 1 },
-  { id: 'antenna', name: 'Sticker Antenna', icon: '📡', desc: 'The radar doubles as a sticker antenna. Every send ×1.5 per level.', base: 2.7e15, growth: 11, max: 10, tier: 2 },
+  { id: 'antenna', name: 'Sticker Antenna', icon: '📡', desc: 'The Iron Dome radar doubles as a sticker antenna. Every send ×1.5 per level.', base: 2.7e15, growth: 11, max: 10, tier: 2 },
   { id: 'broadcast', name: 'Broadcast Lists', icon: '📣', desc: 'Spam Session pays +50% more per level.', base: 1.4e17, growth: 2000, max: 3, tier: 2 },
 ];
 export const stkUpgDef = (id: StkUpgId): StkUpgDef => STK_UPGRADES.find((u) => u.id === id)!;
 
 /** AI (Artificial Indian): the taps a second he makes for you at each level. They count like yours. */
 export const AI_TAPS = [0, 0.4, 0.7, 1, 1.5, 2];
+
+/**
+ * Tal's message: the message box fills up by itself, always in this many seconds (no upgrade
+ * hurries it). Full, one press sends a line of Tal's to the group, worth this many taps at
+ * once; Group Admin adds more per level. From this AI level on, the AI presses it for you.
+ */
+export const MSG_SEC = 30;
+export const MSG_TAPS = 15;
+export const MSG_TAPS_PER_ADMIN = 4;
+export const MSG_AI_LEVEL = 3;
 
 /** The sliders on a new cartoon sticker: Warp it, Make it AI, More offensive, Shittier. A toy: they never change earnings. */
 export type FxKey = 'w' | 'a' | 'o' | 's';

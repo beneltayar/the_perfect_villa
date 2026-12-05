@@ -16,6 +16,10 @@ import {
   FASHION,
   HAND_TAPS_PER_SEC,
   LEAK_AT,
+  MSG_AI_LEVEL,
+  MSG_SEC,
+  MSG_TAPS,
+  MSG_TAPS_PER_ADMIN,
   OFFICE,
   OFFICE_MULT,
   PLANS,
@@ -203,6 +207,27 @@ export function spamSession(s: GameState): boolean {
   return true;
 }
 
+// ---------- Tal's message ----------
+
+/** What one message is worth, in taps (Group Admin adds to it), and in Stickers Sent (with the average "Forwarded many times"). */
+export const msgTaps = (s: GameState): number => MSG_TAPS + MSG_TAPS_PER_ADMIN * stk(s).upg.admin;
+export const msgValue = (s: GameState): Decimal => tapValue(s).mul(msgTaps(s) * CRIT_EXPECTED);
+/** The message box is full (it only fills once there's a sticker to talk about). */
+export const msgReady = (s: GameState): boolean => stk(s).msg >= MSG_SEC && ownedIds(s).length > 0;
+/** The AI is good enough to send Tal's messages himself. */
+export const msgAuto = (s: GameState): boolean => stk(s).upg.ai >= MSG_AI_LEVEL;
+
+/** Press the full message box: Tal sends the group a message, worth a pile of taps at once. Returns what it paid. */
+export function sendMessage(s: GameState): Decimal | null {
+  const p = stk(s);
+  if (!msgReady(s)) return null;
+  const earned = msgValue(s);
+  earnNow(s, 'sent', earned);
+  p.msg = 0;
+  p.msgs++;
+  return earned;
+}
+
 // ---------- ladders and upgrades ----------
 
 /** The next rung of a ladder: its price, the tier it needs, and the index it moves you to. */
@@ -292,6 +317,16 @@ function tick(s: GameState, ctx: TickCtx, dt: number): void {
   if (taps > 0) {
     ctx.earn('sent', tapValue(s).mul(taps * CRIT_EXPECTED));
     p.sent += taps * (1 + p.upg.flex);
+  }
+  // Tal's message fills up by itself. Nobody pressed it and the AI can: he sends it (every one that came due, after a long time away).
+  if (ownedIds(s).length) {
+    p.msg += dt;
+    const due = Math.floor(p.msg / MSG_SEC);
+    if (due > 0 && msgAuto(s)) {
+      ctx.earn('sent', msgValue(s).mul(due));
+      p.msg -= due * MSG_SEC;
+      p.msgs += due;
+    } else p.msg = Math.min(MSG_SEC, p.msg);
   }
   const resting = p.spam.cd > 0;
   tickBoost(p.spam, dt);
