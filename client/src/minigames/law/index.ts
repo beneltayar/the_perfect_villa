@@ -4,6 +4,7 @@ import type { GameState } from '../../engine/state';
 import { LAW_GLOBALS, LAW_UPGRADES, STAFF, type LawUpgId } from './config';
 import { lawModule, nextOffice, staffCost, tierOf, upgradeCost, upgradeShown } from './logic';
 import { LawView } from './LawView';
+import { HOW_TO } from './howto';
 
 const can = (s: GameState, cost: Decimal | null | undefined) => !!cost && s.currencies.fees.gte(cost);
 
@@ -20,6 +21,9 @@ export const lawGame: GameDef = {
   },
   get globals() {
     return LAW_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return LawView;

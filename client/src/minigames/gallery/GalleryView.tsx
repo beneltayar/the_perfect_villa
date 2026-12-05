@@ -32,6 +32,7 @@ import {
   units,
   upgradeCost,
 } from './logic';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.inspiration.color;
 export const pct = (q: number) => `${Math.floor(q * 100)}%`;
@@ -48,7 +49,7 @@ export function GalleryView() {
   return (
     <section class="view game gallery" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🎨 Amit's Gallery</div>
+        <GameTitle game="gallery">🎨 Amit's Gallery</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'gallery'))}
         </div>

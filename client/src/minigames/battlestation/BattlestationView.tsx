@@ -44,6 +44,7 @@ import type { Item } from './state';
 import { BenelSvg } from './BenelSvg';
 import { BoostCard } from '../../ui/BoostCard';
 import { surgeSound } from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.bits.color;
 const KIND_ORDER: PartKind[] = ['board', 'cpu', 'ram', 'gpu', 'storage', 'fpga', 'nic', 'cooler'];
@@ -59,7 +60,7 @@ export function BattlestationView() {
   return (
     <section class="view game bs" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🖥️ Benel's Battlestation</div>
+        <GameTitle game="battlestation">🖥️ Benel's Battlestation</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'battlestation'))}
         </div>

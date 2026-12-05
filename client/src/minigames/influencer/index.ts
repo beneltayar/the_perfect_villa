@@ -2,6 +2,7 @@ import type { GameDef } from '../gameDef';
 import { INFL_GLOBALS } from './config';
 import { influencerModule } from './logic';
 import { InfluencerView } from './InfluencerView';
+import { HOW_TO } from './howto';
 
 export const influencerGame: GameDef = {
   id: 'influencer',
@@ -11,6 +12,9 @@ export const influencerGame: GameDef = {
   },
   get globals() {
     return INFL_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return InfluencerView;

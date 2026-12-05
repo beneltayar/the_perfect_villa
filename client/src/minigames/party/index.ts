@@ -4,6 +4,7 @@ import type { GameState } from '../../engine/state';
 import { CREW, PARTY_GLOBALS, PARTY_UPGRADES, type PartyUpgId } from './config';
 import { crewCost, nextBar, partyModule, tierOf, upgradeCost, upgradeShown } from './logic';
 import { PartyView } from './PartyView';
+import { HOW_TO } from './howto';
 
 const can = (s: GameState, cost: Decimal | null | undefined) => !!cost && s.currencies.vibes.gte(cost);
 
@@ -20,6 +21,9 @@ export const partyGame: GameDef = {
   },
   get globals() {
     return PARTY_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return PartyView;

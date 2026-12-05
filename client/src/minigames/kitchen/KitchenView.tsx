@@ -93,6 +93,7 @@ import {
 } from './logic';
 import { GrandmaSvg, RoniSvg, RollMark, leafPath } from './RoniSvg';
 import * as sfx from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.rolls.color;
 
@@ -124,7 +125,7 @@ export function KitchenView() {
   return (
     <section class="view game kitchen" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🫔 Roni's Grape Leaves</div>
+        <GameTitle game="kitchen">🫔 Roni's Grape Leaves</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'kitchen'))}
         </div>

@@ -46,6 +46,7 @@ import {
 import { DaniellaSvg } from './DaniellaSvg';
 import { OFFICE_MULT } from '../stickers/config';
 import { buySound, doorbellSound, fileSound, gavelSound, objectionSound, settleSound, signSound, winSound } from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.fees.color;
 type S = ReturnType<typeof useGame>;
@@ -72,7 +73,7 @@ export function LawView() {
   return (
     <section class="view game law" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">⚖️ Daniella's Law Firm</div>
+        <GameTitle game="law">⚖️ Daniella's Law Firm</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'law'))}
         </div>

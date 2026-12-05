@@ -4,6 +4,7 @@ import type { GameState } from '../../engine/state';
 import { STAFF, TRAVEL_GLOBALS, TRAVEL_UPGRADES, type TravelUpgId } from './config';
 import { nextVehicle, staffCost, tierOf, travelModule, upgradeCost, upgradeShown } from './logic';
 import { TravelView } from './TravelView';
+import { HOW_TO } from './howto';
 
 const can = (s: GameState, cost: Decimal | null | undefined) => !!cost && s.currencies.marks.gte(cost);
 
@@ -20,6 +21,9 @@ export const travelGame: GameDef = {
   },
   get globals() {
     return TRAVEL_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return TravelView;

@@ -2,6 +2,7 @@ import type { MinigameId } from './content/roster';
 import { gameDef } from './minigames/games';
 import { ComingSoonView } from './ui/ComingSoonView';
 import { FriendsView } from './ui/FriendsView';
+import { HowToTour } from './ui/HowTo';
 import { HubView } from './ui/HubView';
 import { MapView } from './ui/MapView';
 import { NavBar } from './ui/NavBar';
@@ -28,6 +29,7 @@ export function App() {
         <CurrentView />
       </main>
       <TutorialCard />
+      <HowToTour />
       <Toasts />
       <OfflineModal />
       <CloudPrompt />

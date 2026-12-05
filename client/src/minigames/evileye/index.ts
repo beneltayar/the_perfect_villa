@@ -4,6 +4,7 @@ import type { GameState } from '../../engine/state';
 import { EYE_GLOBALS, EYE_UPGRADES, HELPERS, READERS, type EyeUpgId } from './config';
 import { evilEyeModule, helperCost, nextSalt, readerCost, readerShown, tierOf, upgradeCost, upgradeShown } from './logic';
 import { EvilEyeView } from './EvilEyeView';
+import { HOW_TO } from './howto';
 
 const can = (s: GameState, cost: Decimal | null | undefined) => !!cost && s.currencies.blessings.gte(cost);
 
@@ -20,6 +21,9 @@ export const evilEyeGame: GameDef = {
   },
   get globals() {
     return EYE_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return EvilEyeView;

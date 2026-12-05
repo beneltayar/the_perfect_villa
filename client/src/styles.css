@@ -1536,6 +1536,81 @@ main {
     outline-color: transparent;
   }
 }
+
+/* How To Play: the "?" beside a game's title, and the tour's ring and arrow (ui/HowTo.tsx).
+   The negative margin keeps the title row as tall as the title. */
+.howto-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -3px 0;
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.howto-btn:active {
+  transform: scale(0.92);
+}
+/* Under the card (z-index 30), over the game. */
+.howto-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+.howto-ring {
+  position: absolute;
+  margin: -4px 0 0 -4px;
+  padding: 4px;
+  box-sizing: content-box;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px #0006;
+  animation: howto-ring 1.2s ease-in-out infinite;
+}
+.howto-arrow {
+  position: absolute;
+  width: 26px;
+  height: 30px;
+  margin: -30px 0 0 -13px;
+  filter: drop-shadow(0 2px 3px #000c);
+}
+.howto-arrow.up {
+  margin-top: 0;
+  transform: rotate(180deg);
+}
+.howto-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--accent);
+  stroke: #0b0814;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  animation: howto-bob 0.9s ease-in-out infinite;
+}
+@keyframes howto-ring {
+  50% {
+    border-color: transparent;
+  }
+}
+@keyframes howto-bob {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .howto-ring,
+  .howto-arrow svg {
+    animation: none;
+  }
+}
 @keyframes slidein {
   from {
     transform: translateY(-8px);
