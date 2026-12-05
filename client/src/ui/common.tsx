@@ -59,14 +59,14 @@ export function TabDot() {
 
 /**
  * A game's tab bar. `tabs` are [id, label, dot?]; the open one is remembered per game (gameTab).
- * Tutorial targets are `${game}-tab-${id}`.
+ * Tutorial targets are `${game}-tab-${id}`; `mark` lights one tab up the same way (a game's own tour).
  */
-export function GameTabs({ s, game, tabs }: { s: GameState; game: string; tabs: [string, string, boolean?][] }) {
+export function GameTabs({ s, game, tabs, mark }: { s: GameState; game: string; tabs: [string, string, boolean?][]; mark?: string }) {
   const open = gameTab(game, tabs[0][0]);
   return (
     <div class="tabs">
       {tabs.map(([id, label, dot]) => (
-        <button key={id} class={'tab' + (open === id ? ' active' : '') + tut(s, `${game}-tab-${id}`)} onClick={() => setGameTab(game, id)}>
+        <button key={id} class={'tab' + (open === id ? ' active' : '') + tut(s, `${game}-tab-${id}`) + (mark === id ? ' tut-pulse' : '')} onClick={() => setGameTab(game, id)}>
           {label}
           {dot && <TabDot />}
         </button>

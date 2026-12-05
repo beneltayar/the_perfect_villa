@@ -28,7 +28,7 @@ that affect each other, so there is always something to do.
    can view each other's progress, send each other boosts while both are online, and
    trigger buffs for the whole group through achievements.
 
-## Launch roster (12 of 16), in unlock order
+## Launch roster (13 of 16), in unlock order
 
 | # | Friend  | Mini game              | Currency    | Colour |
 |---|---------|------------------------|-------------|--------|
@@ -43,9 +43,10 @@ that affect each other, so there is always something to do.
 | 9 | Ido      | Party Empire          | Vibes       | Magenta    |
 | 10 | Daniella | Law Firm             | Fees        | Sky blue   |
 | 11 | Artyum & Nastia | Wild Israel Tours | Trail Marks | Sand   |
-| 12 | Tal      | Sticker Factory      | Stickers Sent | Chat green |
+| 12 | Roni     | Grape Leaves         | Rolls       | Vine-leaf olive |
+| 13 | Tal      | Sticker Factory      | Stickers Sent | Chat green |
 
-The other 4 slots are reserved. The balance model already assumes there will be 16.
+The other 3 slots are reserved. The balance model already assumes there will be 16.
 
 ## Stack
 
