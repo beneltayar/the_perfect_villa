@@ -12,6 +12,7 @@ import { lawGame } from './law';
 import { travelGame } from './travel';
 import { kitchenGame } from './kitchen';
 import { stickersGame } from './stickers';
+import { evilEyeGame } from './evileye';
 
 /**
  * Every playable mini game, in unlock order (the same order as ROSTER). Adding a game: create its
@@ -21,7 +22,7 @@ import { stickersGame } from './stickers';
  * must only be read at run time, never while modules are still loading.
  */
 export function games(): GameDef[] {
-  return [otakuGame, casinoGame, battlestationGame, influencerGame, galleryGame, farmGame, shishaGame, spaceGame, partyGame, lawGame, travelGame, kitchenGame, stickersGame];
+  return [otakuGame, casinoGame, battlestationGame, influencerGame, galleryGame, farmGame, shishaGame, spaceGame, partyGame, lawGame, travelGame, kitchenGame, stickersGame, evilEyeGame];
 }
 
 export const gameDef = (id: string): GameDef | undefined => games().find((g) => g.id === id);

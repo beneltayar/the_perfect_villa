@@ -13,6 +13,7 @@
     "guesthouse": { "active": 75434, "semi": 113190 },
     "pond": { "active": 97210, "semi": 143550 },
     "pergola": { "active": 124328, "semi": 179760 },
-    "irondome": { "active": 155330, "semi": 224340 }
+    "irondome": { "active": 155330, "semi": 224340 },
+    "hamsa": { "active": 191000, "semi": 277000 }
   }
 }

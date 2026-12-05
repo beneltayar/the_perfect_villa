@@ -8,7 +8,7 @@ It takes heavy inspiration from *The Perfect Tower II*: lots of small idle games
 that affect each other, so there is always something to do.
 
 - **Vision & design:** [VISION.md](VISION.md)
-- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), Amit's Gallery line-tracing painting (tiers 1–2), Eli's Cabbage Farm (tiers 1–2), Schneider's Shisha Bar (tiers 1–2), Avramoon's Space Agency tap-to-fly rocket (tiers 1–2), Ido's Party Empire (tiers 1–2), Daniella's Law Firm (tiers 1–2), Artyum & Nastia's Wild Israel Tours (tiers 1–2), Roni's Grape Leaves rolling kitchen (tiers 1–2), Tal's Sticker Factory group-chat sticker clicker (tiers 1–2), villa stages 1–13, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
+- **Status:** early build. Otaku Shop and Casino (tiers 1–2 each), Benel's Battlestation PC-building puzzle (tiers 1–2), Irit's Influencer Hub (tiers 1–2), Amit's Gallery line-tracing painting (tiers 1–2), Eli's Cabbage Farm (tiers 1–2), Schneider's Shisha Bar (tiers 1–2), Avramoon's Space Agency tap-to-fly rocket (tiers 1–2), Ido's Party Empire (tiers 1–2), Daniella's Law Firm (tiers 1–2), Artyum & Nastia's Wild Israel Tours (tiers 1–2), Roni's Grape Leaves rolling kitchen (tiers 1–2), Tal's Sticker Factory group-chat sticker clicker (tiers 1–2), Yanna's Evil Eye Removal salt-reading kitchen (tiers 1–2), villa stages 1–14, cross-game boosts, saves and offline progress are playable. A town map moves you between buildings. Online: Google sign-in, cloud saves, friend views, high-five boosts and group buffs, all on Supabase. Live at https://beneltayar.github.io/the_perfect_villa/.
 
 ## Core ideas
 
@@ -28,7 +28,7 @@ that affect each other, so there is always something to do.
    can view each other's progress, send each other boosts while both are online, and
    trigger buffs for the whole group through achievements.
 
-## Launch roster (13 of 16), in unlock order
+## Launch roster (14 of 16), in unlock order
 
 | # | Friend  | Mini game              | Currency    | Colour |
 |---|---------|------------------------|-------------|--------|
@@ -45,8 +45,9 @@ that affect each other, so there is always something to do.
 | 11 | Artyum & Nastia | Wild Israel Tours | Trail Marks | Sand   |
 | 12 | Roni     | Grape Leaves         | Rolls       | Vine-leaf olive |
 | 13 | Tal      | Sticker Factory      | Stickers Sent | Chat green |
+| 14 | Yanna    | Evil Eye Removal     | Blessings   | Nazar cobalt |
 
-The other 3 slots are reserved. The balance model already assumes there will be 16.
+The other 2 slots are reserved. The balance model already assumes there will be 16.
 
 ## Stack
 

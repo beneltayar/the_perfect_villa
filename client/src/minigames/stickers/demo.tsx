@@ -12,7 +12,8 @@ import { CARTOONS, SPAM_TAPS, STK_UNIT } from './config';
 export function demoState(hash: string): GameState {
   const s = newGame(Date.now());
   s.tutorial.step = 999;
-  s.hubLevel = HUB_STAGES.length - (hash.includes('t2') ? 0 : 1);
+  // Built up to Build the Vine Pergola (tier 1), or Install the Iron Dome too (-t2).
+  s.hubLevel = HUB_STAGES.findIndex((h) => h.id === 'irondome') + (hash.includes('t2') ? 1 : 0);
   syncUnlocks(s);
   const p = s.games.stickers;
   if (hash.includes('fresh') || hash.includes('rich')) {

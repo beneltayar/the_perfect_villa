@@ -73,6 +73,7 @@ Everyone gets the same experience, in the same order:
 | 11 | **Artyum & Nastia: Wild Israel Tours** | Villa stage 10 |
 | 12 | **Roni: Grape Leaves** | Villa stage 11 |
 | 13 | **Tal: Sticker Factory** | Villa stage 12 |
+| 14 | **Yanna: Evil Eye Removal** | Villa stage 13 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -531,7 +532,52 @@ A PC-building puzzle instead of a generator list.
   Chat Backup (offline time).
 - **Exports:** the standard lifetime export, plus the deal above.
 
-### 5.14 Future slots (3)
+### 5.14 Yanna: Evil Eye Removal (salt on the stove) · **Blessings** · nazar cobalt · *unlocks 14th*
+
+- **Core loop:** Yanna removes the evil eye the old way: salt straight on a hot burner, and the shapes it
+  burns into. A client sits down with a complaint (Benel's computer crashed, Skuchi lost at his
+  own casino…). **Pinch the salt** onto the burner cap (three taps), then **catch the pops**: as the burner heats,
+  grains jump out one by one and each has to be tapped before it lands (a miss leaves a black
+  spot). Then **read the shape** the burnt salt made (an eye, a fish, a snake, a hamsa, a broken
+  heart, a ring, a car, an old woman): pick the right reading from three cards. **Sweep it away**
+  (down the toilet, three flushes) and the client pays. Every pop caught and the right card make
+  a **Clear** reading (worth 2), one slip a **Cloudy** one (1.4), more a **Burnt** one (1).
+  About 4 seconds a reading.
+- **Heavy Eye:** about 1 client in 6 is really cursed: 5 pops instead of 3, and triple the pay.
+- **Streaks:** every 5 Clear readings in a row by hand: "Tfu tfu tfu!", and that one pays ×1.5.
+- **Yanna's Notebook:** a page for every shape read Clear 10 times by hand; every page and every
+  reader's tricks add +5% to every reading.
+- **Installing a service:** buying one doesn't open it. Yanna's teacher watches her first:
+  three Clear readings of it in 30 seconds.
+- **Services:** Evil Eye, Newborn Blessing, Bride Before the Wedding, Shop Cleansing, New Car
+  Protection; then (tier 2) Breaking a Curse, House Cleansing, **Banishing Spirits**, **Dybbuk
+  Removal** and The Great Exorcism. Each pays ×4 the last; **Word of Mouth** per service is the
+  endless sink (milestone doublings). From House Cleansing on, Yanna pours a **salt circle**
+  around the burner before lighting it (hold, and let go just before it closes; a gap makes the reading
+  Cloudy at best). Dybbuks fight back: they throw **fake red grains**, and tapping one counts as
+  a miss.
+- **Upgrades (gentle):** the salt (table salt → coarse sea salt → Dead Sea → Himalayan
+  pink → Atlantic grey → Savta's blessed salt, ×1.5 each), Nazar Beads and Hamsa on the Door
+  (+25% per level), Sprig of Rue (pops hang longer), Red String (forgives a missed pop), Hotter
+  Burner (faster heating), Turkish Coffee (faster readers); tier 2 adds Savta's Old Stove (×1.5
+  per level) and Seven Candles (Clear readings pay more).
+- **Automation (the kitchen table):** readers read every service on their own at their own pace
+  and grade: Doda Ruti (the neighbour, Cloudy every 12s), Savta Simcha (Clear every 20s),
+  Rebbetzin Malka (Cloudy every 15s, double for brides), Cousin Lior (Burnt every 6s, learned it
+  on TikTok) and, in tier 2, the Kabbalist from Tzfat (Cloudy every 10s, and every reader reads a
+  grade better). Their salt goes into a bucket that someone has to pour away. **The Salt Jar**
+  pinches the salt in for Yanna, and **the Neighbour's Kid** sweeps her burner and pours the bucket away.
+  With a reader and the kid, the table runs offline; Yanna's own Clear readings still beat theirs.
+- **Temporary boost:** **Wedding Season**: the bride got the eye and the whole wedding hall lines
+  up outside, so for 30 seconds every reading pays ×2 and the table reads twice as fast, then a
+  2½-minute cooldown.
+- **Tiers:** 1. *Salt on the Stove* (villa stage 13, Install the Iron Dome). 2. *Spirits &
+  Dybbuks* (villa stage 14, Hang the Hamsa Gate).
+- **Global upgrades:** Hamsa Over the Villa Door (Villa Coins), Red String on Every Wrist
+  (offline efficiency), Salt Stockpile (offline time).
+- **Exports:** the standard lifetime export.
+
+### 5.15 Future slots (2)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the

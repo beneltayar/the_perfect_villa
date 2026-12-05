@@ -5,8 +5,9 @@ import { go, replaceState, startGame } from './ui/store';
 import { startSync } from './net/sync';
 import './styles.css';
 
-// Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2) opens Tal's Sticker Factory on a demo save.
-const demo = import.meta.env.DEV && location.hash.startsWith('#play-stickers');
+// Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2) opens Tal's Sticker Factory on a demo save,
+// and `#play-evileye` (also -fresh, -rich, -t2) Yanna's Evil Eye Removal.
+const demo = import.meta.env.DEV && /^#play-(stickers|evileye)/.test(location.hash);
 if (demo) {
   // Block every save write, so a real save is never touched.
   const real = Storage.prototype.setItem;
@@ -16,10 +17,16 @@ if (demo) {
 }
 startGame();
 if (demo) {
-  void import('./minigames/stickers/demo').then((m) => {
-    replaceState(m.demoState(location.hash));
-    go('stickers');
-  });
+  if (location.hash.startsWith('#play-evileye'))
+    void import('./minigames/evileye/demo').then((m) => {
+      replaceState(m.demoState(location.hash));
+      go('evileye');
+    });
+  else
+    void import('./minigames/stickers/demo').then((m) => {
+      replaceState(m.demoState(location.hash));
+      go('stickers');
+    });
 } else startSync();
 installMusic();
 
