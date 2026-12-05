@@ -264,6 +264,12 @@ main {
 .nav-item.active .nav-label {
   color: var(--text);
 }
+.nav-dot {
+  position: absolute;
+  top: 7px;
+  left: calc(50% + 9px);
+  margin: 0;
+}
 .nav-badge {
   position: absolute;
   top: 2px;

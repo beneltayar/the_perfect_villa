@@ -1,5 +1,6 @@
-import { metaOf } from '../content/roster';
+import { metaOf, ROSTER } from '../content/roster';
 import { tut } from './common';
+import { anyReady } from './shopDots';
 import { go, ui, useGame, type ViewId } from './store';
 
 /**
@@ -15,6 +16,9 @@ export function NavBar() {
     ...recent.map((id) => ({ id: id as ViewId, icon: metaOf(id).icon, label: metaOf(id).friend })),
     { id: 'friends', icon: '👥', label: 'Friends' },
   ];
+  // The Map's red dot: another building (not the one you're in) has something new to buy. On the map itself each building shows its own.
+  const mapDot =
+    ui.view !== 'map' && ROSTER.some((m) => m.playable && m.id !== ui.view && s.unlocked.includes(m.id) && anyReady(s, m.id));
   return (
     <nav class="navbar">
       {items.map((it) => (
@@ -25,6 +29,7 @@ export function NavBar() {
         >
           <span class="nav-icon">{it.icon}</span>
           <span class="nav-label">{it.label}</span>
+          {it.id === 'map' && mapDot && <span class="tab-dot nav-dot" title="Another building has something new to buy" aria-label="another building has something new to buy" />}
         </button>
       ))}
     </nav>
