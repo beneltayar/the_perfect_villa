@@ -76,6 +76,7 @@ import {
   recordSound,
   thrustSound,
 } from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.miles.color;
 
@@ -95,7 +96,7 @@ export function SpaceView() {
   return (
     <section class="view game space" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🚀 Avramoon's Space Agency</div>
+        <GameTitle game="space">🚀 Avramoon's Space Agency</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'space'))}
         </div>

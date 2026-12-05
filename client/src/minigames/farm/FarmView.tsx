@@ -48,6 +48,7 @@ import {
 import { EliSvg } from './EliSvg';
 import { clunkSound, comboSound, digSound, giantSound, harvestSound, munchSound, plantSound, rainSound, waterSound } from './sfx';
 import { BoostCard } from '../../ui/BoostCard';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.cabbage.color;
 
@@ -63,7 +64,7 @@ export function FarmView() {
   return (
     <section class="view game farm" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🥬 Eli's Cabbage Farm</div>
+        <GameTitle game="farm">🥬 Eli's Cabbage Farm</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'farm'))}
         </div>

@@ -39,6 +39,7 @@ import {
   upgradeCost,
 } from './logic';
 import { IritSvg } from './IritSvg';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.followers.color;
 
@@ -54,7 +55,7 @@ export function InfluencerView() {
   return (
     <section class="view game infl" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">📱 Irit's Influencer Hub</div>
+        <GameTitle game="influencer">📱 Irit's Influencer Hub</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'influencer'))}
         </div>

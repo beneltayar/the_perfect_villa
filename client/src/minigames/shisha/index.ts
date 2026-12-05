@@ -2,6 +2,7 @@ import type { GameDef } from '../gameDef';
 import { SHISHA_GLOBALS } from './config';
 import { shishaModule } from './logic';
 import { ShishaView } from './ShishaView';
+import { HOW_TO } from './howto';
 
 export const shishaGame: GameDef = {
   id: 'shisha',
@@ -11,6 +12,9 @@ export const shishaGame: GameDef = {
   },
   get globals() {
     return SHISHA_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return ShishaView;

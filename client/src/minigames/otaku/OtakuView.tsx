@@ -26,6 +26,7 @@ import {
   upgradeCost,
 } from './logic';
 import { IftachSvg } from './IftachSvg';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.sakura.color;
 
@@ -40,7 +41,7 @@ export function OtakuView() {
   return (
     <section class="view game" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🌸 Iftach's Otaku Shop</div>
+        <GameTitle game="otaku">🌸 Iftach's Otaku Shop</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'otaku'))}
         </div>

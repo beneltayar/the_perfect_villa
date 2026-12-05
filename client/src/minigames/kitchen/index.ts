@@ -4,6 +4,7 @@ import type { GameState } from '../../engine/state';
 import { GRANDMAS, HELPERS, KITCHEN_GLOBALS, KITCHEN_UPGRADES, type KitchenUpgId } from './config';
 import { grandmaCost, grandmaShown, helperCost, kitchenModule, nextCookware, tierOf, upgradeCost, upgradeShown } from './logic';
 import { KitchenView } from './KitchenView';
+import { HOW_TO } from './howto';
 
 const can = (s: GameState, cost: Decimal | null | undefined) => !!cost && s.currencies.rolls.gte(cost);
 
@@ -20,6 +21,9 @@ export const kitchenGame: GameDef = {
   },
   get globals() {
     return KITCHEN_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return KitchenView;

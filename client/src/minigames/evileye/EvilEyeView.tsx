@@ -85,6 +85,7 @@ import {
 } from './logic';
 import { YannaSvg } from './YannaSvg';
 import * as sfx from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.blessings.color;
 type S = ReturnType<typeof useGame>;
@@ -117,7 +118,7 @@ export function EvilEyeView() {
   return (
     <section class="view game evileye" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🧿 Yanna's Evil Eye Removal</div>
+        <GameTitle game="evileye">🧿 Yanna's Evil Eye Removal</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'evileye'))}
         </div>

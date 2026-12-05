@@ -34,6 +34,7 @@ import {
   upgradeCost,
 } from './logic';
 import { SkuchiSvg } from './SkuchiSvg';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.chips.color;
 
@@ -48,7 +49,7 @@ export function CasinoView() {
   return (
     <section class="view game" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🎰 Skuchi's Smoke & Chips</div>
+        <GameTitle game="casino">🎰 Skuchi's Smoke & Chips</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'casino'))}
         </div>

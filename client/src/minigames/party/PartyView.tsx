@@ -49,6 +49,7 @@ import {
 } from './logic';
 import { IdoSvg } from './IdoSvg';
 import { barSound, bookSound, buySound, djDropSound, partyEndSound, partyStartSound, setupSound, ticketSound } from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.vibes.color;
 type S = ReturnType<typeof useGame>;
@@ -74,7 +75,7 @@ export function PartyView() {
   return (
     <section class="view game party" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🪩 Ido's Party Empire</div>
+        <GameTitle game="party">🪩 Ido's Party Empire</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'party'))}
         </div>

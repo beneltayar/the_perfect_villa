@@ -77,6 +77,7 @@ import {
 import type { Customer } from './state';
 import { coalSound, passSound, pickSound, seatSound, serveSound, tipSound, walkoutSound, wrongSound } from './sfx';
 import { BoostCard } from '../../ui/BoostCard';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.puffs.color;
 const face = (c: Customer) => FACES[c.id % FACES.length];
@@ -93,7 +94,7 @@ export function ShishaView() {
   return (
     <section class="view game shisha" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">💨 Schneider's Shisha Bar</div>
+        <GameTitle game="shisha">💨 Schneider's Shisha Bar</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'shisha'))}
         </div>

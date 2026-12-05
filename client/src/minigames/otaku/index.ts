@@ -2,6 +2,7 @@ import type { GameDef } from '../gameDef';
 import { OTAKU_GLOBALS } from './config';
 import { otakuModule } from './logic';
 import { OtakuView } from './OtakuView';
+import { HOW_TO } from './howto';
 
 export const otakuGame: GameDef = {
   id: 'otaku',
@@ -11,6 +12,9 @@ export const otakuGame: GameDef = {
   },
   get globals() {
     return OTAKU_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return OtakuView;

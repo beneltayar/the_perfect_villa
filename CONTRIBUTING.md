@@ -88,6 +88,7 @@ Inside `client/src/minigames/<id>/` (copy `law/`):
 | `XView.tsx` | The screen (Preact). Scope all CSS under your game's class, like `.law .desk`, so it can't clash with other games. |
 | `sfx.ts` | Optional sounds (Web Audio). Wrap everything in try/catch: a sound must never break the game. |
 | `index.ts` | Exports the `GameDef`: module, globals, view, tutorial step, and the shop dots. Use getters as `law/index.ts` does. |
+| `howto.ts` | The How To Play cards behind the "?" beside the title: one short card per thing to do, each pointing at its part of the screen (`at`, a CSS selector). Use `<GameTitle>` for the title so the "?" shows up. |
 
 Then, outside the folder (one or two lines each):
 

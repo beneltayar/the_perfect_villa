@@ -2,6 +2,7 @@ import type { GameDef } from '../gameDef';
 import { BS_GLOBALS } from './config';
 import { battlestationModule } from './logic';
 import { BattlestationView } from './BattlestationView';
+import { HOW_TO } from './howto';
 
 export const battlestationGame: GameDef = {
   id: 'battlestation',
@@ -11,6 +12,9 @@ export const battlestationGame: GameDef = {
   },
   get globals() {
     return BS_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return BattlestationView;

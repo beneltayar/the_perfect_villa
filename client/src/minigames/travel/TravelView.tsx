@@ -71,6 +71,7 @@ import {
 } from './logic';
 import { CoupleSvg, OverlookSvg } from './CoupleSvg';
 import { boardSound, buySound, departSound, goldenSound, newSpeciesSound, scoutFailSound, scoutedSound, shutterSound, tripSound } from './sfx';
+import { GameTitle } from '../../ui/HowTo';
 
 const COLOR = CURRENCIES.marks.color;
 
@@ -100,7 +101,7 @@ export function TravelView() {
   return (
     <section class="view game travel" style={{ '--accent': COLOR }}>
       <div class="game-head">
-        <div class="game-title">🐐 Artyum & Nastia's Wild Israel Tours</div>
+        <GameTitle game="travel">🐐 Artyum & Nastia's Wild Israel Tours</GameTitle>
         <div class="muted small">
           Tier {tier}: {TIER_NAMES[tier] ?? '???'} · outside boosts ×{fmt(incomeMult(s, 'travel'))}
         </div>

@@ -2,6 +2,7 @@ import type { GameDef } from '../gameDef';
 import { SPACE_GLOBALS } from './config';
 import { spaceModule } from './logic';
 import { SpaceView } from './SpaceView';
+import { HOW_TO } from './howto';
 
 export const spaceGame: GameDef = {
   id: 'space',
@@ -11,6 +12,9 @@ export const spaceGame: GameDef = {
   },
   get globals() {
     return SPACE_GLOBALS;
+  },
+  get howTo() {
+    return HOW_TO;
   },
   get View() {
     return SpaceView;
