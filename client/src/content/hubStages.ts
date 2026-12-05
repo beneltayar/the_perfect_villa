@@ -189,7 +189,7 @@ export const HUB_STAGES: HubStage[] = [
     id: 'irondome',
     name: 'Install the Iron Dome',
     icon: '🛡️',
-    desc: 'Tal insisted. The radar doubles as a sticker antenna.',
+    desc: 'Tal insisted. The Iron Dome radar doubles as a sticker antenna.',
     cost: { villa: 5e131, sakura: 1e96, chips: 1e94, bits: 3e101, followers: 5e110, inspiration: 3e113, cabbage: 4e116, puffs: 3e117, miles: 1e119, vibes: 5e99, fees: 1.5e100, marks: 3e99, rolls: 1e98, sent: 2e97 },
     mult: 20,
     unlockTiers: { stickers: 2 },

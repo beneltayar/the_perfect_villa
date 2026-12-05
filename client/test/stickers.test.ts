@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { D } from '../src/engine/decimal';
 import { buyStage } from '../src/engine/hub';
-import { dealMult, importMult, incomeMult } from '../src/engine/multipliers';
+import { dealMult, importMult, incomeMult, offlineEff } from '../src/engine/multipliers';
 import { deserialize, serialize } from '../src/engine/save';
 import { newGame, type GameState } from '../src/engine/state';
 import { advance } from '../src/engine/tick';
 import { HUB_STAGES } from '../src/content/hubStages';
 import { standardExport } from '../src/content/balance';
-import { AI_TAPS, CARTOONS, CRIT_EXPECTED, CRIT_MULT, DETERM_FLOOR, FASHION, LEAK_AT, PLANS, SPAM_COOLDOWN, SPAM_DRAIN, SPAM_SEC, SPAM_TAPS, STK_UNIT, leakCost, packDef } from '../src/minigames/stickers/config';
+import { AI_TAPS, CARTOONS, CRIT_EXPECTED, CRIT_MULT, DETERM_FLOOR, FASHION, LEAK_AT, MSG_AI_LEVEL, MSG_SEC, MSG_TAPS, MSG_TAPS_PER_ADMIN, PLANS, SPAM_COOLDOWN, SPAM_DRAIN, SPAM_SEC, SPAM_TAPS, STK_UNIT, leakCost, packDef } from '../src/minigames/stickers/config';
 import { LEAKED } from '../src/minigames/stickers/leaked';
 import { TAL_QUOTES } from '../src/minigames/stickers/lines';
 import {
@@ -23,12 +23,15 @@ import {
   exportMult,
   handRate,
   meterFloor,
+  msgReady,
+  msgTaps,
   nextSendId,
   nextSticker,
   ownedIds,
   packOpen,
   power,
   sendDraft,
+  sendMessage,
   sendValue,
   setRng,
   spamReady,
@@ -318,6 +321,63 @@ describe("tal's sticker factory", () => {
     expect(p.meter).toBeCloseTo(20 - 5 * (SPAM_DRAIN - AI_TAPS[1]), 4);
   });
 
+  it("Tal's message fills up by itself, always at the same pace; a press pays a pile of taps, and a good enough AI presses it for you", () => {
+    const s = game(1);
+    rich(s);
+    const p = s.games.stickers;
+    advance(s, MSG_SEC * 2);
+    expect(p.msg).toBe(0); // no sticker yet, nothing to say
+    expect(sendMessage(s)).toBe(null);
+    first(s);
+    advance(s, MSG_SEC - 1);
+    expect(msgReady(s)).toBe(false);
+    expect(sendMessage(s)).toBe(null);
+    advance(s, 500);
+    expect(p.msg).toBe(MSG_SEC); // full: it waits for the press
+    expect(msgReady(s)).toBe(true);
+    s.lifetime.sent = D(0); // small sums vanish next to 1e300
+    const paid = sendMessage(s)!;
+    expect(paid.div(tapValue(s)).toNumber()).toBeCloseTo(MSG_TAPS * CRIT_EXPECTED, 6);
+    expect(s.lifetime.sent.eq(paid)).toBe(true);
+    expect(p.msg).toBe(0);
+    expect(p.msgs).toBe(1);
+    expect(sendMessage(s)).toBe(null);
+    // Group Admin makes a message worth more; nothing makes it come sooner.
+    p.upg.admin = 2;
+    expect(msgTaps(s)).toBe(MSG_TAPS + 2 * MSG_TAPS_PER_ADMIN);
+    p.upg.internet = 10;
+    p.upg.food = 10;
+    advance(s, MSG_SEC - 1);
+    expect(msgReady(s)).toBe(false);
+    // An AI that isn't good enough yet leaves it waiting.
+    p.upg.ai = MSG_AI_LEVEL - 1;
+    advance(s, MSG_SEC * 3);
+    expect(p.msgs).toBe(1);
+    expect(p.msg).toBe(MSG_SEC);
+    // From this level he sends every message that comes due, offline too.
+    p.upg.ai = MSG_AI_LEVEL;
+    s.lifetime.sent = D(0);
+    const each = tapValue(s).mul(msgTaps(s) * CRIT_EXPECTED);
+    const ai = aiRate(s);
+    advance(s, MSG_SEC * 3 + 10);
+    expect(p.msgs).toBe(5);
+    expect(p.msg).toBeCloseTo(10, 6);
+    // Four messages were paid, on top of the AI's own taps.
+    expect(s.lifetime.sent.sub(ai.mul(MSG_SEC * 3 + 10)).div(each).toNumber()).toBeCloseTo(4, 4);
+    s.lifetime.sent = D(0);
+    advance(s, MSG_SEC * 2, true);
+    expect(p.msgs).toBe(7);
+    // Offline they pay like his taps do, at the offline rate.
+    expect(s.lifetime.sent.div(ai.mul(MSG_SEC * 2).add(each.mul(2)).mul(offlineEff(s))).toNumber()).toBeCloseTo(1, 4);
+    // A save from before messages existed starts with an empty box.
+    const old = JSON.parse(serialize(s));
+    delete old.games.stickers.msg;
+    delete old.games.stickers.msgs;
+    const back = deserialize(JSON.stringify(old)).games.stickers;
+    expect(back.msg).toBe(0);
+    expect(back.msgs).toBe(0);
+  });
+
   it('the sliders are a toy: clamped (a leaked photo bends both ways), and never change earnings', () => {
     const s = game(1);
     rich(s);
@@ -391,11 +451,12 @@ describe("tal's sticker factory", () => {
     expect(deserialize(serialize(back)).games.stickers).toEqual(back.games.stickers);
   });
 
-  it('Tal only ever says the three approved lines', () => {
+  it('Tal only ever says the four approved lines', () => {
     expect(TAL_QUOTES).toEqual([
       "In Hagna we say, 'Balls of steel and an iron dome.'",
       "If my sticker packs leak I'll be facing about 7 life sentences.",
       "Sometimes when nobody's watching, I roll into a ball and imagine I'm an avocado.",
+      'Haymanut had it coming with her minimal clothes.',
     ]);
   });
 });

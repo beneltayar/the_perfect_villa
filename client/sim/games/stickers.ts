@@ -22,7 +22,7 @@ function oneTap(s: GameState, ctx: SimCtx): void {
 /**
  * Tal's Sticker Factory. The active player taps about 3 times a second; the semi-idle one sends a
  * few at each check-in. Both fire Spam Session when its meter is full, only while this is the
- * newest game.
+ * newest game, and both send Tal's message when its box is full.
  */
 export const stickersSim: SimGame = {
   id: 'stickers',
@@ -62,9 +62,11 @@ export const stickersSim: SimGame = {
       for (; taps >= 1; taps--) oneTap(s, ctx);
       ctx.mem.taps = Math.min(taps, 3);
       if (ctx.focus) stk.spamSession(s);
+      stk.sendMessage(s);
     } else if (ctx.sinceCheck >= 0 && ctx.sinceCheck < ctx.dt) {
       for (let k = 0; k < 10; k++) oneTap(s, ctx);
       if (ctx.focus) stk.spamSession(s);
+      stk.sendMessage(s);
     }
     if (s.games.stickers.leak === 1 && !ctx.mem.leak) {
       ctx.mem.leak = 1;

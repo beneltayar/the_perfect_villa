@@ -508,17 +508,24 @@ A PC-building puzzle instead of a generator list.
   boost button: a session is earned by tapping, not by waiting out a cooldown.
 - **Upgrades (gentle):** Iron Dome Food (+25% per tap per level), Overflexibility (two-handed
   sending: one more sticker per tap), Bolder Fashion Choices (six suits, about ×1.5 each, every
-  one with its own backdrop behind Tal), Group Admin (longer sessions); tier 2 adds the Sticker
-  Antenna (×1.5 per level) and Broadcast Lists (stronger sessions).
+  one with its own backdrop behind Tal, and the phone's wallpaper in the same colours), Group
+  Admin (longer sessions, and messages worth more); tier 2 adds the Sticker Antenna (×1.5 per
+  level) and Broadcast Lists (stronger sessions).
 - **Automation:** the **WhatsApp API** Sticker Bot (Starter → Enterprise) sends by itself,
   offline too; Faster Internet speeds it up (and stickers stop having to load). **AI
   (Artificial Indian)** taps for you, slowly at first: his taps count like yours and fill the
-  spam meter. Your own thumbs always beat the bot.
+  spam meter, and from level 3 he sends Tal's messages too. Your own thumbs always beat the bot.
 - **The deal with Daniella:** Office Supplies for Daniella Corp (stapler → shredder → corner
   office) are legal cover: ×1.5 to every send per level, and the same ×1.5 to Daniella's Law
   Firm (§6).
-- **Tal's lines:** now and then he types one of his three catchphrases in the message box.
-  The stickers wait while it can be read, then pour out together.
+- **Tal's message:** a thin line runs round the message box as it fills up, always in half
+  a minute (no upgrade hurries it). Full, the box glows: one press and
+  Tal types one of his four catchphrases to the group, worth 15 taps at once (+4 per Group
+  Admin level), and a friend answers. The stickers wait while it can be read, then pour out
+  together. He also sends a line after every Spam Session.
+- **How to play:** the **?** beside the title walks through the screen again, one card at a
+  time (six cards, the ringer included). In it and in the first-time tutorial, a small arrow
+  hovers over whatever the card is talking about.
 - **Tiers:** 1. *Group Chat Menace* (villa stage 12, Build the Vine Pergola). 2. *Seven Life
   Sentences* (villa stage 13, Install the Iron Dome).
 - **Global upgrades:** Viral Status (Villa Coins), Scheduled Messages (offline efficiency),

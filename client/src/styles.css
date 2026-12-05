@@ -3839,6 +3839,11 @@ main {
   padding: 8px;
   font-size: 1.05rem;
 }
+/* Pointed at by the how-to-play tour: a ring that stays inside the bar. */
+.stickers .stk-hero-info .mute-btn.tut-pulse {
+  border-radius: 50%;
+  outline-offset: -5px;
+}
 .stickers .stk-stats {
   margin-top: 5px;
   font-size: 0.72rem;
@@ -3873,6 +3878,130 @@ main {
 .stickers .stk-stage.guided {
   margin-bottom: 60px;
   scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 150px);
+}
+/* The "?" beside the title: a short tour of the factory. The negative margin keeps the title row as tall as the title. */
+.stickers .stk-help-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -3px 0;
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.stickers .stk-help-btn:active {
+  transform: scale(0.92);
+}
+/* The spare one in Tal's bar, beside the bell. */
+.stickers .stk-bar-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stickers .stk-help-btn.mini {
+  width: 24px;
+  height: 24px;
+  margin: -4px 0;
+  font-size: 0.85rem;
+}
+/* The arrows that hover over whatever the tutorial or the "?" tour is pointing at. They sit under
+   the tutorial card, and each one's tip is at the spot it was given. */
+.stickers .stk-arrows {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+.stickers .stk-arrow {
+  position: absolute;
+  width: 26px;
+  height: 30px;
+  margin: -30px 0 0 -13px;
+  filter: drop-shadow(0 2px 3px #000c);
+}
+.stickers .stk-arrow.small {
+  width: 19px;
+  height: 22px;
+  margin: -22px 0 0 -9.5px;
+  /* A shorter hover: there is text close by. */
+  --stk-bob: -3px;
+}
+.stickers .stk-arrow.up {
+  margin-top: 0;
+  transform: rotate(180deg);
+}
+.stickers .stk-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--accent);
+  stroke: #06130c;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  animation: stk-bob 0.9s ease-in-out infinite;
+}
+@keyframes stk-bob {
+  50% {
+    transform: translateY(var(--stk-bob, -7px));
+  }
+}
+
+/* The phone's wallpaper follows Tal's suit: the colours of that suit's backdrop, very dark.
+   --wall is the chat, --dot its pattern, --bar the message line, --tray the sticker line and
+   --chip the boxes, keys and friends' bubbles on top of them. */
+.stickers .stk-phone {
+  --wall: linear-gradient(#0d0b22, #1a0d38 62%, #2a1509);
+  --dot: #a78bfa24;
+  --bar: #140f28;
+  --tray: #0f0c20;
+  --chip: #261c46;
+  --chip-on: #34275e;
+}
+.stickers .stk-phone.scene-irondome {
+  --wall: linear-gradient(#071a25, #0b2331 55%, #262008);
+  --dot: #7dd3fc21;
+  --bar: #0a1c27;
+  --tray: #08161f;
+  --chip: #153243;
+  --chip-on: #1e4459;
+}
+.stickers .stk-phone.scene-leopard {
+  --wall: radial-gradient(circle at 66% 20%, #2f1049, #0d0617 70%);
+  --dot: #f472b621;
+  --bar: #160a26;
+  --tray: #10081c;
+  --chip: #2b1646;
+  --chip-on: #3b205e;
+}
+.stickers .stk-phone.scene-pink {
+  --wall: linear-gradient(#1d0a33, #37102e 45%, #2e1608 80%);
+  --dot: #f9a8d424;
+  --bar: #1e0c24;
+  --tray: #170a1c;
+  --chip: #3b183c;
+  --chip-on: #4f2150;
+}
+.stickers .stk-phone.scene-sequin {
+  --wall: linear-gradient(#2c0b0b, #140404);
+  --dot: #fde68a21;
+  --bar: #1d0808;
+  --tray: #160606;
+  --chip: #3c1515;
+  --chip-on: #521e1e;
+}
+.stickers .stk-phone.scene-robe {
+  --wall: linear-gradient(#18122f, #0d0a1c);
+  --dot: #f9a8d41f;
+  --bar: #130f26;
+  --tray: #0f0c1f;
+  --chip: #261d46;
+  --chip-on: #35295e;
 }
 .stickers .stk-phone {
   position: relative;
@@ -3934,12 +4063,12 @@ main {
   display: flex;
   flex-direction: column;
   /* At least this tall; on a short screen the studio may make it a little taller. */
-  min-height: clamp(340px, calc(100dvh - 372px), 560px);
+  min-height: clamp(340px, calc(100dvh - 420px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 560px);
   overflow: hidden;
   border: 3px solid #040405;
   border-top: 0;
   border-radius: 0 0 43px 43px;
-  background: #0b1014;
+  background: var(--wall);
   box-shadow: 0 0 0 1px #2d2f34;
 }
 /* Glass: a soft diagonal reflection, and the home bar. */
@@ -3973,7 +4102,7 @@ main {
   justify-content: flex-end;
   gap: 3px;
   padding: 6px 10px;
-  background: radial-gradient(#ffffff0a 1px, transparent 1.5px) 0 0 / 18px 18px;
+  background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 18px 18px;
 }
 .stickers .stk-img {
   display: block;
@@ -4110,7 +4239,7 @@ main {
   margin: 2px 0;
   padding: 6px 10px;
   border-radius: 4px 12px 12px 12px;
-  background: #1d2830;
+  background: var(--chip);
   font-size: 0.86rem;
   line-height: 1.3;
 }
@@ -4132,8 +4261,8 @@ main {
   margin: 2px 0;
   padding: 2px 10px;
   border-radius: 8px;
-  background: #1b2a33;
-  color: #9fb3bf;
+  background: var(--chip);
+  color: #b6bdd0;
   font-size: 0.7rem;
 }
 
@@ -4142,8 +4271,8 @@ main {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  background: #111a20;
-  border-top: 1px solid #1f2c34;
+  background: var(--bar);
+  border-top: 1px solid var(--chip);
 }
 .stickers .stk-preview {
   flex: none;
@@ -4233,9 +4362,12 @@ main {
   align-items: flex-end;
   gap: 8px;
   padding: 6px 10px;
-  background: #121b21;
+  background: var(--bar);
 }
+/* The message box is Tal's message: a thin line runs round its border as it fills up (--p, 0 to
+   100), and when it's full the box glows and can be pressed. */
 .stickers .stk-box {
+  position: relative;
   flex: 1;
   min-width: 0;
   height: 38px;
@@ -4243,11 +4375,45 @@ main {
   align-items: center;
   overflow: hidden;
   padding: 0 14px;
+  border: 0;
   border-radius: 19px;
-  background: #1f2c34;
-  color: #7c8b95;
+  background: var(--chip);
+  color: #8d93a8;
   font-size: 0.85rem;
+  text-align: left;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.stickers .stk-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), #ffffff12 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.stickers .stk-box span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stickers .stk-box.ready {
+  color: #eafff1;
+  font-weight: 700;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--accent) 22%, var(--chip));
+  box-shadow: 0 0 14px var(--accent);
+  animation: throb 1.2s ease-in-out infinite;
+}
+.stickers .stk-box.ready:active {
+  transform: scale(0.97);
 }
 /* The box grows with a long line, like a real one, so the whole of it can be read. */
 .stickers .stk-box.typing {
@@ -4278,8 +4444,8 @@ main {
   padding: 0 11px;
   border: 0;
   border-radius: 20px;
-  background: #1f2c34;
-  color: #4d5a63;
+  background: var(--chip);
+  color: #6b7186;
   font-weight: 900;
   transition:
     background 0.25s,
@@ -4307,7 +4473,7 @@ main {
   align-items: center;
   gap: 8px;
   padding: 8px 14px 20px;
-  background: #0f171c;
+  background: var(--tray);
 }
 .stickers .stk-note {
   flex: 1;
@@ -4321,7 +4487,7 @@ main {
   padding: 5px;
   border: 0;
   border-radius: 14px;
-  background: #1f2c34;
+  background: var(--chip);
   color: var(--text);
   cursor: pointer;
   touch-action: manipulation;
@@ -4331,7 +4497,7 @@ main {
 }
 .stickers .stk-key:active:not(:disabled) {
   transform: scale(0.92);
-  background: #2a3942;
+  background: var(--chip-on);
 }
 .stickers .stk-key:disabled {
   cursor: default;
@@ -4359,15 +4525,23 @@ main {
   line-height: 1.15;
 }
 .stickers .stk-new b {
-  font-size: 1.9rem;
-  line-height: 1;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 0.9;
   color: var(--accent);
+}
+/* Enough to make the next sticker: the same green halo as SPAM! and a full message box. */
+.stickers .stk-new.can {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 0 14px var(--accent);
+  animation: throb 1.2s ease-in-out infinite;
 }
 .stickers .stk-new:disabled {
   color: var(--muted);
 }
 .stickers .stk-new:disabled b {
-  color: #55636c;
+  color: #5b6178;
 }
 
 /* Number pops and the Spam Session's stickers: a click-through layer on <body> (ui/fxLayer.ts). */
@@ -4475,6 +4649,9 @@ main {
   .stickers .stk-row,
   .stickers .stk-sys,
   .stickers .stk-send.ready,
+  .stickers .stk-box.ready,
+  .stickers .stk-arrow svg,
+  .stickers .stk-new.can,
   .stickers .stk-send-word,
   .stickers .stk-tal svg,
   .stickers .stk-save.waiting,
