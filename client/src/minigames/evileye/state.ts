@@ -83,7 +83,7 @@ export function newEvilEye(): EvilEyeState {
     streak: 0,
     salt: 0,
     readers: { ruti: false, simcha: false, malka: false, lior: false, kabbalist: false },
-    helpers: { jar: false, kid: false },
+    helpers: { kid: false },
     upg: { nazar: 0, hamsa: 0, rue: 0, string: 0, burner: 0, coffee: 0, pan: 0, candles: 0 },
     wedding: newBoost(),
     bucket: 0,

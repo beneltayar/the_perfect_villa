@@ -2,6 +2,7 @@ import { backfillProgress } from './progress';
 import { Decimal } from './decimal';
 import { syncUnlocks } from './hub';
 import { newGame, SAVE_VERSION, type GameState } from './state';
+import { BLESS_UNIT, OLD_JAR_COST } from '../minigames/evileye/config';
 
 const KEY = 'perfect-villa:save:v1';
 
@@ -50,6 +51,12 @@ export function deserialize(str: string): GameState {
 function migrate(s: GameState): void {
   // v2: Waifu Motivation's cap went from 20 to 21. A player who had already maxed it gets the new level.
   if (s.v < 2 && (s.globals['otaku.waifu'] ?? 0) >= 20) s.globals['otaku.waifu'] = 21;
+  // v3: Yanna's Salt Jar was taken out (her stove is played by hand). A player who bought it gets the Blessings back.
+  if (s.v < 3) {
+    const helpers = s.games.evileye.helpers as Record<string, boolean>;
+    if (helpers.jar) s.currencies.blessings = s.currencies.blessings.add(OLD_JAR_COST * BLESS_UNIT);
+    delete helpers.jar;
+  }
   s.v = SAVE_VERSION;
 }
 

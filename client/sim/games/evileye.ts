@@ -15,8 +15,7 @@ type Skill = typeof ACTIVE;
 
 /** Seconds one reading by hand takes: pinches, the circle, the heating, a card and the pour. */
 function readingSec(s: GameState): number {
-  const p = s.games.evileye;
-  return (p.helpers.jar ? 0 : 1) + (ey.panService(s).circle ? 0.8 : 0) + ey.heatSec(s) + 0.8 + (p.helpers.kid ? 0 : 0.4);
+  return 1 + (ey.panService(s).circle ? 0.8 : 0) + ey.heatSec(s) + 0.8 + 0.4;
 }
 
 /** One reading by hand, played through the real steps with the bot's odds. */

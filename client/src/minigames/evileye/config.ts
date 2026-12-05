@@ -8,8 +8,7 @@ import type { GlobalUpgradeDef } from '../../engine/types';
  * shape the burnt salt made (pick the right reading from three cards) and pours it away. Every pop
  * caught and the right reading make a Clear reading. About 1 client in 6 has a Heavy Eye: more
  * pops, triple the pay. Readers at the kitchen table read every service on their own and fill the
- * salt bucket; the Salt Jar pinches for Yanna and the Neighbour's Kid sweeps the burner and empties the
- * bucket. Wedding Season is the boost. Tier 2 brings spirits: a salt circle to close, and dybbuks
+ * salt bucket, and the Neighbour's Kid empties it. Yanna's own stove is always played by hand. Wedding Season is the boost. Tier 2 brings spirits: a salt circle to close, and dybbuks
  * that throw fake pops.
  *
  * Prices are written in "units" of this many Blessings: about one Burnt reading of the evil eye
@@ -213,20 +212,22 @@ export const READERS: ReaderDef[] = [
 ];
 export const readerDef = (id: ReaderId): ReaderDef => READERS.find((g) => g.id === id)!;
 
-export type HelperId = 'jar' | 'kid';
+export type HelperId = 'kid';
 
-/** The helpers take the dull steps over: the salt in, and the salt out. */
+/** The helper empties the readers' bucket. Yanna's own stove stays hers: every step of it by hand. */
 export const HELPERS: { id: HelperId; name: string; icon: string; step: string; desc: string; cost: number }[] = [
-  { id: 'jar', name: 'The Salt Jar', icon: '🫙', step: 'Pinch the salt', desc: 'Three pinches land on the burner by themselves, so Yanna goes straight to the pops.', cost: 1500 },
   {
     id: 'kid',
     name: "The Neighbour's Kid",
     icon: '🧒',
-    step: 'Sweep it away',
-    desc: 'Sweeps the burnt salt off the burner, flushes it (three times) and empties the readers’ bucket, so the table runs by itself.',
+    step: "Pour the readers' bucket",
+    desc: 'Empties the readers’ bucket as it fills, so the table runs by itself. Yanna’s own burner is still hers.',
     cost: 6000,
   },
 ];
+
+/** The Salt Jar was a helper until v3 of the save; a save that bought it gets this back (units). */
+export const OLD_JAR_COST = 1500;
 
 export type EyeUpgId = 'nazar' | 'hamsa' | 'rue' | 'string' | 'burner' | 'coffee' | 'pan' | 'candles';
 

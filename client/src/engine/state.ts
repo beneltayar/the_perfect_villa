@@ -17,7 +17,8 @@ import { newStickers, type StickersState } from '../minigames/stickers/state';
 import { newEvilEye, type EvilEyeState } from '../minigames/evileye/state';
 
 /** 2: Waifu Motivation's cap went from 20 to 21 (see migrate in engine/save). */
-export const SAVE_VERSION = 2;
+/** 3: Yanna's Salt Jar is gone; a save that bought it gets its price back. */
+export const SAVE_VERSION = 3;
 
 export type Wallet = Record<CurrencyId, Decimal>;
 

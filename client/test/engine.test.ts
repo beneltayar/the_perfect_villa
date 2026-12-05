@@ -65,6 +65,21 @@ describe('save', () => {
     expect(deserialize(serialize(s)).globals['otaku.waifu']).toBe(19);
   });
 
+  it("refunds Yanna's Salt Jar to a v2 save that bought it, and drops it", () => {
+    const s = newGame(0);
+    s.v = 2;
+    (s.games.evileye.helpers as Record<string, boolean>).jar = true;
+    s.games.evileye.helpers.kid = true;
+    const back = deserialize(serialize(s));
+    expect(back.currencies.blessings.eq(1500e88)).toBe(true);
+    expect('jar' in back.games.evileye.helpers).toBe(false);
+    expect(back.games.evileye.helpers.kid).toBe(true);
+    // No jar bought, nothing given; and a v3 save is never refunded again.
+    (s.games.evileye.helpers as Record<string, boolean>).jar = false;
+    expect(deserialize(serialize(s)).currencies.blessings.eq(0)).toBe(true);
+    expect(deserialize(serialize(back)).currencies.blessings.eq(1500e88)).toBe(true);
+  });
+
   it("gives an old save what its built stages unlock now (Irit's hub after stage 3)", () => {
     const s = newGame(0);
     s.hubLevel = 3;

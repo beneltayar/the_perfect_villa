@@ -187,7 +187,7 @@ describe("yanna's evil eye removal", () => {
     expect(tapFake(s)).toBe(false);
   });
 
-  it('the readers fill the bucket until it is poured; the kid and the jar take steps over', () => {
+  it('the readers fill the bucket until it is poured; the kid pours the bucket, never Yanna’s pan', () => {
     setRng(() => 0.9);
     const s = game(1);
     rich(s);
@@ -209,13 +209,14 @@ describe("yanna's evil eye removal", () => {
     const b0 = s.lifetime.blessings;
     advance(s, 10);
     expect(s.lifetime.blessings.sub(b0).div(rate.mul(10)).toNumber()).toBeCloseTo(1, 4);
-    // The kid also pours Yanna's pan, and the jar pinches for her.
+    // Yanna's own pan waits for her: the kid leaves it, and nothing pinches the salt in for her.
     read(s);
-    advance(s, 0.1);
+    advance(s, 10);
+    expect(ey(s).pan.step).toBe('pour');
+    expect(pour(s)).toBe(true);
+    advance(s, 10);
     expect(ey(s).pan.step).toBe('salt');
-    hireHelper(s, 'jar');
-    advance(s, 0.1);
-    expect(ey(s).pan.step).toBe('heat');
+    expect(ey(s).pan.pinches).toBe(0);
   });
 
   it("the Kabbalist lifts every reader a grade", () => {

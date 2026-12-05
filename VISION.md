@@ -566,9 +566,10 @@ A PC-building puzzle instead of a generator list.
   and grade: Doda Ruti (the neighbour, Cloudy every 12s), Savta Simcha (Clear every 20s),
   Rebbetzin Malka (Cloudy every 15s, double for brides), Cousin Lior (Burnt every 6s, learned it
   on TikTok) and, in tier 2, the Kabbalist from Tzfat (Cloudy every 10s, and every reader reads a
-  grade better). Their salt goes into a bucket that someone has to pour away. **The Salt Jar**
-  pinches the salt in for Yanna, and **the Neighbour's Kid** sweeps her burner and pours the bucket away.
-  With a reader and the kid, the table runs offline; Yanna's own Clear readings still beat theirs.
+  grade better). Their salt goes into a bucket that someone has to pour away: **the Neighbour's
+  Kid** does that, and only that. Yanna's own burner is never automated: every pinch, pop, card and
+  sweep there is the player's. With a reader and the kid, the table runs offline; Yanna's own Clear
+  readings still beat theirs. (A Salt Jar that pinched for her was taken out; old saves got its price back.)
 - **Temporary boost:** **Wedding Season**: the bride got the eye and the whole wedding hall lines
   up outside, so for 30 seconds every reading pays ×2 and the table reads twice as fast, then a
   2½-minute cooldown.

@@ -794,7 +794,7 @@ function TableTab() {
     <>
       <div class="muted small pad">
         Readers sit at Yanna's kitchen table and read every service on their own, at their own pace and grade. Their salt goes in a bucket that someone has to pour away. With a
-        reader and the Neighbour's Kid, the table keeps going while you're away. Your own Clear readings still beat theirs.
+        reader and the Neighbour's Kid on the bucket, the table keeps going while you're away. Your own burner is always yours, and your Clear readings still beat theirs.
       </div>
       {READERS.map((g) => {
         if (!readerShown(s, g.id)) return <div key={g.id} class="card muted small">🔒 Someone from Tzfat arrives with the next villa stage.</div>;

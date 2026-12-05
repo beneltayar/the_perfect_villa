@@ -333,12 +333,6 @@ export function weddingSeason(s: GameState): boolean {
 
 function tick(s: GameState, ctx: TickCtx, dt: number): void {
   const p = ey(s);
-  // The helpers: the jar pinches the salt in, the kid pours it away.
-  if (p.helpers.jar && p.pan.step === 'salt' && (p.services[panService(s).id]?.blessed || p.init)) {
-    p.pan.pinches = 3;
-    p.pan.step = afterSalt(s);
-  }
-  if (p.helpers.kid && p.pan.step === 'pour') pour(s, (pay) => ctx.earn('blessings', pay));
   // The readers read every open service into the bucket; the kid pours it, or it waits for you.
   const svcs = open(s);
   if (hiredReaders(s).length && svcs.length) {
