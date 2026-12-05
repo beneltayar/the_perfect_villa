@@ -12,6 +12,7 @@ import { lawSim } from './law';
 import { travelSim } from './travel';
 import { kitchenSim } from './kitchen';
 import { stickersSim } from './stickers';
+import { evilEyeSim } from './evileye';
 
 /** Every mini game's sim bot, in unlock order (the same order as src/minigames/games.ts). */
-export const SIM_GAMES: SimGame[] = [otakuSim, casinoSim, battlestationSim, influencerSim, gallerySim, farmSim, shishaSim, spaceSim, partySim, lawSim, travelSim, kitchenSim, stickersSim];
+export const SIM_GAMES: SimGame[] = [otakuSim, casinoSim, battlestationSim, influencerSim, gallerySim, farmSim, shishaSim, spaceSim, partySim, lawSim, travelSim, kitchenSim, stickersSim, evilEyeSim];

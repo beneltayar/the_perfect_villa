@@ -24,7 +24,7 @@ export interface HubStage {
 // stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
 // stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h,
 // stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h, stage 12 ≈ 34.5 / 50 h,
-// stage 13 ≈ 43 / 62.5 h.
+// stage 13 ≈ 43 / 62.5 h, stage 14 ≈ 53 / 77 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -195,9 +195,22 @@ export const HUB_STAGES: HubStage[] = [
     unlockTiers: { stickers: 2 },
     offlineEff: 0.13,
     offlineCapSec: 11 * 3600,
-    unlockText: 'Sticker Factory: Seven Life Sentences',
+    unlockGames: ['evileye'],
+    unlockText: "Sticker Factory: Seven Life Sentences · Yanna's Evil Eye Removal",
+  },
+  {
+    id: 'hamsa',
+    name: 'Hang the Hamsa Gate',
+    icon: '🪬',
+    desc: 'A blue gate with a hamsa and a hundred nazars. Yanna salted the threshold herself.',
+    cost: { villa: 6.5e136, sakura: 5e99, chips: 2e99, bits: 5e105, followers: 2e116, inspiration: 3e118, cabbage: 2e120, puffs: 2.5e121, miles: 2e123, vibes: 3.5e106, fees: 2.5e106, marks: 1e106, rolls: 4e104, sent: 1.5e106, blessings: 2e97 },
+    mult: 20,
+    unlockTiers: { evileye: 2 },
+    offlineEff: 0.14,
+    offlineCapSec: 12 * 3600,
+    unlockText: 'Evil Eye Removal: Spirits & Dybbuks',
   },
 ];
 
 /** Planned length of Act I, for the progress display. */
-export const ACT1_STAGE_COUNT = 12;
+export const ACT1_STAGE_COUNT = HUB_STAGES.length;

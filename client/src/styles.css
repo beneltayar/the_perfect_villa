@@ -5591,3 +5591,493 @@ main {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------- Yanna's Evil Eye Removal */
+.evileye .tiny {
+  font-size: 0.75rem;
+}
+.evileye .yanna-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 10px 0;
+  overflow: hidden;
+  background: linear-gradient(#dbe6ff 0 62%, #2f5bd8 62% 65%, #1e3a8a 65%);
+  border-color: #1e3a8a;
+}
+.evileye .yanna-big {
+  width: 92px;
+  flex: none;
+  display: block;
+}
+.evileye .yanna-bubble {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b2340;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px #0003;
+}
+.evileye .yanna-bubble b {
+  font-size: 0.68rem;
+  color: #2f5bd8;
+}
+.evileye .yanna-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 14px;
+  border: 7px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
+.yanna-svg.big-face {
+  width: 64px;
+}
+
+/* the stove */
+.evileye .stove-card.trial {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px #facc1555;
+}
+.evileye .stove-card.heavy {
+  border-color: #7c3aed;
+}
+.evileye .board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.evileye .streak-chip {
+  background: #2f5bd8;
+  color: #fff;
+}
+.evileye .heavy-chip {
+  background: #7c3aed;
+  color: #fff;
+}
+.evileye .client-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.evileye .client-face {
+  font-size: 1.7rem;
+  flex: none;
+}
+.evileye .client-says {
+  font-style: italic;
+  color: var(--muted);
+}
+.evileye .pan-wrap {
+  position: relative;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.evileye .pan-svg {
+  display: block;
+  width: 100%;
+}
+.evileye .stove-top {
+  fill: #2b2f3a;
+  stroke: #0f1117;
+}
+.evileye .burner {
+  fill: #16181d;
+  stroke: #4b5060;
+  stroke-width: 1.5;
+}
+.evileye .spot {
+  fill: #0b0b0b;
+  opacity: 0.85;
+}
+
+.evileye .grate {
+  fill: #18181b;
+  stroke: #3f3f46;
+  stroke-width: 1;
+}
+.evileye .cap-edge {
+  fill: #0d0e11;
+  stroke: #2a2d35;
+  stroke-width: 1.5;
+}
+.evileye .cap {
+  fill: #141519;
+  transition: fill 0.6s;
+}
+.evileye .pan-svg.hot .cap {
+  fill: #1d1714;
+}
+.evileye .cap-ring {
+  fill: none;
+  stroke: #262830;
+  stroke-width: 1.2;
+}
+.evileye .salt-crust {
+  fill: #ddd5c4;
+  stroke: #b9ae97;
+  stroke-width: 1;
+  animation: crust-melt 0.6s ease-out;
+}
+@keyframes crust-melt {
+  from {
+    opacity: 0;
+  }
+}
+.evileye .grain {
+  fill: #f8fafc;
+}
+.evileye .grain.hot {
+  animation: grain-jitter 0.25s steps(2) infinite;
+}
+@keyframes grain-jitter {
+  50% {
+    transform: translate(0.6px, -0.6px);
+  }
+}
+.evileye .flame {
+  fill: #3b5bdb;
+  opacity: 0;
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  transform: scaleY(0.3);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.evileye .flame.on {
+  fill: #4f7cff;
+  opacity: 0.9;
+  transform: scaleY(1);
+  filter: drop-shadow(0 0 3px #60a5fa);
+  animation: flame-flick 0.18s ease-in-out infinite alternate;
+}
+@keyframes flame-flick {
+  from {
+    transform: scaleY(0.88);
+    fill: #3b5bdb;
+  }
+  to {
+    transform: scaleY(1.08);
+    fill: #7aa2ff;
+  }
+}
+.evileye .salt-circle {
+  fill: none;
+  stroke: #f8fafc;
+  stroke-width: 2;
+  stroke-dasharray: 2 2;
+}
+.evileye .salt-circle.gap {
+  stroke-dasharray: 520 70;
+  stroke: #f87171;
+}
+.evileye .burnt-shape {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.evileye .burnt-shape span {
+  display: block;
+  font-size: 3.6rem;
+  line-height: 1;
+  filter: grayscale(1) brightness(0.25) contrast(1.6) blur(0.6px);
+  opacity: 0.85;
+  animation: shape-burn 0.9s ease-out;
+}
+@keyframes shape-burn {
+  from {
+    opacity: 0;
+    filter: grayscale(1) brightness(1.5) blur(4px);
+  }
+}
+.evileye .pops-layer {
+  position: absolute;
+  inset: 0;
+}
+.evileye .pop-grain {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffffcc 0 22%, #ffffff22 23% 60%, transparent 61%);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 44px;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: pop-jump linear forwards;
+}
+.evileye .pop-grain.fake {
+  background: radial-gradient(circle, #ef4444dd 0 22%, #ef444433 23% 60%, transparent 61%);
+  color: #fecaca;
+}
+@keyframes pop-jump {
+  0% {
+    transform: translateY(0) scale(0.6);
+  }
+  35% {
+    transform: translateY(-16px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.5;
+  }
+}
+.evileye .black-spot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #0b0b0b;
+  box-shadow: 0 0 4px #000;
+}
+.evileye .caught-spark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: spark-fade 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes spark-fade {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -130%) scale(1.4);
+  }
+}
+.evileye .board-steps {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0;
+}
+.evileye .step-dot {
+  flex: 1;
+  text-align: center;
+  font-size: 0.72rem;
+  padding: 2px 0;
+  border-radius: 999px;
+  background: var(--panel2);
+  color: var(--muted);
+}
+.evileye .step-dot.done {
+  background: #1e3a8a;
+  color: #dbe6ff;
+}
+.evileye .step-dot.now {
+  background: var(--accent);
+  color: #0b1433;
+  font-weight: 700;
+}
+.evileye .board-stage {
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+.evileye .big-step {
+  padding: 16px;
+  font-size: 1.05rem;
+}
+.evileye .heat-hint {
+  text-align: center;
+  padding: 12px 6px;
+}
+.evileye .cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.evileye .read-card {
+  min-height: 64px;
+  padding: 8px 4px;
+  font-weight: 700;
+  white-space: normal;
+}
+.evileye .reading-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.evileye .reading-line.grade-clear b {
+  color: #facc15;
+}
+.evileye .reading-line.grade-burnt b {
+  color: #f87171;
+}
+.evileye .read-flash {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 94%;
+  padding: 4px 10px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: #f5f8ff;
+  color: #111827;
+  text-align: center;
+  pointer-events: none;
+  animation: read-pop 0.3s ease-out;
+}
+.evileye .read-flash.grade-clear {
+  background: #fef9c3;
+  box-shadow: 0 0 14px #facc15aa;
+}
+.evileye .read-flash.grade-burnt {
+  background: #fee2e2;
+}
+.evileye .read-flash .tfu {
+  font-weight: 700;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+}
+@keyframes read-pop {
+  from {
+    transform: translateX(-50%) scale(0.6);
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+  }
+}
+.evileye .circle-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.evileye .circle-svg {
+  width: 84px;
+  height: 84px;
+  transform: rotate(-90deg);
+}
+.evileye .circle-track {
+  fill: none;
+  stroke: var(--panel2);
+  stroke-width: 6;
+}
+.evileye .circle-band {
+  fill: none;
+  stroke: #facc15;
+  stroke-width: 8;
+  opacity: 0.7;
+}
+.evileye .circle-fill {
+  fill: none;
+  stroke: #f8fafc;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.evileye .hold-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* Wedding Season */
+.wedding-card .wedding-art {
+  font-size: 1.8rem;
+}
+.wedding-card.live .boost-art {
+  animation: wedding-bounce 0.4s ease-in-out infinite alternate;
+}
+@keyframes wedding-bounce {
+  to {
+    transform: translateY(-4px) rotate(8deg);
+    filter: drop-shadow(0 0 6px #facc15);
+  }
+}
+
+/* the table */
+.evileye .table-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.evileye .reader-faces {
+  display: flex;
+  gap: 2px;
+  font-size: 1.5rem;
+  flex: none;
+}
+.evileye .reader-face {
+  animation: reader-bob 1.6s ease-in-out infinite;
+}
+.evileye .reader-face:nth-child(2) {
+  animation-delay: -0.4s;
+}
+.evileye .reader-face:nth-child(3) {
+  animation-delay: -0.8s;
+}
+.evileye .reader-face:nth-child(4) {
+  animation-delay: -1.2s;
+}
+@keyframes reader-bob {
+  50% {
+    transform: translateY(2px) rotate(-4deg);
+  }
+}
+.evileye .trial-card {
+  border-color: #facc15;
+}
+.evileye .service-card.on-stove {
+  border-color: var(--accent);
+}
+.evileye .stove-chip {
+  background: var(--accent);
+  color: #0b1433;
+}
+.evileye .small-btn {
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+.evileye .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px;
+}
+.evileye .guide-entry {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  opacity: 0.6;
+}
+.evileye .guide-entry.seen {
+  opacity: 1;
+}
+.evileye .guide-icon {
+  font-size: 1.6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .evileye .grain.hot,
+  .evileye .flame,
+  .evileye .reader-face,
+  .evileye .read-flash,
+  .evileye .burnt-shape span,
+  .wedding-card.live .boost-art {
+    animation: none;
+  }
+}
