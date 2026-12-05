@@ -612,7 +612,6 @@ function Supplier() {
             >
               {KIND_META[k].name}
             </div>
-            {k === 'board' && <BoardLock />}
             {parts.map((p) => (
               <PartCard key={p.id} p={p} />
             ))}
@@ -631,39 +630,13 @@ function Supplier() {
   );
 }
 
-/** Above the motherboards while one is plugged in: a rig takes one board, so the old one comes off first. */
-function BoardLock() {
-  const s = useGame();
-  const old = boardItem(s);
-  if (!old) return null;
-  const od = partDef(old.id);
-  const others = placed(s).length - 1;
-  return (
-    <div class="board-lock small">
-      <div>
-        🔌 <b>One motherboard per rig.</b> To buy or use another board, unplug your {od.icon} {od.name} first
-        {others > 0 ? `: its ${others} part${others === 1 ? '' : 's'} come off with it, ready to plug back in.` : '.'}
-      </div>
-      <button
-        class="btn small"
-        onClick={() => {
-          setUi({ bsHold: null, bsSel: old.uid });
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      >
-        ⏏ Show me the old board
-      </button>
-    </div>
-  );
-}
-
 function PartCard({ p }: { p: PartDef }) {
   const s = useGame();
   const cost = priceOf(s, p);
   const owned = ownedCount(s, p.id);
   const spare = spareOf(s, p.id);
   const isNew = !s.games.battlestation.seen.includes(p.id);
-  // A rig takes one motherboard: a new one can't be bought or used while the old one is plugged in (see BoardLock).
+  // A rig takes one motherboard: a new one can't be bought or used while the old one is plugged in.
   const boardLocked = p.kind === 'board' && !!boardItem(s);
   return (
     <div class="card part">
