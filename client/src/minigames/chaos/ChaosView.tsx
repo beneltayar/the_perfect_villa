@@ -6,7 +6,7 @@ import { currentTutStep } from '../../content/tutorial';
 import { fmt } from '../../engine/format';
 import { incomeMult } from '../../engine/multipliers';
 import { GlobalTab } from '../../ui/GlobalTab';
-import { GameTitle, startTour } from '../../ui/HowTo';
+import { GameTitle } from '../../ui/HowTo';
 import { BuyButton, GameTabs, tut } from '../../ui/common';
 import { setSound, soundOn, wakeAudio } from '../../ui/juice';
 import { globalsReady, upgradesReady } from '../../ui/shopDots';
@@ -219,27 +219,10 @@ function FridgeTab() {
     if (up > 0) window.scrollBy(0, -up);
   }, [guided, !!p.draft]);
 
-  // Where the title's "?" is under the top bar (a short screen), Idan's corner carries a spare one.
-  const [spare, setSpare] = useState(false);
-  useEffect(() => {
-    const check = () => {
-      const btn = stage.current?.closest('.chaos')?.querySelector('.game-head .howto-btn')?.getBoundingClientRect();
-      const bar = document.querySelector('.topbar')?.getBoundingClientRect();
-      setSpare(!!btn && !!bar && btn.top + btn.height / 2 < bar.bottom);
-    };
-    check();
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    return () => {
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
-    };
-  }, [guided]);
-
   return (
     <div ref={stage} class={'chs-stage' + (guided ? ' guided' : '') + (fire ? ' fire' : '') + (p.draft ? ' hunting' : '')}>
       <div ref={hero} class="chs-hero-wrap">
-        <Hero s={s} line={line} spare={spare} />
+        <Hero s={s} line={line} />
       </div>
       <div class={'chs-floor f-' + focus}>
         <RoomArt />
@@ -256,7 +239,7 @@ function FridgeTab() {
  * the blood pressure of whoever he is arguing with (it follows the Send button), and under it what
  * the fridge is making and what that is multiplied by: ×1, or the fire's ×2 and up.
  */
-function Hero({ s, line, spare }: { s: S; line: string | null; spare: boolean }) {
+function Hero({ s, line }: { s: S; line: string | null }) {
   const p = s.games.chaos;
   const fire = fireLive(s);
   const arena = ARENAS[p.arena].id;
@@ -265,7 +248,7 @@ function Hero({ s, line, spare }: { s: S; line: string | null; spare: boolean })
   const rate = rateNow(s);
   const mult = fire ? fireMult(s) : 1;
   return (
-    <div class={`chs-hero arena-${arena}` + (fire ? ' live' : '') + (spare ? ' has-help' : '')}>
+    <div class={`chs-hero arena-${arena}` + (fire ? ' live' : '')}>
       <Scene arena={arena} />
       <div class="chs-idan">
         <Idan arena={arena} mood={fire ? 'shout' : rate.gt(0) ? 'chew' : 'calm'} />
@@ -311,11 +294,6 @@ function Hero({ s, line, spare }: { s: S; line: string | null; spare: boolean })
           </span>
         </div>
       </div>
-      {spare && (
-        <button class="howto-btn chs-help" title="How to play" aria-label="How to play: a short tour of this game" onClick={() => startTour('chaos')}>
-          ?
-        </button>
-      )}
     </div>
   );
 }

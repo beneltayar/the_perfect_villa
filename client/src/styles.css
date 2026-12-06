@@ -6731,23 +6731,6 @@ body:has(.howto) .chaos .chs-stage {
   color: #fde047;
   animation: chs-burst 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
-/* The spare "?" (a short screen, where the title's own is under the top bar). */
-.chaos .chs-hero.has-help .chs-chip {
-  right: 32px;
-  max-width: calc(100% - 148px);
-}
-.chaos .chs-hero .chs-help {
-  position: absolute;
-  right: 5px;
-  top: 3px;
-  z-index: 3;
-  width: 22px;
-  height: 22px;
-  min-height: 0;
-  padding: 0;
-  font-size: 0.8rem;
-  line-height: 1;
-}
 
 /* The floor: Idan's kitchen (art/Fridge.tsx draws the room), the fridge on the left and the phone on
    the right. Whatever was touched last is in focus; the rest goes soft, as through a camera. */
