@@ -20,6 +20,7 @@ import { HUB_STAGES } from '../src/content/hubStages';
 import { buyGlobal, globalCostOf, globalLevel, globalsFor, isMaxed } from '../src/engine/globals';
 import { globalIncomeMult, incomeMult } from '../src/engine/multipliers';
 import { fmt, fmtDuration } from '../src/engine/format';
+import { BOOST_CAP } from '../src/content/balance';
 import { ROSTER, type CurrencyId } from '../src/content/roster';
 import type { Bot, Option, SimCtx, SimGame, TallyAdd } from './bot';
 import { SIM_GAMES } from './games';
@@ -75,7 +76,7 @@ function tally(s: GameState): Tally {
 // and the costs of the stages built so far. Later stages and newer games can change freely. Bump
 // SIM_VERSION when this runner itself changes how bots play; pass `fresh` to ignore the cache.
 
-const SIM_VERSION = 3;
+const SIM_VERSION = 4;
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const SIM_GAMES_DIR = fileURLToPath(new URL('./games/', import.meta.url));
 const CACHE = fileURLToPath(new URL('./.cache/', import.meta.url));
@@ -149,6 +150,15 @@ Math.random = () => {
   return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
 };
 
+/**
+ * The standard the game is balanced for, a player in an active group: signed in (×SIGNED_IN_PACE
+ * income) with friend high fives and group buffs at their cap (Villa Coins ×BOOST_CAP) all the time.
+ * Both bots play that way.
+ */
+function maxFriendBoosts(s: GameState): void {
+  s.cloud.signedIn = true;
+  s.buffs = [{ id: 'sim-friends', kind: 'group', mult: BOOST_CAP, expiresAt: 8.64e15, label: 'Friends at the cap (sim)' }];
+}
 
 function run(bot: Bot, maxSec: number, stopWhenDone: boolean) {
   for (const g of SIM_GAMES) g.reset?.();
@@ -175,6 +185,7 @@ function run(bot: Bot, maxSec: number, stopWhenDone: boolean) {
     stages.push(...cp.stages);
     resumedAt = s.hubLevel;
   }
+  maxFriendBoosts(s);
   const checkpoint = (unlocked: string[]) => {
     mkdirSync(CACHE, { recursive: true });
     const data: Checkpoint = { fp: fingerprint(unlocked, s.hubLevel), unlocked, save: serialize(s), t, nextCheck, rngState, mem, firsts: [...firsts], log, samples, stages };

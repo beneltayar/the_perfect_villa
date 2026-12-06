@@ -3,6 +3,7 @@ import { App } from './app';
 import { installMusic } from './audio/music';
 import { go, replaceState, startGame } from './ui/store';
 import { startSync } from './net/sync';
+import { registerServiceWorker } from './net/push';
 import './styles.css';
 
 // Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2) opens Tal's Sticker Factory on a demo save,
@@ -32,7 +33,10 @@ if (demo) {
       replaceState(m.demoState(location.hash));
       go('stickers');
     });
-} else startSync();
+} else {
+  startSync();
+  registerServiceWorker();
+}
 installMusic();
 
 if (import.meta.env.DEV) {

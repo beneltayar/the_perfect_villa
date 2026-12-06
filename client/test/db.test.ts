@@ -13,6 +13,7 @@ const MIGRATIONS = fileURLToPath(new URL('../../supabase/migrations/', import.me
 const AUTH_STUB = `
   create role anon nologin;
   create role authenticated nologin;
+  create role service_role nologin;
   create schema auth;
   grant usage on schema auth to anon, authenticated;
   grant usage on schema public to anon, authenticated;
@@ -37,6 +38,16 @@ async function as<T = any>(who: Who, sql: string, params: unknown[] = []): Promi
   const claims = JSON.stringify({ sub: u.id, email: u.email, user_metadata: { full_name: who } });
   await db.query(`select set_config('request.jwt.claims', $1, false)`, [claims]);
   await db.exec('set role authenticated');
+  try {
+    return (await db.query<T>(sql, params)).rows;
+  } finally {
+    await db.exec('reset role');
+  }
+}
+
+/** As the Edge Functions run: the service role, no user. */
+async function asService<T = any>(sql: string, params: unknown[] = []): Promise<T[]> {
+  await db.exec('set role service_role');
   try {
     return (await db.query<T>(sql, params)).rows;
   } finally {
@@ -115,6 +126,34 @@ describe('supabase rpc', () => {
     expect(await err(as('benel', `select public.fire_group_buff('free_money')`))).toMatch('Unknown');
     const [{ heartbeat: s }] = await as('skuchi', 'select public.heartbeat(null)');
     expect(s.group_buffs[0]).toMatchObject({ source_name: 'benel', text: 'built villa stage 1', mult: 1.25 });
+    // Every stage fires one, not just the first twelve.
+    expect((await as('benel', `select public.fire_group_buff('villa_stage_15') as ok`))[0].ok).toBe(true);
+    expect(await err(as('benel', `select public.fire_group_buff('villa_stage_31')`))).toMatch('Unknown');
+  });
+
+  it('pushes a fresh stage to every other player once', async () => {
+    const dev = (n: string) => [`https://push.example.net/${n}`, 'B' + 'x'.repeat(86), 'a'.repeat(22)];
+    await as('benel', 'select public.save_push($1, $2, $3)', dev('benel-phone'));
+    await as('skuchi', 'select public.save_push($1, $2, $3)', dev('skuchi-phone'));
+    expect(await err(as('stranger', 'select public.save_push($1, $2, $3)', dev('x')))).toMatch('Not in the group');
+    expect(await err(as('skuchi', `select public.save_push('http://insecure', $1, $2)`, dev('x').slice(1)))).toMatch('check');
+    // Only the service role claims, and only a stage buff that exists.
+    const claim = () => asService(`select public.claim_stage_push($1, 'villa_stage_2') as c`, [USERS.skuchi.id]);
+    expect(await err(as('skuchi', `select public.claim_stage_push($1, 'villa_stage_2')`, [USERS.skuchi.id]))).toMatch('permission denied');
+    expect((await claim())[0].c).toBe(null);
+    await as('skuchi', `select public.fire_group_buff('villa_stage_2')`);
+    expect((await claim())[0].c).toEqual({
+      name: 'skuchi',
+      stage: 2,
+      subscriptions: [{ endpoint: 'https://push.example.net/benel-phone', keys: { p256dh: dev('')[1], auth: dev('')[2] } }],
+    });
+    expect((await claim())[0].c).toBe(null);
+    // Turning it off only touches your own device; a gone device is forgotten.
+    await as('skuchi', 'select public.delete_push($1)', ['https://push.example.net/benel-phone']);
+    expect((await db.query('select count(*)::int as n from public.push_subscriptions')).rows).toEqual([{ n: 2 }]);
+    await asService('select public.forget_push($1)', [['https://push.example.net/benel-phone']]);
+    await as('skuchi', 'select public.delete_push($1)', ['https://push.example.net/skuchi-phone']);
+    expect((await db.query('select count(*)::int as n from public.push_subscriptions')).rows).toEqual([{ n: 0 }]);
   });
 
   it('logs progress once per milestone and keeps it private', async () => {

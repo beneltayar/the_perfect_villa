@@ -49,6 +49,26 @@ values in `client/.env.local`.
 Add a new file under `supabase/migrations/` (never edit one that has shipped) and push to `main`;
 the GitHub integration applies it. Tuning knobs for boosts are in the `public.rules` table.
 
+## Phone notifications
+
+When a player builds a villa stage, every other player who turned on **📲 Phone notifications**
+(Friends screen) gets a push. The client calls the `notify-stage` Edge Function
+([supabase/functions/notify-stage](supabase/functions/notify-stage/index.ts)) right after the
+stage's group buff fires; it sends the pushes itself (Web Push, no third-party service). One-time setup:
+
+1. Make a VAPID key pair, in `client/`: `npx tsx scripts/vapid-keys.ts`. Keep the output private:
+   the private key goes only into Supabase.
+2. Supabase dashboard → **Edge Functions → Secrets**: add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`
+   and `VAPID_SUBJECT` (a contact, for example `mailto:you@example.com`).
+3. Deploy the function (and again whenever it changes):
+   `npx supabase functions deploy notify-stage --project-ref <your project ref>`.
+4. GitHub → Settings → Secrets and variables → Actions → **Variables**: add
+   `VITE_VAPID_PUBLIC_KEY` (the public key; it's public by design), then rerun the Pages deploy.
+   For local dev, put it in `client/.env.local` too.
+
+Players turn it on per device. Android: Chrome, or the installed app. iPhone (iOS 16.4+): only
+from the Home Screen app (Share → Add to Home Screen, then open it from there).
+
 ## Graphing progress and play time
 
 Signed-in players upload a progression log (`progress_log`: one row per milestone with the date,

@@ -745,7 +745,10 @@ The game must stay balanced as mini games are added from 4 up to 16.
    relevant.
 5. **All tuning lives in config.** Every number is in data files. A **headless
    simulator** (a bot playing at different activity levels) checks that time to
-   villa stays about the same at N = 4, 8 and 16.
+   villa stays about the same at N = 4, 8 and 16. **The standard pace is a player in an
+   active group:** signed in (every game's income ×3, §9), and the bots also play with
+   friend boosts at their cap (Villa Coins ×2, §9) the whole time. The
+   stage targets are set at that pace.
 6. **Target pacing (Act I):**
    - Casual (about 30 min a day, spread out): roughly 5 weeks.
    - Engaged (1–2 h a day, active): roughly 3 weeks.
@@ -801,7 +804,7 @@ Progression is fully personal. The social layer has two parts, **viewing** and
   achievements and recent activity ("Skuchi just opened the VIP Floor 🎰"). Nobody
   can change another player's game.
 - **Friend boost (high five):** when two friends are online at once, each can press
-  *Boost* on the other. Both get +100% income for 10 minutes, and the boost has a
+  *Boost* on the other. Both get +100% Villa Coins for 10 minutes, and the boost has a
   cooldown. Boosting the friend whose mini game you're playing
   gives a bonus ("you're playing Skuchi's casino *and* Skuchi is online").
 - **Group buffs:** some individual achievements, and hours played, fire a **buff for
@@ -809,9 +812,20 @@ Progression is fully personal. The social layer has two parts, **viewing** and
   ×1.5 Inspiration for 24 h", or "the group played 40 hours this week → +10% all
   output for a week"). This is how one person's play helps everyone and pushes people
   to log in. Buffs are temporary or small, so nobody is carried. Today: each villa stage
-  a friend builds gives everyone +25% for 24 h.
-- **Boosts add, they don't multiply:** +100% and two +25% make ×2.5, not ×3.1, and the
-  total is capped at ×3. Multiplying them made a group of two reach ×7.
+  a friend builds gives everyone +25% Villa Coins for 24 h.
+- **Signing in triples every game:** a signed-in player earns ×3 in every game, offline
+  time included, just for being with the group (launch week, when stage buffs kept the whole
+  group at the old ×3 cap, felt right; when they faded the game felt slow).
+- **Boosts are for Villa Coins only:** on top of that, friends' boosts
+  multiply the Villa Coins every game makes, so a friend's help is felt where the villa
+  is built without anyone's mini games depending on it.
+- **Boosts add, they don't multiply:** two +25% make ×1.5, and the total is capped at ×2
+  (a high five alone reaches it). Multiplying them made a group of two reach ×7.
+- **The cap is the standard:** the game is balanced for a player whose boosts sit at ×2
+  (the balance simulator plays that way, §8). Below the cap, the villa comes slower than the
+  targets; the social layer is what brings a player up to the intended pace.
+- **Phone notifications:** a player can turn on pushes for a device; when a friend builds
+  a villa stage, everyone else's phones hear about it (and get that stage's +25%).
 - **No PvP and no stealing.** Every interaction is positive-sum.
 
 ## 10. Acts

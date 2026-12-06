@@ -24,7 +24,9 @@ Every PR runs these checks automatically, so you don't have to run the full simu
 
 1. **Type-check, tests, build.**
 2. **Balance sim.** Two bots (one active, one semi-idle) play the real game from a fresh start
-   until the whole villa is built. They resume from checkpoints cached on `main`, so only the part
+   until the whole villa is built. Both play signed in (×3 income) with friend boosts at their
+   cap (Villa Coins ×2) the whole time: that is the pace the game is balanced for, a player in
+   an active group. They resume from checkpoints cached on `main`, so only the part
    your change affects is replayed. The check posts a table on the PR with the time each bot
    needs to reach every villa stage, compared with the targets in
    [`client/sim/targets.json`](client/sim/targets.json). It fails if a stage is more than 25%

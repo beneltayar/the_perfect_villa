@@ -20,11 +20,9 @@ export interface HubStage {
   unlockText: string;
 }
 
-// Stage costs are tuned with `npm run sim`. Active / semi-idle targets: stage 1 ≈ 5 / 10 min, stage 2 ≈ 25 / 45 min,
-// stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
-// stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h,
-// stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h, stage 12 ≈ 34.5 / 50 h,
-// stage 13 ≈ 43 / 62.5 h, stage 14 ≈ 53 / 77 h, stage 15 ≈ 64.5 / 90 h.
+// Stage costs are tuned with `npm run sim`; the time each bot should take to reach each stage is in
+// sim/targets.json (at the standard pace: ×3 base income, friend boosts at their cap). Roughly, active /
+// semi-idle: stage 5 ≈ 1.3 / 1.9 h, stage 10 ≈ 4.8 / 6.7 h, stage 15 ≈ 13 / 19.5 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',

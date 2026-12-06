@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { ACT1_STAGE_COUNT, HUB_STAGES } from '../content/hubStages';
 import { ROSTER } from '../content/roster';
 import { stageSummary } from '../engine/progress';
@@ -7,6 +7,7 @@ import { buffMult } from '../engine/multipliers';
 import { BOOST_CAP, boostText } from '../content/balance';
 import { getAuth, signInWithGoogle, signOut } from '../net/auth';
 import { ONLINE_CONFIGURED } from '../net/config';
+import { disablePush, enablePush, pushStatus, type PushStatus } from '../net/push';
 import { sendBoost, social, type Friend } from '../net/sync';
 import { useGame } from './store';
 
@@ -27,6 +28,7 @@ export function FriendsView() {
       ) : (
         <>
           <Account />
+          <Notifications />
           <MyBuffs />
           <VillaRace />
           <FriendList />
@@ -41,7 +43,7 @@ function SignIn() {
     <div class="card">
       <p>Sign in to back up your progress, see your friends' villas and high-five them for boosts.</p>
       <p class="small">
-        🪙 Signed-in players earn <b>×1.2 Villa Coins</b>.
+        🤝 Signed-in players earn <b>×3 in every game</b> and <b>×1.2 Villa Coins</b>.
       </p>
       <button class="btn primary wide" onClick={() => void signInWithGoogle()}>
         Sign in with Google
@@ -70,13 +72,57 @@ function Account() {
   );
 }
 
+/** Phone notifications when a friend builds a villa stage (net/push.ts). */
+function Notifications() {
+  const [status, setStatus] = useState<PushStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    void pushStatus().then(setStatus);
+  }, []);
+  if (!status || status === 'unsupported') return null;
+  const flip = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      setStatus(await (status === 'on' ? disablePush() : enablePush()));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not turn notifications on');
+      setStatus(await pushStatus());
+    }
+    setBusy(false);
+  };
+  return (
+    <div class="card">
+      <div class="row between tight">
+        <span class="card-title">📲 Phone notifications</span>
+        {(status === 'on' || status === 'off') && (
+          <button class={'btn small ' + (status === 'on' ? 'ghost' : 'primary')} disabled={busy} onClick={() => void flip()}>
+            {status === 'on' ? 'Turn off' : 'Turn on'}
+          </button>
+        )}
+      </div>
+      <div class="muted small">
+        {status === 'on'
+          ? 'On for this device: you hear about it when a friend builds a villa stage.'
+          : status === 'off'
+            ? 'Get a notification on this device when a friend builds a villa stage.'
+            : status === 'denied'
+              ? 'Notifications are blocked for this site. Allow them in your browser or phone settings, then come back.'
+              : 'On iPhone: tap Share, then "Add to Home Screen", and open the game from there to turn notifications on.'}
+      </div>
+      {error && <div class="small err">⚠️ {error}</div>}
+    </div>
+  );
+}
+
 function MyBuffs() {
   const s = useGame();
   const live = s.buffs.filter((b) => b.expiresAt > Date.now());
   return (
     <div class="card">
-      <div class="card-title">Your boosts {live.length > 0 && <span class="chip hot">×{buffMult(s).toFixed(2)} income</span>}</div>
-      <div class="muted small">Boosts add up, to at most ×{BOOST_CAP}.</div>
+      <div class="card-title">Your boosts {live.length > 0 && <span class="chip hot">×{buffMult(s).toFixed(2)} Villa Coins</span>}</div>
+      <div class="muted small">Friend boosts multiply the Villa Coins every game makes. They add up, to at most ×{BOOST_CAP}.</div>
       {live.length === 0 ? (
         <div class="muted small">None right now. High-five an online friend, or wait for someone to hit a milestone.</div>
       ) : (

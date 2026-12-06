@@ -1,7 +1,7 @@
 import type { MinigameId } from '../content/roster';
 import { allGlobals } from '../content/globals';
 import { HUB_STAGES } from '../content/hubStages';
-import { BOOST_CAP, MAX_IMPORT_SOURCES, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
+import { BOOST_CAP, SIGNED_IN_PACE, MAX_IMPORT_SOURCES, OFFLINE, SIGNED_IN_VILLA_MULT } from '../content/balance';
 import { getModules } from '../minigames/registry';
 import type { GameState } from './state';
 import { globalLevel } from './globals';
@@ -31,7 +31,7 @@ export function importMult(s: GameState, game: MinigameId): number {
   return boosts.slice(0, MAX_IMPORT_SOURCES).reduce((a, b) => a * b, 1);
 }
 
-/** Friend high fives and group buffs: their bonuses add up (+100% and +25% make ×2.25), capped. */
+/** Friend high fives and group buffs, on Villa Coins only: their bonuses add up (+50% and +25% make ×1.75), capped. */
 export function buffMult(s: GameState): number {
   let add = 0;
   for (const b of s.buffs) if (b.expiresAt > s.lastSeen) add += b.mult - 1;
@@ -48,9 +48,12 @@ export function dealMult(s: GameState, game: MinigameId): number {
   return m;
 }
 
+/** Signed-in players earn ×SIGNED_IN_PACE in every game. */
+export const signedInPace = (s: GameState): number => (s.cloud.signedIn ? SIGNED_IN_PACE : 1);
+
 /** Everything that multiplies a mini game's income from outside it. */
 export function incomeMult(s: GameState, game: MinigameId): number {
-  return hubMult(s) * globalIncomeMult(s) * importMult(s, game) * buffMult(s) * dealMult(s, game);
+  return signedInPace(s) * hubMult(s) * globalIncomeMult(s) * importMult(s, game) * dealMult(s, game);
 }
 
 /** Set by the sync layer; not saved, so it only applies while signed in on this device. */
@@ -60,8 +63,9 @@ export const setSignedIn = (v: boolean): void => {
 };
 export const signInVillaMult = (): number => (signedIn ? SIGNED_IN_VILLA_MULT : 1);
 
+/** Villa Coins earned per unit of income: the sign-in bonus, friend boosts and the villaRate globals. */
 export function villaRateMult(s: GameState): number {
-  let m = signInVillaMult();
+  let m = signInVillaMult() * buffMult(s);
   for (const g of allGlobals()) {
     if (g.effect.kind === 'villaRate') m *= g.effect.mult ** globalLevel(s, g.id);
   }

@@ -79,10 +79,17 @@ export function milestoneMult(owned: number): number {
 export const nextMilestone = (owned: number): number | null => MILESTONES.find((m) => m > owned) ?? null;
 
 /**
- * Social boosts add up instead of multiplying: a high five is +100%, a friend's villa stage +25%.
- * The total is capped so a busy group can't stack them forever.
+ * Signed-in players earn ×3 in every game, offline time included: just for being with the group.
+ * It's the pace the launch-week group had with friend boosts at their old ×3 cap, and the game is
+ * balanced for it.
  */
-export const BOOST_CAP = 3;
+export const SIGNED_IN_PACE = 3;
+
+/**
+ * Social boosts multiply Villa Coins only. They add up instead of multiplying: a high five is
+ * +100%, a friend's villa stage +25%. The total is capped so a busy group can't stack them forever.
+ */
+export const BOOST_CAP = 2;
 
 /** How a boost reads in the UI: ×1.25 → "+25%". */
 export const boostText = (mult: number): string => `+${Math.round((mult - 1) * 100)}%`;

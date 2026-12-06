@@ -9,6 +9,7 @@ import type { Buff, GameEvent, GameState } from '../engine/state';
 import { getState, refresh, replaceState, toast } from '../ui/store';
 import { setSignedIn } from '../engine/multipliers';
 import { boostText } from '../content/balance';
+import { notifyStage } from './push';
 import { stageSummary } from '../engine/progress';
 import { getAuth, getSupabase, initAuth, onAuthChange } from './auth';
 import { ONLINE_CONFIGURED, SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
@@ -63,6 +64,7 @@ export function startSync(): void {
   }, 1000);
   onAuthChange((a) => {
     setSignedIn(a.status === 'signedIn');
+    if (a.status === 'signedIn' || a.status === 'signedOut') getState().cloud.signedIn = a.status === 'signedIn';
     if (a.status === 'signedIn') void onSignedIn();
     else stopLoop();
     refresh();
@@ -319,7 +321,7 @@ async function pingSession(s: GameState): Promise<void> {
 
 function announceNew(old: Buff[], next: Buff[]) {
   const seen = new Set(old.map((b) => b.id));
-  for (const b of next) if (!seen.has(b.id)) toast(`${b.label}: income ${boostText(b.mult)}`, 5000);
+  for (const b of next) if (!seen.has(b.id)) toast(`${b.label}: Villa Coins ${boostText(b.mult)}`, 5000);
 }
 
 export async function sendBoost(friend: Friend): Promise<void> {
@@ -335,8 +337,11 @@ export async function sendBoost(friend: Friend): Promise<void> {
 /** Tell the group about an achievement; the server decides whether it fires a buff. */
 export function fireAchievement(id: string): void {
   if (!signedIn()) return;
-  rpc('fire_group_buff', { p_achievement: id })
-    .then(() => poll())
+  rpc<boolean>('fire_group_buff', { p_achievement: id })
+    .then((fired) => {
+      if (fired) notifyStage(id);
+      return poll();
+    })
     .catch(() => undefined);
 }
 
@@ -356,7 +361,7 @@ const notDeployedYet = (e: unknown) => e instanceof RpcError && /could not find 
  * Call a Postgres function through Supabase's REST endpoint. Plain fetch (not supabase-js)
  * so the last save on pagehide can use `keepalive` and still arrive after the tab closes.
  */
-async function rpc<T = unknown>(fn: string, args: Record<string, unknown> = {}, keepalive = false): Promise<T> {
+export async function rpc<T = unknown>(fn: string, args: Record<string, unknown> = {}, keepalive = false): Promise<T> {
   const token = getAuth().token;
   if (!token || !getSupabase()) throw new RpcError('Not signed in');
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
