@@ -72,6 +72,8 @@ export const SPAM_ARENA: Record<ArenaId, string[]> = {
 /** How often a message is one of the arena's own, and how often he just sends the last one again (up to three in a row). */
 export const SPAM_OWN = 0.5;
 export const SPAM_AGAIN = 0.3;
+/** What he can type in an arena: its own lines, and at World Level every line from every arena on the way there too. */
+export const arenaLines = (arena: ArenaId): string[] => (arena === 'world' ? ([] as string[]).concat(...Object.values(SPAM_ARENA)) : SPAM_ARENA[arena]);
 
 export const SESSION_COMMON: string[] = [
   'Idan is typing…',

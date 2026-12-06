@@ -8,7 +8,7 @@ import { advance } from '../src/engine/tick';
 import { HUB_STAGES } from '../src/content/hubStages';
 import { standardExport } from '../src/content/balance';
 import { ARENAS, BULK, CHANNEL, CHAOS_GLOBALS, CHAOS_UNIT, CHAOS_UPGRADES, FILL_PRESSES, FIRE_LEFT, FIRE_MULT, FIRE_PAD, FIRE_PER_PRESS, FRIDGE_STEP, HUNT_PLACES, ITEMS, JUICE_DRAIN, PRESS_PER_SEC, SERVING, TIV, WORD } from '../src/minigames/chaos/config';
-import { ARENA_TEXT, FIND, IDAN_LINES, ITEM_NAMES, SESSION_LINES, SPAM_ARENA, SPAM_LINES, STORES, itemName } from '../src/minigames/chaos/lines';
+import { ARENA_TEXT, FIND, IDAN_LINES, ITEM_NAMES, SESSION_LINES, SPAM_ARENA, SPAM_LINES, STORES, arenaLines, itemName } from '../src/minigames/chaos/lines';
 import { hasArt } from '../src/minigames/chaos/art/ItemArt';
 import { PLACES, routeFor } from '../src/minigames/chaos/places';
 import {
@@ -591,6 +591,11 @@ describe("idan's chaos factory", () => {
       hightech: ['Everything good is me. Everything bad is claude', 'I stopped thinking. I started ClaudeMaxing', 'Codexmaxing is not cheating, Claude is ok with it', 'Work from home? Yeah I am available'],
       world: ['tuctuc instead of train.', 'Water? Yeah right put protein and stfu', 'annex that thanks', 'YOAMASHITTTTT'],
     });
+    // An arena types its own lines; World Level types every arena's.
+    expect(arenaLines('cyber')).toEqual(SPAM_ARENA.cyber);
+    const all = arenaLines('world');
+    expect(all).toHaveLength(6 + 6 + 2 + 4 + 4);
+    for (const lines of Object.values(SPAM_ARENA)) for (const t of lines) expect(all, t).toContain(t);
   });
 
   it('every item has a name, a drawing, a store and a find chain with exactly one good answer at each step', () => {

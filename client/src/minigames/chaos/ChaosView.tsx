@@ -12,7 +12,7 @@ import { setSound, soundOn, wakeAudio } from '../../ui/juice';
 import { globalsReady, upgradesReady } from '../../ui/shopDots';
 import { act, gameTab, getState, useGame } from '../../ui/store';
 import { ARENAS, BULK, CHANNEL, CHANNEL_MULT, CHAOS_UPGRADES, FIRE_PAD, ITEMS, PCT_STEP, TIER_NAMES, TIV, WORD, WORD_MULT, type ItemDef } from './config';
-import { ARENA_TEXT, BULK_TEXT, CHANNEL_TEXT, GLOBAL_BLURB, IDAN_LINES, LINE_EVERY, SESSION_ARENA, SESSION_COMMON, SPAM_AGAIN, SPAM_ARENA, SPAM_LINES, SPAM_OWN, STORES, TIV_TEXT, UPG_TEXT, WORDS, itemName } from './lines';
+import { ARENA_TEXT, arenaLines, BULK_TEXT, CHANNEL_TEXT, GLOBAL_BLURB, IDAN_LINES, LINE_EVERY, SESSION_ARENA, SESSION_COMMON, SPAM_AGAIN, SPAM_LINES, SPAM_OWN, STORES, TIV_TEXT, UPG_TEXT, WORDS, itemName } from './lines';
 import {
   autoOrder,
   autoRate,
@@ -484,8 +484,8 @@ function Phone({ s, onPress, onFocus }: { s: S; onPress: (presses: number) => vo
   const [typing, setTyping] = useState<Msg>({ k: 0, text: '' });
   const typed = useRef('');
   const again = useRef(0);
-  // What he types next: half the time one of this arena's own lines, and now and then the very
-  // same thing again (he does that), up to three in a row.
+  // What he types next: half the time one of this arena's own lines (at World Level, any arena's),
+  // and now and then the very same thing again (he does that), up to three in a row.
   const nextLine = (): string => {
     const cur = typed.current;
     if (cur && again.current < 2 && Math.random() < SPAM_AGAIN) {
@@ -493,7 +493,7 @@ function Phone({ s, onPress, onFocus }: { s: S; onPress: (presses: number) => vo
       return cur;
     }
     again.current = 0;
-    const own = SPAM_ARENA[ARENAS[getState().games.chaos.arena].id].filter((t) => t !== cur);
+    const own = arenaLines(ARENAS[getState().games.chaos.arena].id).filter((t) => t !== cur);
     return pick(own.length && Math.random() < SPAM_OWN ? own : SPAM_LINES.filter((t) => t !== cur));
   };
   const thumb = useRef<HTMLSpanElement>(null);

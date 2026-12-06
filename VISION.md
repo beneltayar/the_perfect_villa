@@ -613,6 +613,7 @@ A PC-building puzzle instead of a generator list.
   the chat fills with how the fight goes (a 9-minute voice note, somebody muting the group),
   never with what anyone thinks. What he types is a fixed list: how a fight sounds, plus his
   own lines for each arena, word for word, and he will send the same one two or three times.
+  At World Level he uses the lines from every arena.
 - **Arenas:** Geography Class (Rinat, the geography teacher; the group chat is Amal), Cyber Defender
   Course (the officer), South America (the Lahatz Dam group); then (tier 2) Hightech (Ido) and
   World Level (the whole world). Each is about ×1.5, with its own backdrop (an army classroom
