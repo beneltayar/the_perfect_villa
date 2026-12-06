@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { D } from '../src/engine/decimal';
+import { buyGlobal } from '../src/engine/globals';
 import { buyStage } from '../src/engine/hub';
 import { dealMult, importMult, incomeMult, offlineEff } from '../src/engine/multipliers';
 import { deserialize, serialize } from '../src/engine/save';
@@ -281,7 +282,7 @@ describe("idan's chaos factory", () => {
     expect(p.presses).toBe(2 * n - 1);
   });
 
-  it('the fire pays double for as long as you keep pressing, and is out a moment after you stop', () => {
+  it('the fire pays double for as long as you keep pressing, and is out a couple of seconds after you stop', () => {
     const s = game(2);
     rich(s);
     first(s);
@@ -298,7 +299,7 @@ describe("idan's chaos factory", () => {
     for (let k = 0; k < 20; k++) press(s);
     expect(p.fire).toBe(FIRE_PAD);
     expect(FIRE_PER_PRESS).toBeLessThan(FIRE_PAD);
-    expect(FIRE_PAD).toBeLessThan(1);
+    expect(FIRE_PAD).toBeLessThan(3);
     // Three presses a second keep it going for a minute (the shelf restocked as it empties).
     const got = fed(s, () => {
       for (let k = 0; k < 60 * PRESS_PER_SEC; k++) {
@@ -311,7 +312,7 @@ describe("idan's chaos factory", () => {
     expect(got).toBeGreaterThan(60 * FIRE_MULT * 0.95);
     expect(p.fires).toBe(1);
     // One press a second doesn't.
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < 8; k++) {
       press(s);
       advance(s, 1);
     }
@@ -409,13 +410,25 @@ describe("idan's chaos factory", () => {
     expect(itemName('goldhummus', 3)).toBe('Very Protein Creatine Hummus Pro 100g Protein');
   });
 
-  it('Protein per Serving opens when the fridge is full, costs a little more each level, and passes 100%', () => {
+  it('Protein per Serving opens once everything else is bought, costs a little more each level, and passes 100%', () => {
     const s = game(2);
     rich(s);
     first(s);
     expect(servingOpen(s)).toBe(false);
     expect(buyServing(s, 1)).toBe(false);
     while (nextItem(s)) stockNext(s);
+    // A full fridge isn't enough: every ladder and upgrade, and the factory's Global upgrades, come first.
+    expect(servingOpen(s)).toBe(false);
+    while (buyBulk(s));
+    while (buyTiv(s));
+    while (buyArena(s));
+    while (buyChannel(s));
+    while (buyWord(s));
+    for (const u of CHAOS_UPGRADES) while (buyUpgrade(s, u.id));
+    expect(servingOpen(s)).toBe(false);
+    for (const g of CHAOS_GLOBALS.slice(1)) while (buyGlobal(s, g.id));
+    expect(servingOpen(s)).toBe(false);
+    while (buyGlobal(s, CHAOS_GLOBALS[0].id));
     expect(servingOpen(s)).toBe(true);
     expect(servingCost(s, 1).eq(units(SERVING.base))).toBe(true);
     const before = biteBase(s);

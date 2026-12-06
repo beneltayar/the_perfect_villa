@@ -284,16 +284,22 @@ export const GLOBAL_BLURB = 'Employee of the Month at Palo Bajo. He converts pro
 
 // ---------- tutorial and How To Play ----------
 
+/** The whole game in three lines: the tutorial opens with it, and so does the "?" tour. */
+export const RULES = 'KEEP THE FRIDGE FULL. PROTEIN BECOMES CHAOS. SPAM THE CHAT TO DOUBLE CHAOS.';
+
 export const TUT = {
-  find: (stage: number): string => `Villa stage ${stage} opened Idan's Chaos Factory! The fridge is empty. Tap the first shelf to go and find some hummus.`,
-  stock: 'Nobody knows where anything is. Spot the hummus on the shelf and tap it. He takes all of it, so on to the next shop.',
-  spam: 'Idan eats by himself, and every bite earns 👾 Chaos. Now the group chat: hammer Send until the button catches fire.',
-  reorder: 'On fire, every bite pays double, for as long as you keep pressing. And when something in the fridge runs out, tap it to reorder.',
+  find: (stage: number): string => `Villa stage ${stage} opened Idan's Chaos Factory! ${RULES} The fridge is empty: tap the glowing shelf to go and find some hummus.`,
+  stock: 'KEEP THE FRIDGE FULL: nobody knows where anything is. Spot the hummus on the shelf and tap it. He takes all of it, so on to the next shop.',
+  spam: 'PROTEIN BECOMES CHAOS: Idan eats by himself, and every bite earns 👾. Now SPAM THE CHAT: hammer the phone until Send catches fire.',
+  reorder: 'On fire, every bite pays DOUBLE while you keep spamming. KEEP THE FRIDGE FULL: when something runs out it flashes RESTOCK. Tap it.',
 };
 
 export const HOW = {
-  fridge: 'Idan eats everything in the fridge by himself, each item at its own pace, and an item pays Chaos while there is some left. When one runs out, tap it to reorder.',
-  next: 'A new item pays four times the last one. Pay for it, then find it: spot it on the shelves, shop after shop.',
-  phone: 'Hammer Send: every press fills the button, and a full one catches fire. On fire every bite pays more, but only while you keep pressing. Stop and it goes out.',
+  rules: RULES,
+  fridge: 'KEEP THE FRIDGE FULL. Idan eats everything in it by himself, each item at its own pace. When one runs out it flashes RESTOCK: tap it.',
+  chaos: 'PROTEIN BECOMES CHAOS. Every item pays 👾 Chaos for as long as there is some of it left, and a new item pays four times the last one.',
+  next: 'New stuff glows when you can afford it. Pay for it, then find it: spot it on the shelves, shop after shop.',
+  serving: 'Everything is bought, so the protein goes up instead: Protein per Serving has no top. Every level, every bite pays more, and it doubles at the milestones.',
+  phone: 'SPAM THE CHAT TO DOUBLE CHAOS. Every press fills Send, and a full one catches fire: every bite pays double while you keep pressing. Stop, and it goes out a couple of seconds later.',
   tabs: 'Upgrades has Bulking Season (he eats faster), Tiv Taam (shelves reorder by themselves), the arenas and the rest. Global helps the whole villa. A red dot on a tab means you can afford something there.',
 };

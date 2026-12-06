@@ -4,7 +4,7 @@ import { incomeMult } from '../../engine/multipliers';
 import { newGame, type GameState } from '../../engine/state';
 import { HUB_STAGES } from '../../content/hubStages';
 import { tutorialSteps } from '../../content/tutorial';
-import { CHAOS_UNIT, ITEMS } from './config';
+import { ARENAS, BULK, CHANNEL, CHAOS_GLOBALS, CHAOS_UNIT, CHAOS_UPGRADES, ITEMS, TIV, WORD } from './config';
 
 /**
  * A demo save skips the day and a half of other games, so their boosts to this one are missing and a bite
@@ -24,13 +24,14 @@ function standInBoosts(s: GameState, target: number): void {
 }
 
 /**
- * Dev-only demo saves (#play-chaos, -fresh, -rich, -t2), so Idan's fridge can be tried without
+ * Dev-only demo saves (#play-chaos, -fresh, -rich, -t2, -all: everything bought and Protein per Serving open), so Idan's fridge can be tried without
  * playing a day and a half to reach it. main.tsx blocks every save write in this mode, so a real save is never touched.
  */
 export function demoState(hash: string): GameState {
   const s = newGame(Date.now());
   s.tutorial.step = 999;
-  const t2 = hash.includes('t2') || hash.includes('rich');
+  const all = hash.includes('all');
+  const t2 = hash.includes('t2') || hash.includes('rich') || all;
   // Built up to Hang the Hamsa Gate (tier 1), or Install the Protein Fridge too (tier 2).
   s.hubLevel = HUB_STAGES.findIndex((h) => h.id === 'hamsa') + 1 + (t2 ? 1 : 0);
   syncUnlocks(s);
@@ -59,5 +60,19 @@ export function demoState(hash: string): GameState {
   p.juice = 0.7;
   s.currencies.chaos = D(CHAOS_UNIT).mul(t2 ? 1e17 : 1e6);
   s.lifetime.chaos = D(CHAOS_UNIT).mul(t2 ? 1e18 : 1e7);
+  if (all) {
+    for (const d of ITEMS) {
+      p.owned[d.id] = 1;
+      p.food[d.id] ??= d.dur;
+    }
+    p.bulk = BULK.length - 1;
+    p.tiv = TIV.length - 1;
+    p.arena = ARENAS.length - 1;
+    p.channel = CHANNEL.length;
+    p.word = WORD.length;
+    for (const u of CHAOS_UPGRADES) p.upg[u.id] = u.max;
+    for (const g of CHAOS_GLOBALS) s.globals[g.id] = g.maxLevel ?? 0;
+    s.currencies.chaos = D(CHAOS_UNIT).mul(1e19);
+  }
   return s;
 }

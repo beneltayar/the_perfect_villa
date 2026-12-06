@@ -220,7 +220,7 @@ function FridgeTab() {
   }, [guided, !!p.draft]);
 
   return (
-    <div ref={stage} class={'chs-stage' + (guided ? ' guided' : '') + (fire ? ' fire' : '') + (p.draft ? ' hunting' : '')}>
+    <div ref={stage} class={'chs-stage' + (guided ? ' guided' : '') + (fire ? ' fire' : '') + (p.draft ? ' hunting' : '') + (servingOpen(s) ? ' serving' : '')}>
       <div ref={hero} class="chs-hero-wrap">
         <Hero s={s} line={line} />
       </div>
@@ -229,6 +229,7 @@ function FridgeTab() {
         <Fridge s={s} onFocus={() => setFocus('fridge')} />
         <Phone s={s} onPress={onPress} onFocus={() => setFocus('phone')} />
       </div>
+      {servingOpen(s) && <Serving s={s} />}
       {p.draft && itemDef(p.draft) && <Find key={p.draft} id={p.draft} s={s} />}
     </div>
   );
@@ -328,7 +329,6 @@ const shownName = (s: S, d: ItemDef): string => (d.gold && !s.games.chaos.owned[
  */
 function Fridge({ s, onFocus }: { s: S; onFocus: () => void }) {
   const p = s.games.chaos;
-  const tier = tierOf(s);
   const next = p.draft ? null : nextItem(s);
   const poor = !!next && s.currencies.chaos.lt(next.cost);
   const [sel, setSel] = useState<string | null>(null);
@@ -346,12 +346,13 @@ function Fridge({ s, onFocus }: { s: S; onFocus: () => void }) {
       </>
     );
   else if (p.draft) note = `Looking for ${itemName(p.draft, p.word)}…`;
-  else if (!next) note = 'Full! Protein per Serving is open in Upgrades.';
+  else if (!next) note = servingOpen(s) ? 'Full! Pump up the Protein per Serving.' : 'Full! Buy out Upgrades and Global for what comes next.';
   else if (!next.open) note = `🔒 ${shownName(s, next.def)}: next villa stage.`;
   else
     note = (
       <>
         Next: <b>{shownName(s, next.def)}</b> {STORES[next.def.store].icon}
+        {poor && <> · {fmt(next.cost)} 👾</>}
       </>
     );
   return (
@@ -365,9 +366,10 @@ function Fridge({ s, onFocus }: { s: S; onFocus: () => void }) {
         {ITEMS.map((d) =>
           p.owned[d.id] ? (
             <Shelf key={d.id} s={s} d={d} sel={sel === d.id} onSel={() => setSel(d.id)} />
-          ) : (
-            <Gap key={d.id} s={s} d={d} next={next?.def.id === d.id ? next : null} poor={poor} locked={d.tier > tier} />
-          ),
+          ) : // No food you can't press: an empty place shows only the item being looked for, and the next one once it can be bought.
+          p.draft === d.id || (next?.def.id === d.id && next.open && !poor) ? (
+            <Gap key={d.id} s={s} d={d} next={next?.def.id === d.id ? next : null} />
+          ) : null,
         )}
       </div>
     </div>
@@ -419,7 +421,7 @@ function Shelf({ s, d, sel, onSel }: { s: S; d: ItemDef; sel: boolean; onSel: ()
             🛒 {Math.max(1, Math.ceil(wait || deliverySec(s)))}s
           </span>
         ) : (
-          <span class="chs-tag order">ORDER</span>
+          <span class="chs-tag order">RESTOCK</span>
         )
       ) : (
         <span class={'chs-timer' + (f < 0.25 ? ' low' : '')}>
@@ -430,14 +432,13 @@ function Shelf({ s, d, sel, onSel }: { s: S; d: ItemDef; sel: boolean; onSel: ()
   );
 }
 
-/** A place in the fridge with nothing on it yet: the shape of what goes there, and its price if it's next. */
-function Gap({ s, d, next, poor, locked }: { s: S; d: ItemDef; next: ReturnType<typeof nextItem>; poor: boolean; locked: boolean }) {
+/** A place in the fridge with nothing on it yet: the item being looked for, or the next one, glowing, with its price. */
+function Gap({ s, d, next }: { s: S; d: ItemDef; next: ReturnType<typeof nextItem> }) {
   const p = s.games.chaos;
-  const can = !!next && next.open && !poor;
+  const can = !!next;
   let tag = '';
   if (p.draft === d.id) tag = '🔎';
-  else if (locked) tag = '🔒';
-  else if (next) tag = next.cost.gt(0) ? fmt(next.cost) : 'FREE';
+  else if (next) tag = next.cost.gt(0) ? `NEW! ${fmt(next.cost)}` : 'NEW! FREE';
   // The golden one isn't shown before it's his: not even its shape.
   const secret = !!d.gold && p.draft !== d.id;
   return (
@@ -452,10 +453,48 @@ function Gap({ s, d, next, poor, locked }: { s: S; d: ItemDef; next: ReturnType<
       }}
     >
       <span class="chs-lean">
-        <span class="chs-food">{secret ? <b class="chs-secret">?</b> : <ItemArt id={d.id} shadow />}</span>
+        <span class="chs-food">{secret ? <b class="chs-secret">?</b> : <ItemArt id={d.id} shadow={!can} />}</span>
       </span>
       {tag && <span class={'chs-tag' + (next ? ' price' : '')}>{tag}</span>}
     </button>
+  );
+}
+
+const AMTS: (1 | 10 | 'max')[] = [1, 10, 'max'];
+
+/**
+ * Protein per Serving, the endless one, under the fridge once everything else is bought: the
+ * average protein in everything Idan eats (past 100% is fine), and every bite pays more for it.
+ */
+function Serving({ s }: { s: S }) {
+  const p = s.games.chaos;
+  const n = servingCount(s);
+  const cost = servingCost(s, n);
+  const poor = s.currencies.chaos.lt(cost);
+  const milestone = nextMilestone(p.serving);
+  return (
+    <div class={'chs-serving' + (poor ? '' : ' can')}>
+      <div class="chs-serving-info">
+        <b>📊 Protein per Serving {servingPct(p.serving)}%</b>
+        <span>
+          Every bite ×{fmt(servingMult(p.serving))}
+          {milestone ? ` · ×2 at Lv ${milestone}` : ''}
+        </span>
+      </div>
+      <button
+        class="chs-serving-amt"
+        title="How many levels a tap buys"
+        onClick={() =>
+          act((st) => {
+            const c = st.games.chaos;
+            c.buyAmt = AMTS[(AMTS.indexOf(c.buyAmt) + 1) % AMTS.length];
+          })
+        }
+      >
+        {p.buyAmt === 'max' ? 'Max' : `×${p.buyAmt}`}
+      </button>
+      <BuyButton s={s} cur="chaos" cost={cost} disabled={poor} onClick={() => act((st) => buyServing(st)) && buySound()} label={`+${PCT_STEP * n}%`} />
+    </div>
   );
 }
 
@@ -607,9 +646,6 @@ function UpgradesTab() {
   const word = nextWord(s);
   const here = ARENA_TEXT[ARENAS[p.arena].id];
   const locked = (what: string) => <div class="muted small">🔒 {what} arrives with the next villa stage.</div>;
-  const amts: (1 | 10 | 'max')[] = [1, 10, 'max'];
-  const n = servingCount(s);
-  const milestone = nextMilestone(p.serving);
   return (
     <>
       <ShopCard
@@ -695,39 +731,6 @@ function UpgradesTab() {
           )}
         </ShopCard>
       )}
-      <ShopCard
-        icon="📊"
-        title={`Protein per Serving: ${servingPct(p.serving)}%`}
-        chip={p.serving ? `Lv ${p.serving}` : undefined}
-        desc={
-          servingOpen(s)
-            ? `The average protein in everything Idan eats. Past 100% is fine. Every bite ×${fmt(servingMult(p.serving))}: +10% a level${milestone ? `, and double at level ${milestone}` : ''}.`
-            : `The average protein in everything Idan eats, with no upper limit. Opens when the fridge is full (${ownedIds(s).length}/${ITEMS.length}).`
-        }
-      >
-        {servingOpen(s) ? (
-          <>
-            <div class="seg chs-amt">
-              {amts.map((a) => (
-                <button
-                  key={String(a)}
-                  class={'seg-btn' + (p.buyAmt === a ? ' active' : '')}
-                  onClick={() =>
-                    act((st) => {
-                      st.games.chaos.buyAmt = a;
-                    })
-                  }
-                >
-                  {a === 'max' ? 'Max' : `×${a}`}
-                </button>
-              ))}
-            </div>
-            <BuyButton s={s} wide cur="chaos" cost={servingCost(s, n)} disabled={s.currencies.chaos.lt(servingCost(s, n))} onClick={() => bought(act((st) => buyServing(st)))} label={`+${n} level${n > 1 ? 's' : ''} (+${PCT_STEP * n}% protein)`} />
-          </>
-        ) : (
-          <div class="muted small">🔒 Fill the fridge first.</div>
-        )}
-      </ShopCard>
       {tier < 2 && <div class="card muted small">🔒 Hightech, World Level, more Channel 14, Forward to All Groups and More Protein in the Name arrive with the next villa stage.</div>}
     </>
   );

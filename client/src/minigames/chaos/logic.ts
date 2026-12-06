@@ -10,6 +10,7 @@ import {
   CHANNEL,
   CHANNEL_MULT,
   CHAOS_UNIT,
+  CHAOS_GLOBALS,
   CHAOS_UPGRADES,
   FILL_PRESSES,
   FIRE_LEFT,
@@ -166,7 +167,7 @@ export interface PressResult {
 
 /**
  * A press on Send. Cold, it adds juice, and a full button catches fire. On fire, it adds a little
- * time to the fire (never more than FIRE_PAD in all): stop pressing and it's out in a moment.
+ * time to the fire (never more than FIRE_PAD in all): stop pressing and it's out a couple of seconds later.
  * Nothing before the first item is in the fridge: nobody argues on an empty stomach.
  */
 export function press(s: GameState): PressResult | null {
@@ -241,8 +242,22 @@ export const upgReady = (s: GameState): boolean =>
 
 // ---------- protein per serving ----------
 
-/** The endless one opens when the fridge is full. */
-export const servingOpen = (s: GameState): boolean => allStocked(s);
+/**
+ * Everything there is to unlock, bought: the fridge full, every ladder and upgrade on the Upgrades
+ * tab at the top, and the factory's Global upgrades maxed. (All of it costs less than the first Serving.)
+ */
+export const allUnlocked = (s: GameState): boolean =>
+  allStocked(s) &&
+  !nextBulk(s) &&
+  !nextTiv(s) &&
+  !nextArena(s) &&
+  !nextChannel(s) &&
+  !nextWord(s) &&
+  CHAOS_UPGRADES.every((u) => ch(s).upg[u.id] >= u.max) &&
+  CHAOS_GLOBALS.every((g) => (s.globals[g.id] ?? 0) >= (g.maxLevel ?? Infinity));
+
+/** The endless one: on the Fridge screen, once there is nothing else left to unlock. */
+export const servingOpen = (s: GameState): boolean => allUnlocked(s);
 
 export function servingCost(s: GameState, n: number): Decimal {
   return Decimal.sumGeometricSeries(n, units(SERVING.base), SERVING.growth, ch(s).serving);

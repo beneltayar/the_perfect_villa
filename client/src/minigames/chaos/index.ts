@@ -56,7 +56,7 @@ export const chaosGame: GameDef = {
       done: (s) => s.games.chaos.orders > 0,
     },
   ],
-  // Upgrades tab: Bulking Season, the arenas, Channel 14, Tiv Taam, the words and the rest. (Protein per Serving is endless: no dot.)
+  // Upgrades tab: Bulking Season, the arenas, Channel 14, Tiv Taam, the words and the rest. (Protein per Serving lives on the Fridge screen.)
   upgradesReady: (s) =>
     climbable(s, nextBulk(s)) || climbable(s, nextArena(s)) || climbable(s, nextChannel(s)) || climbable(s, nextTiv(s)) || climbable(s, nextWord(s)) || upgReady(s),
 };

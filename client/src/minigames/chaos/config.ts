@@ -22,10 +22,10 @@ export const REORDER_PER_SEC = 1;
  * The Send button. Every press adds 1/FILL_PRESSES of juice (fewer presses with Voice Notes), and
  * the juice drains while nobody presses. Full, it catches fire: every bite pays × FIRE_MULT. The
  * fire has FIRE_PAD seconds in it at most and every press adds FIRE_PER_PRESS, so it only lasts
- * while you keep pressing. When it goes out, FIRE_LEFT of the juice is still in the button.
+ * while you keep pressing (and a couple of seconds after). When it goes out, FIRE_LEFT of the juice is still in the button.
  */
 export const FIRE_MULT = 2;
-export const FIRE_PAD = 0.75;
+export const FIRE_PAD = 2.25;
 export const FIRE_PER_PRESS = 0.6;
 export const FIRE_LEFT = 0.5;
 export const FILL_PRESSES = [24, 20, 17, 14, 12, 10];
@@ -133,7 +133,7 @@ export const CHAOS_UPGRADES: ChaosUpgDef[] = [
 export const chaosUpgDef = (id: ChaosUpgId): ChaosUpgDef => CHAOS_UPGRADES.find((u) => u.id === id)!;
 
 /**
- * Protein per Serving: the endless one, open once every item is in the fridge. Level L+1 costs
+ * Protein per Serving: the endless one, on the Fridge screen once everything else (Upgrades and Global too) is bought. Level L+1 costs
  * base × growth^L units; every bite ×(1 + per × level), doubling at the shared milestones. It's
  * shown as a percentage: PCT_START at level 0, PCT_STEP more per level, so it reads 100% at level 25.
  */
