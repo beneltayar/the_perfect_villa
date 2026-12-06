@@ -6333,3 +6333,2008 @@ main {
     animation: none;
   }
 }
+
+/* ---------- Idan's Chaos Factory ---------- */
+/* The stage is the game: Idan in his arena, the open fridge, and the phone. The hunt (Find.tsx) covers all of it. */
+.chaos .chs-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 350px;
+  margin: 2px 0 6px;
+  scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 6px);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+@media (max-height: 600px) {
+  .chaos .chs-stage {
+    height: 300px;
+  }
+}
+/* An ordinary phone has room for a longer fridge (not while the tutorial's card needs the space). */
+@media (min-height: 650px) {
+  .chaos .chs-stage:not(.guided) {
+    height: 388px;
+  }
+  .chaos .chs-stage:not(.guided) .chs-food {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* A tall screen has room for a bigger fridge and phone. */
+@media (min-height: 780px) {
+  .chaos .chs-stage,
+  .chaos .chs-stage:not(.guided) {
+    height: 440px;
+  }
+  .chaos .chs-stage .chs-hero {
+    height: 120px;
+  }
+  .chaos .chs-stage .chs-idan {
+    width: 146px;
+  }
+  .chaos .chs-stage .chs-hero-info {
+    left: 150px;
+  }
+  .chaos .chs-stage .chs-food,
+  .chaos .chs-stage:not(.guided) .chs-food {
+    width: 46px;
+    height: 46px;
+  }
+  .chaos .chs-stage .chs-sendbtn {
+    width: 52px;
+    height: 52px;
+  }
+  .chaos .chs-stage .chs-msg {
+    font-size: 10px;
+  }
+}
+/* Room for the tutorial card under the stage. */
+.chaos .chs-stage.guided {
+  margin-bottom: 70px;
+  scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 150px);
+}
+/* The "?" tour's card sits over the bottom of the stage: leave the page room to scroll it clear. */
+body:has(.howto) .chaos .chs-stage {
+  margin-bottom: 150px;
+}
+.chaos .chs-hero-wrap {
+  flex: none;
+}
+
+/* Idan in his arena (art/Scene.tsx draws what stands in front of the wall or the sky). */
+.chaos .chs-hero {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #ffffff1a;
+  background: linear-gradient(#d9e8c6, #c3d9a8);
+}
+.chaos .chs-hero.arena-cyber {
+  background: linear-gradient(#efecdb, #e2dec9);
+}
+.chaos .chs-hero.arena-lahatz {
+  background: linear-gradient(#2d86dc, #6fbcf0 45%, #a5d9f7);
+}
+.chaos .chs-hero.arena-hightech {
+  background: linear-gradient(#f5efe4, #ebe2d2);
+}
+.chaos .chs-hero.arena-world {
+  background: linear-gradient(#cda571, #bb8f58);
+}
+/* The backdrops' few moving bits, all in steps so they repaint rarely: a cursor and two small lamps
+   that blink, glints on the lake, two clouds that drift. */
+.chaos .chs-sc-blink {
+  animation: chs-sc-blink 1.6s steps(2, jump-none) infinite;
+}
+.chaos .chs-sc-glint {
+  animation: chs-sc-glint 2.6s steps(4, jump-none) infinite alternate;
+}
+.chaos .chs-sc-drift {
+  animation: chs-sc-drift 48s steps(32, jump-none) infinite alternate;
+}
+@keyframes chs-sc-blink {
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes chs-sc-glint {
+  from {
+    opacity: 0.1;
+  }
+}
+@keyframes chs-sc-drift {
+  to {
+    transform: translateX(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chaos .chs-sc-blink,
+  .chaos .chs-sc-glint,
+  .chaos .chs-sc-drift {
+    animation: none;
+  }
+}
+/* The card keeps its height as it gets wider, so more of the picture's top is cut off. Slide the
+   art down to keep the part that tells the place apart in view (the floor goes under the panel). */
+@media (min-width: 410px) {
+  .chaos .chs-sc-art {
+    transform: translateY(10px);
+  }
+}
+@media (min-width: 460px) {
+  .chaos .chs-sc-art {
+    transform: translateY(20px);
+  }
+}
+@media (min-width: 520px) {
+  .chaos .chs-sc-art {
+    transform: translateY(30px);
+  }
+}
+.chaos .chs-stage.fire .chs-hero {
+  border-color: #f97316;
+  box-shadow: 0 0 0 1px #f97316, 0 0 16px #f9731699;
+}
+.chaos .chs-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Idan: a pen doodle that got off its page. He never quite holds still. */
+.chaos .chs-idan {
+  position: absolute;
+  left: 4px;
+  bottom: -3px;
+  width: 111px;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: chs-bob 1.6s steps(4, jump-none) infinite alternate;
+}
+.chaos .chs-hero.live .chs-idan {
+  animation: chs-rage 0.24s steps(2, jump-none) infinite;
+}
+.chaos .chs-doodle {
+  position: relative;
+  aspect-ratio: 300 / 251;
+}
+/* Every layer is a strip of three frames, stepped through together: the lines boil. */
+.chaos .chs-doodle i {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  animation: chs-boil 0.42s step-end infinite;
+}
+.chaos .chs-doodle .chs-l-chew,
+.chaos .chs-doodle .chs-l-shout {
+  opacity: 0;
+}
+.chaos .chs-doodle.chew .chs-l-chew {
+  animation:
+    chs-boil 0.42s step-end infinite,
+    chs-chew 0.56s step-end infinite;
+}
+.chaos .chs-doodle.shout .chs-l-shout {
+  opacity: 1;
+}
+.chaos .chs-bubble {
+  position: absolute;
+  left: 92px;
+  top: 5px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 12px 12px 12px 2px;
+  background: #fff;
+  color: #1a1724;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px #0006;
+  animation: chs-bubble 2.6s ease-out forwards;
+}
+.chaos .chs-burst {
+  position: absolute;
+  left: 78px;
+  top: 8px;
+  z-index: 3;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: #b91c1c;
+  border: 2px solid #fde047;
+  color: #fde047;
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  animation: chs-burst 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.chaos .chs-chip {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  max-width: calc(100% - 122px);
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: #0b0f14c7;
+  font-size: 0.7rem;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chaos .chs-hero-info {
+  position: absolute;
+  left: 118px;
+  right: 6px;
+  bottom: 5px;
+  padding: 4px 8px 4px;
+  border-radius: 10px;
+  background: #0b0f14d1;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  line-height: 1.2;
+}
+.chaos .chs-target-row {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+/* "Blood pressure", and whose. */
+.chaos .chs-target {
+  display: block;
+  font-size: 0.66rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chaos .chs-target b {
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.chaos .chs-target i {
+  font-style: normal;
+  opacity: 0.72;
+}
+@media (max-height: 600px) {
+  .chaos .chs-hero {
+    height: 88px;
+  }
+  .chaos .chs-idan {
+    width: 108px;
+  }
+  .chaos .chs-hero-info {
+    left: 116px;
+  }
+}
+.chaos .chs-bp {
+  flex: none;
+  min-width: 3.4em;
+  margin-left: 6px;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+/* The pressure gauge: a glass tube that fills with blood (the Send button's juice, lying down). On fire it boils, and a fuse along the bottom shows how long the fire has left. */
+.chaos .chs-gauge {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 13px;
+  overflow: hidden;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff1c;
+}
+.chaos .chs-blood {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--j) * (100% - 7px));
+  background: #dc2626;
+  color: #dc2626;
+  opacity: min(1, calc(var(--j) * 60));
+  transition: width 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.chaos .chs-gauge.hot .chs-blood {
+  background: #f97316;
+  color: #f97316;
+}
+.chaos .chs-surge {
+  position: absolute;
+  left: calc(100% - 1px);
+  top: 0;
+  width: 7px;
+  height: 200%;
+  animation: chs-surge 0.9s linear infinite;
+}
+.chaos .chs-gauge .chs-bub {
+  left: 12%;
+  top: 55%;
+  bottom: auto;
+  width: 3px;
+  height: 3px;
+  animation: chs-bub-x 1.6s ease-in infinite;
+}
+.chaos .chs-gauge .chs-bub.u2 {
+  left: 42%;
+  top: 25%;
+  animation-delay: -0.5s;
+}
+.chaos .chs-gauge .chs-bub.u3 {
+  left: 68%;
+  top: 60%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -1.1s;
+}
+.chaos .chs-gauge.hot .chs-bub {
+  animation-duration: 0.5s;
+}
+.chaos .chs-fuse {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--f) * 100%);
+  height: 3px;
+  background: #fde047;
+}
+/* The glass: a shine along the top and a shadow along the bottom, over tube and blood alike. */
+.chaos .chs-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 3px 0 #ffffff59,
+    inset 0 -3px 0 #00000038;
+}
+.chaos .chs-rate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.chaos .chs-rate b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffd0d0;
+}
+.chaos .chs-rate .mute-btn {
+  min-height: 0;
+  padding: 0 2px;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+/* What the Send button multiplies it by, right after it: a red ×1, and the fire's ×2 (and up) on a badge. */
+.chaos .chs-x {
+  flex: none;
+  color: #ff4d4d;
+  font-weight: 900;
+  font-size: 0.86rem;
+}
+.chaos .chs-x.hot {
+  padding: 0 6px;
+  border-radius: 7px;
+  background: #b91c1c;
+  color: #fde047;
+  animation: chs-burst 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+/* The floor: Idan's kitchen (art/Fridge.tsx draws the room), the fridge on the left and the phone on
+   the right. Whatever was touched last is in focus; the rest goes soft, as through a camera. */
+.chaos .chs-floor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.chaos .chs-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(#0000, #000 14%, #000 90%, #0000);
+  mask-image: linear-gradient(#0000, #000 14%, #000 90%, #0000);
+  filter: brightness(0.94);
+  transition: filter 0.25s;
+}
+.chaos .chs-floor.f-phone .chs-room {
+  filter: blur(2.6px) brightness(0.7);
+}
+
+/* The fridge (art/Fridge.tsx), with the items laid over its door and its shelves. */
+.chaos .chs-fridge {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 60%;
+  transform-origin: 30% 100%;
+  transition:
+    filter 0.22s,
+    transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.chaos .chs-floor.f-phone .chs-fridge {
+  filter: blur(2.2px) brightness(0.8) saturate(0.85);
+  transform: scale(0.96);
+}
+.chaos .chs-fridge-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chaos .chs-frost {
+  animation: chs-twinkle 2.4s ease-in-out infinite alternate;
+}
+.chaos .chs-frost.f2 {
+  animation-delay: -1.1s;
+}
+.chaos .chs-mist {
+  transform-box: fill-box;
+  animation: chs-mist 3.6s ease-in-out infinite;
+}
+.chaos .chs-mist.m2 {
+  animation-delay: -1.3s;
+}
+.chaos .chs-mist.m3 {
+  animation-delay: -2.4s;
+}
+/* The note on the freezer door: what's next, or what you tapped. */
+.chaos .chs-note {
+  position: absolute;
+  left: 35%;
+  top: 8.6%;
+  width: 51%;
+  height: 12.4%;
+  display: flex;
+  align-items: center;
+  padding: 0 3px 0 8px;
+  border: 1.5px solid #1f2937;
+  border-radius: 2px;
+  background: #fef08a;
+  color: #1f2937;
+  font-size: 9px;
+  line-height: 1.08;
+  transform: rotate(-1.6deg);
+  box-shadow: 1px 2px 0 #0003;
+}
+.chaos .chs-note span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.chaos .chs-magnet {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+}
+.chaos .chs-shelves {
+  position: absolute;
+  inset: 0;
+}
+/* A place in the fridge: the drawing stands on its shelf (ChaosView's SPOT says where), with what's left of it underneath. */
+.chaos .chs-slot {
+  --bg: #d3effa;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 1px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.chaos .chs-slot.door {
+  --bg: #dfe7ee;
+}
+.chaos .chs-slot:disabled {
+  opacity: 1;
+}
+.chaos .chs-slot:focus-visible {
+  outline: 2px solid #1f2937;
+}
+/* Nothing in a fridge stands straight. */
+.chaos .chs-lean {
+  flex: none;
+  transform: translateX(var(--dx, 0)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+  transform-origin: 50% 100%;
+}
+.chaos .chs-food {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+  transform-origin: 50% 100%;
+}
+@media (max-height: 600px) {
+  .chaos .chs-food {
+    width: 29px;
+    height: 29px;
+  }
+}
+.chaos .chs-item-art {
+  display: block;
+  width: 31px;
+  height: 31px;
+  flex: none;
+}
+.chaos .chs-food .chs-item-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* A place that's still empty shows only the item's shape. */
+.chaos .chs-item-art.shadow {
+  filter: brightness(0) invert(0.42);
+  opacity: 0.75;
+}
+.chaos .chs-slot.gap .chs-item-art.shadow {
+  filter: brightness(0) invert(0.5);
+  opacity: 0.28;
+}
+.chaos .chs-slot.chs-next .chs-item-art.shadow {
+  filter: brightness(0) invert(0.25);
+  opacity: 0.8;
+}
+.chaos .chs-slot.out .chs-item-art.shadow {
+  filter: brightness(0) invert(0.4);
+  opacity: 0.3;
+}
+/* The golden hummus burns (art/ItemArt.tsx), and nobody sees it before it's his: its place holds a question mark. */
+.chaos .chs-gflame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chs-flame 0.36s ease-in-out infinite alternate;
+}
+.chaos .chs-gflame.g2 {
+  animation-duration: 0.27s;
+  animation-delay: -0.1s;
+}
+.chaos .chs-gflame.g3 {
+  animation-duration: 0.21s;
+  animation-delay: -0.05s;
+}
+.chaos .chs-item-art.shadow .chs-gflame {
+  display: none;
+}
+.chaos .chs-secret {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #d4a514;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 0 6px #fde047,
+    0 1px 0 #7c4a03;
+  opacity: 0.55;
+  animation: chs-twinkle 1.6s ease-in-out infinite alternate;
+}
+.chaos .chs-slot.chs-next .chs-secret {
+  opacity: 1;
+}
+/* Being eaten: it shudders at every bite, each item in its own rhythm, and the bites show. */
+.chaos .chs-food.eating {
+  animation: chs-nibble 0.9s steps(3, jump-none) infinite;
+  animation-delay: calc(var(--i) * -0.23s);
+  animation-duration: calc(0.75s + var(--i) * 0.07s);
+}
+.chaos .chs-bite {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--bg);
+  animation: chs-chomp 0.18s ease-out;
+}
+.chaos .chs-bite.b1 {
+  right: -7%;
+  top: 6%;
+  box-shadow:
+    -4px 5px 0 -2px var(--bg),
+    2px 7px 0 -3px var(--bg);
+}
+.chaos .chs-bite.b2 {
+  left: -8%;
+  top: 34%;
+  box-shadow:
+    4px -4px 0 -2px var(--bg),
+    3px 6px 0 -3px var(--bg);
+}
+.chaos .chs-bite.b3 {
+  right: -6%;
+  top: 48%;
+  width: 34%;
+  height: 34%;
+  box-shadow: -5px -2px 0 -3px var(--bg);
+}
+/* A new item, or the fridge being opened: everything drops onto its shelf. */
+.chaos .chs-slot.owned {
+  animation: chs-drop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.chaos .chs-slot.gold.owned .chs-food {
+  filter: drop-shadow(0 0 5px #fde047);
+}
+.chaos .chs-slot.sel .chs-food {
+  filter: drop-shadow(0 0 3px #fff);
+}
+/* What's left of it, on the edge of the shelf. */
+.chaos .chs-timer {
+  flex: none;
+  width: 34px;
+  max-width: 86%;
+  height: 6px;
+  overflow: hidden;
+  border: 1.5px solid #1f2937;
+  border-radius: 4px;
+  background: #ffffffd9;
+}
+.chaos .chs-timer i {
+  display: block;
+  height: 100%;
+  background: #22c55e;
+  transition: width 0.25s linear;
+}
+.chaos .chs-timer.low i {
+  background: #f97316;
+}
+.chaos .chs-tag {
+  flex: none;
+  max-width: 100%;
+  padding: 1.5px 4px;
+  border-radius: 6px;
+  background: #334155;
+  border: 1px solid #1f2937;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.chaos .chs-tag.order {
+  background: #ef4444;
+  animation: chs-order 0.45s ease-in-out infinite alternate;
+}
+.chaos .chs-tag.wait {
+  background: #0284c7;
+}
+.chaos .chs-tag.price {
+  background: #64748b;
+}
+.chaos .chs-slot.can .chs-tag.price {
+  background: #16a34a;
+}
+.chaos .chs-slot.can .chs-food {
+  animation: chs-hop 0.7s ease-in-out infinite alternate;
+}
+.chaos .chs-slot.out::before {
+  content: '';
+  position: absolute;
+  inset: 6% 8% 2%;
+  border: 2px dashed #ef4444;
+  border-radius: 8px;
+  opacity: 0.75;
+}
+
+/* The phone, pulled over at an angle: a bit of its side shows. The whole thing is the Send button. */
+.chaos .chs-phone {
+  position: absolute;
+  right: 0;
+  top: 6%;
+  bottom: 0;
+  z-index: 1;
+  width: 42%;
+  min-width: 0;
+  transform-origin: 80% 92%;
+  transition:
+    filter 0.22s,
+    transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.chaos .chs-phone:disabled {
+  opacity: 1;
+}
+/* In focus it comes closer; out of focus it backs off and blurs. */
+.chaos .chs-floor.f-phone .chs-phone {
+  z-index: 2;
+  transform: scale(1.06) translateX(-4%);
+}
+.chaos .chs-floor.f-fridge .chs-phone {
+  filter: blur(1.8px) brightness(0.78);
+  transform: scale(0.9);
+}
+/* The "?" tour points at both: everything sharp while it's open. */
+body:has(.howto) .chaos .chs-floor .chs-fridge,
+body:has(.howto) .chaos .chs-floor .chs-phone {
+  filter: none;
+  transform: none;
+}
+.chaos .chs-phone.off .chs-phone-body {
+  filter: grayscale(0.7) brightness(0.8);
+}
+.chaos .chs-phone.fire {
+  animation: chs-phone-rage 0.16s steps(2, jump-none) infinite;
+}
+.chaos .chs-phone-body {
+  position: absolute;
+  inset: 3px 9px 20px 13px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 5px 7px;
+  border: 2px solid #020617;
+  border-radius: 17px;
+  background: #1e293b;
+  box-shadow:
+    -3px 1px 0 #475569,
+    -6px 2px 0 #334155,
+    -7px 3px 0 #020617,
+    -10px 12px 14px #0007;
+  transform: perspective(520px) rotateY(17deg) rotateX(4deg) rotateZ(-3deg);
+  transform-origin: 60% 60%;
+  animation: chs-pull 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.chaos .chs-phone.fire .chs-phone-body {
+  box-shadow:
+    -3px 1px 0 #475569,
+    -6px 2px 0 #334155,
+    -7px 3px 0 #020617,
+    0 0 18px 3px #f97316cc;
+}
+.chaos .chs-notch {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 26%;
+  height: 3px;
+  margin-left: -13%;
+  border-radius: 2px;
+  background: #020617;
+}
+.chaos .chs-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e7edf3;
+  color: #1f2937;
+}
+.chaos .chs-phone.fire .chs-screen {
+  background: #fde7d3;
+}
+.chaos .chs-chat-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  background: #334155;
+  color: #fff;
+  font-size: 9px;
+  line-height: 1.1;
+}
+.chaos .chs-chat-head b {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chaos .chs-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  font-style: normal;
+  font-size: 9px;
+}
+.chaos .chs-msgs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 3px 4px;
+  overflow: hidden;
+}
+.chaos .chs-msg {
+  flex: none;
+  align-self: flex-end;
+  max-width: 94%;
+  padding: 2px 6px;
+  border: 1.2px solid #1f2937;
+  border-radius: 9px 9px 2px 9px;
+  background: #fecaca;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transform-origin: 100% 100%;
+  animation: chs-msg-in 0.16s ease-out;
+}
+.chaos .chs-msg.sys {
+  align-self: center;
+  border: 0;
+  border-radius: 7px;
+  background: #ffffffc4;
+  color: #475569;
+  font-size: 8px;
+  font-weight: 500;
+  font-style: italic;
+  text-align: center;
+  transform-origin: 50% 100%;
+}
+.chaos .chs-input-row {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px 4px;
+}
+.chaos .chs-input {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  overflow: hidden;
+  border: 1.5px solid #1f2937;
+  border-radius: 11px;
+  background: #fff;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+/* Typed in a blink. */
+.chaos .chs-typed {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: chs-type 0.13s steps(9) both;
+}
+.chaos .chs-caret {
+  flex: none;
+  width: 1.5px;
+  height: 11px;
+  margin-left: 1px;
+  background: #1f2937;
+  animation: chs-blink 0.7s step-end infinite;
+}
+/* The Send button: every press pours red juice in. Full, it burns. */
+.chaos .chs-sendbtn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border: 2px solid #1f2937;
+  border-radius: 50%;
+  background: #cbd5e1;
+  box-shadow: inset 0 3px 0 #ffffff80;
+}
+.chaos .chs-phone.fire .chs-sendbtn {
+  border-color: #7c2d12;
+  box-shadow:
+    0 0 0 calc(var(--f) * 4px) #fde047,
+    0 0 10px 3px #f97316;
+}
+.chaos .chs-juice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--j) * 100%);
+  background: linear-gradient(#ef4444, #b91c1c);
+  color: #ef4444;
+  opacity: min(1, calc(var(--j) * 60));
+  transition: height 0.14s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.chaos .chs-phone.fire .chs-juice {
+  background: linear-gradient(#fb923c, #dc2626);
+  color: #fb923c;
+}
+.chaos .chs-wave {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 6px;
+  animation: chs-wave 1s linear infinite;
+}
+.chaos .chs-bub {
+  position: absolute;
+  bottom: 8%;
+  left: 24%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff99;
+  animation: chs-bub 1.3s ease-in infinite;
+}
+.chaos .chs-bub.u2 {
+  left: 64%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -0.6s;
+}
+.chaos .chs-plane {
+  position: absolute;
+  inset: 20%;
+  width: 60%;
+  height: 60%;
+}
+.chaos .chs-flames {
+  position: absolute;
+  right: -6px;
+  bottom: 14px;
+  width: 66px;
+  height: 70px;
+  pointer-events: none;
+}
+.chaos .chs-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chs-flame 0.34s ease-in-out infinite alternate;
+}
+.chaos .chs-flame.f2 {
+  animation-duration: 0.26s;
+  animation-delay: -0.1s;
+}
+.chaos .chs-flame.f3 {
+  animation-duration: 0.2s;
+  animation-delay: -0.05s;
+}
+/* Idan's thumb comes in from outside the phone. */
+.chaos .chs-thumb {
+  position: absolute;
+  right: -16px;
+  bottom: -19px;
+  z-index: 2;
+  width: 66px;
+  pointer-events: none;
+  transform-origin: 90% 95%;
+}
+/* The shops cover the stage; the thumb sticks out past it, so it waits outside. */
+.chaos .chs-stage.hunting .chs-thumb,
+.chaos .chs-stage.hunting .chs-press-hint {
+  visibility: hidden;
+}
+.chaos .chs-thumb-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(-2px 2px 0 #00000040);
+}
+.chaos .chs-press-hint {
+  position: absolute;
+  left: 4px;
+  bottom: 1px;
+  max-width: 58%;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: #0b0f14c7;
+  color: #ffd0d0;
+  font-size: 0.66rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.chaos .chs-phone.fire .chs-press-hint {
+  background: #b91c1c;
+  color: #fde047;
+}
+/* His Camaro is white (the emoji is red). */
+.chaos .card.global[data-id='chaos.camaro'] .big-icon {
+  filter: grayscale(1) brightness(2.3) contrast(0.85);
+}
+
+/* Finding an item: a hunt through a few drawn places (Find.tsx, art/Places.tsx). It covers Idan and the fridge. */
+.chaos .chs-find {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #0d131c;
+  outline-offset: -2px;
+  overflow: hidden;
+}
+/* The top row: the shopping list, how far along he is, the basket. */
+.chaos .chs-hunt-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding-right: 3px;
+}
+.chaos .chs-list {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 40px;
+  padding: 2px 8px 2px 5px;
+  border-radius: 3px 9px 4px 8px;
+  background: repeating-linear-gradient(#fff8dc 0 12px, #eadfb8 12px 13px);
+  box-shadow: 0 2px 0 #b9a877;
+  color: #1f1a17;
+  transform: rotate(-1deg);
+}
+.chaos .chs-list .chs-item-art {
+  width: 32px;
+  height: 32px;
+}
+.chaos .chs-list .chs-item-art.shadow {
+  filter: brightness(0);
+  opacity: 0.8;
+}
+.chaos .chs-list-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+.chaos .chs-list-text i {
+  font-size: 0.58rem;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8a6d2f;
+}
+.chaos .chs-list-text b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 0.8rem;
+  font-weight: 800;
+  overflow: hidden;
+}
+.chaos .chs-steps {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #9fb6cc;
+}
+.chaos .chs-dots {
+  display: flex;
+  gap: 4px;
+}
+.chaos .chs-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #5d7791;
+}
+.chaos .chs-dots i.done {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+.chaos .chs-dots i.on {
+  border-color: #fde047;
+  background: #fde047;
+  animation: chs-dot 0.9s ease-in-out infinite alternate;
+}
+.chaos .chs-basket {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 42px;
+}
+.chaos .chs-basket-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.chaos .chs-basket-in.full {
+  animation: chs-basket 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.chaos .chs-basket-back,
+.chaos .chs-basket-front {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.chaos .chs-basket .chs-peek {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 27px;
+  height: 27px;
+  margin-left: -14px;
+  overflow: visible;
+  transform: rotate(-10deg);
+}
+/* How many are in it: the number runs up as a place is emptied, and jumps as it does. */
+.chaos .chs-count {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 11px;
+  border: 1.5px solid #1f1a17;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  animation: chs-count 0.62s ease-out;
+}
+.chaos .chs-count.wide {
+  padding: 0 4px;
+  font-size: 0.74rem;
+}
+/* The place: one drawing (always 14:9, as big as fits), and its products laid over it. */
+.chaos .chs-place-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  container-type: size;
+}
+.chaos .chs-place {
+  position: relative;
+  flex: none;
+  width: min(100%, 380px);
+  aspect-ratio: 14 / 9;
+  animation: chs-whip-in 0.24s cubic-bezier(0.1, 0.7, 0.2, 1) backwards;
+}
+@supports (width: 1cqw) {
+  .chaos .chs-place {
+    width: min(100cqw, 100cqh * 14 / 9);
+  }
+}
+.chaos .chs-place.out {
+  animation: chs-whip-out 0.16s cubic-bezier(0.6, 0, 1, 0.6) forwards;
+}
+/* The camera whips round to the next place: speed streaks fly across the picture (it's the place's size) while it does. */
+.chaos .chs-whip {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  width: min(100%, 380px);
+  aspect-ratio: 14 / 9;
+  margin: auto;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #fff0, #ffffffe6 45%, #fff0) 15% 8% / 60% 2px no-repeat,
+    linear-gradient(90deg, #fff0, #bae6fdd9 45%, #fff0) 90% 20% / 42% 3px no-repeat,
+    linear-gradient(90deg, #fff0, #ffffffbf 45%, #fff0) 40% 33% / 75% 2px no-repeat,
+    linear-gradient(90deg, #fff0, #fde047cc 45%, #fff0) 5% 47% / 38% 3px no-repeat,
+    linear-gradient(90deg, #fff0, #ffffffe6 45%, #fff0) 75% 58% / 64% 2px no-repeat,
+    linear-gradient(90deg, #fff0, #bae6fdbf 45%, #fff0) 25% 71% / 48% 3px no-repeat,
+    linear-gradient(90deg, #fff0, #ffffffbf 45%, #fff0) 95% 84% / 55% 2px no-repeat,
+    linear-gradient(90deg, #fff0, #ffffffa6 45%, #fff0) 10% 94% / 34% 3px no-repeat,
+    linear-gradient(90deg, #fff0, #ffffff33 45%, #fff0) 60% 27% / 80% 9px no-repeat,
+    linear-gradient(90deg, #fff0, #ffffff2b 45%, #fff0) 20% 65% / 85% 12px no-repeat;
+  animation: chs-whip 0.4s linear both;
+}
+@supports (width: 1cqw) {
+  .chaos .chs-whip {
+    width: min(100cqw, 100cqh * 14 / 9);
+  }
+}
+.chaos .chs-place-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1.5px #2f4760;
+}
+/* What goes over the products: the shine on a fridge's glass. */
+.chaos .chs-place-front {
+  z-index: 2;
+  box-shadow: none;
+  pointer-events: none;
+}
+.chaos .chs-prod {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.chaos .chs-prod:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: -2px;
+}
+.chaos .chs-prod:active:not(:disabled) {
+  transform: scale(0.93);
+}
+/* Each stands the way its place has it (--tilt), and wobbles a little about that. */
+.chaos .chs-prod .chs-item-art {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 96%;
+  animation: chs-wobble 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.43s);
+}
+/* In a bag on a hook: it fills the bag under the card, and swings from the top. */
+.chaos .chs-prod.hang .chs-item-art {
+  width: 90%;
+  height: auto;
+  margin-bottom: 2%;
+  transform-origin: 50% 0;
+}
+/* A web shop's card, an app's tile and an app's row: the picture sits in its own part of the tap area. */
+.chaos .chs-prod.card {
+  align-items: flex-start;
+  padding-top: 1.4%;
+}
+.chaos .chs-prod.card .chs-item-art {
+  height: 50%;
+}
+.chaos .chs-prod.tile {
+  align-items: flex-start;
+  padding-top: 1%;
+}
+.chaos .chs-prod.tile .chs-item-art {
+  height: 70%;
+}
+.chaos .chs-prod.row {
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 1.1%;
+}
+.chaos .chs-prod.row .chs-item-art {
+  height: 88%;
+}
+/* Copies in the wrong colour. A white can has no colour to turn, so it's tinted first. */
+.chaos .chs-fake-1 {
+  filter: hue-rotate(115deg) saturate(1.2);
+}
+.chaos .chs-fake-2 {
+  filter: hue-rotate(205deg);
+}
+.chaos .chs-fake-3 {
+  filter: hue-rotate(290deg) saturate(1.2);
+}
+.chaos .chs-fake-1.mono {
+  filter: sepia(1) saturate(5) hue-rotate(55deg) brightness(0.9);
+}
+.chaos .chs-fake-2.mono {
+  filter: sepia(1) saturate(5) hue-rotate(165deg) brightness(0.9);
+}
+.chaos .chs-fake-3.mono {
+  filter: sepia(1) saturate(5) hue-rotate(290deg) brightness(0.9);
+}
+.chaos .chs-prod.wrong {
+  cursor: default;
+  animation: chs-no 0.3s linear;
+}
+.chaos .chs-prod.wrong .chs-item-art {
+  filter: grayscale(1);
+  opacity: 0.36;
+  animation: none;
+}
+.chaos .chs-prod.taken {
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+/* He takes all the place has: "+48" lands big in the middle of it, "Took all 48!" under it. */
+.chaos .chs-took {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: chs-took 1.3s ease-out both;
+}
+.chaos .chs-took::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: -2;
+  width: 240px;
+  height: 170px;
+  margin: -85px 0 0 -120px;
+  background: radial-gradient(closest-side, #0d131ccc 30%, #0d131c00);
+}
+.chaos .chs-took-rays {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  margin: -100px 0 0 -100px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#fde04780 0 10deg, #fde04700 10deg 30deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, #0000);
+  mask-image: radial-gradient(closest-side, #000 25%, #0000);
+  animation: chs-took-rays 1.3s linear both;
+}
+.chaos .chs-took-n {
+  color: #fde047;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    -3px -3px 0 #1f1a17,
+    3px -3px 0 #1f1a17,
+    -3px 3px 0 #1f1a17,
+    3px 3px 0 #1f1a17,
+    0 -3px 0 #1f1a17,
+    -3px 0 0 #1f1a17,
+    3px 0 0 #1f1a17,
+    0 7px 0 #1f1a17;
+  transform: rotate(-5deg);
+  animation: chs-took-n 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+}
+.chaos .chs-took-all {
+  padding: 2px 11px;
+  border-radius: 11px;
+  border: 2px solid #1f1a17;
+  background: #fff8dc;
+  box-shadow: 0 3px 0 #0008;
+  color: #1f1a17;
+  font-size: 0.9rem;
+  font-weight: 900;
+  transform: rotate(-3deg);
+  animation: chs-in 0.25s ease-out 0.12s backwards;
+}
+/* The rest of the shelf, on its way into the basket. */
+.chaos .chs-fly {
+  position: absolute;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: chs-fly 0.52s cubic-bezier(0.5, 0, 0.8, 1) both;
+}
+.chaos .chs-fly .chs-item-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The line under the place: what a friend said about where to look, or a word about the last tap. */
+.chaos .chs-say {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 0;
+}
+.chaos .chs-who {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1.5px solid #1f1a17;
+  color: #1f1a17;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+.chaos .chs-say p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: 4px 12px 12px 12px;
+  border: 1px solid #2c4636;
+  background: #22332a;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  overflow: hidden;
+  animation: chs-in 0.25s ease-out;
+}
+.chaos .chs-say p b {
+  margin-right: 2px;
+  color: #7dd3fc;
+}
+.chaos .chs-say.note {
+  justify-content: center;
+}
+.chaos .chs-say.note p {
+  padding: 4px 12px;
+  border-radius: 12px;
+  border-color: #a16207;
+  background: #3b2f12;
+  color: #fde047;
+  font-weight: 800;
+}
+/* The small moving parts of the drawings. */
+.chaos .chs-place-art [class^='chs-a-'] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.chaos .chs-a-glow {
+  animation: chs-a-glow 2.2s ease-in-out infinite alternate;
+}
+.chaos .chs-a-flicker {
+  animation: chs-a-flicker 4.2s linear infinite;
+}
+.chaos .chs-a-snow {
+  animation: chs-a-snow 3.6s linear infinite;
+}
+.chaos .chs-place-art .chs-a-swing {
+  transform-origin: 50% 0;
+  animation: chs-a-swing 2.8s ease-in-out infinite alternate;
+}
+.chaos .chs-a-roll {
+  animation: chs-a-roll 1.8s ease-in-out infinite alternate;
+}
+.chaos .chs-a-twinkle {
+  animation: chs-a-twinkle 0.9s ease-in-out infinite alternate;
+}
+.chaos .chs-a-beat {
+  animation: chs-a-beat 0.8s ease-in-out infinite alternate;
+}
+.chaos .chs-place-art .chs-a-sway {
+  transform-origin: 50% 100%;
+  animation: chs-a-sway 2.6s ease-in-out infinite alternate;
+}
+.chaos .chs-a-blink {
+  animation: chs-a-blink 1s steps(1) infinite;
+}
+.chaos .chs-a-road {
+  animation: chs-a-road 0.5s linear infinite;
+}
+.chaos .chs-a-zip {
+  animation: chs-a-zip 0.36s ease-in-out infinite alternate;
+}
+.chaos .chs-a-ride {
+  animation: chs-a-ride 0.26s ease-in-out infinite alternate;
+}
+.chaos .chs-amt {
+  margin-top: 10px;
+  width: fit-content;
+}
+
+/* Number pops (ui/fx.ts): a click-through layer on the page. */
+.chs-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.chs-fx .chs-pop {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #ffb4b4;
+  text-shadow: 0 2px 4px #000c;
+  will-change: transform, opacity;
+}
+.chs-fx .chs-pop.big {
+  font-size: 1.25rem;
+  color: #fde047;
+}
+
+@keyframes chs-bubble {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  8% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  14%,
+  85% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes chs-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+@keyframes chs-chomp {
+  from {
+    transform: scale(0.78) rotate(-8deg);
+  }
+}
+@keyframes chs-no {
+  25% {
+    transform: translateX(-4px) rotate(-5deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(5deg);
+  }
+}
+@keyframes chs-dot {
+  to {
+    transform: scale(1.3);
+  }
+}
+@keyframes chs-basket {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22, 0.84) translateY(3px);
+  }
+  70% {
+    transform: scale(0.94, 1.1) translateY(-3px);
+  }
+}
+@keyframes chs-count {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.55) rotate(-7deg);
+    background: #fde047;
+    color: #1f1a17;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* A whip-pan: the old place smears away to the left, the new one smears in from the right and snaps sharp. */
+@keyframes chs-whip-in {
+  0% {
+    transform: translateX(118%) scaleX(1.8) skewX(-12deg);
+    filter: blur(7px);
+    opacity: 0.55;
+  }
+  68% {
+    transform: translateX(-2.4%) scaleX(1.05) skewX(1.5deg);
+    filter: blur(0.6px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes chs-whip-out {
+  0% {
+    transform: none;
+    filter: blur(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-118%) scaleX(1.8) skewX(-12deg);
+    filter: blur(7px);
+    opacity: 0.55;
+  }
+}
+@keyframes chs-whip {
+  0% {
+    transform: translateX(55%) scaleX(0.7);
+    opacity: 0;
+  }
+  18%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-55%) scaleX(1.5);
+    opacity: 0;
+  }
+}
+@keyframes chs-wobble {
+  0%,
+  100% {
+    transform: rotate(calc(var(--tilt, 0deg) - 2.4deg));
+  }
+  50% {
+    transform: rotate(calc(var(--tilt, 0deg) + 2.4deg));
+  }
+}
+@keyframes chs-took {
+  0%,
+  84% {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -78%);
+    opacity: 0;
+  }
+}
+@keyframes chs-took-n {
+  0% {
+    transform: rotate(-16deg) scale(0.2);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+}
+@keyframes chs-took-rays {
+  from {
+    transform: rotate(0) scale(0.3);
+  }
+  12% {
+    transform: rotate(8deg) scale(1);
+  }
+  to {
+    transform: rotate(70deg) scale(1);
+  }
+}
+@keyframes chs-fly {
+  0% {
+    transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px))) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px) - 16px)) scale(1.05) rotate(-14deg);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.4) rotate(22deg);
+    opacity: 0;
+  }
+}
+@keyframes chs-a-glow {
+  to {
+    opacity: 0.26;
+  }
+}
+@keyframes chs-a-flicker {
+  0%,
+  91%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  93%,
+  97% {
+    opacity: 0.45;
+  }
+}
+@keyframes chs-a-snow {
+  0% {
+    transform: translate(0, -4px) rotate(0);
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(7px, 15px) rotate(120deg);
+    opacity: 0;
+  }
+}
+@keyframes chs-a-swing {
+  from {
+    transform: rotate(-1.8deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+@keyframes chs-a-roll {
+  to {
+    transform: translateX(-7px);
+  }
+}
+@keyframes chs-a-twinkle {
+  to {
+    opacity: 0.3;
+  }
+}
+@keyframes chs-a-beat {
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes chs-a-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes chs-a-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes chs-a-road {
+  to {
+    transform: translateX(-28px);
+  }
+}
+@keyframes chs-a-zip {
+  from {
+    transform: translateX(3px);
+    opacity: 0.2;
+  }
+}
+@keyframes chs-a-ride {
+  to {
+    transform: translateY(-1.6px);
+  }
+}
+@keyframes chs-boil {
+  0% {
+    background-position-x: 0;
+  }
+  33.4% {
+    background-position-x: 50%;
+  }
+  66.7% {
+    background-position-x: 100%;
+  }
+}
+@keyframes chs-chew {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes chs-bob {
+  from {
+    transform: rotate(-2.5deg) translateY(1px);
+  }
+  to {
+    transform: rotate(2.5deg) translateY(-1px);
+  }
+}
+@keyframes chs-rage {
+  from {
+    transform: translateX(-1px) rotate(-4deg) scale(1.02);
+  }
+  to {
+    transform: translateX(2px) rotate(4deg) scale(1.05);
+  }
+}
+@keyframes chs-burst {
+  from {
+    transform: rotate(-7deg) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes chs-twinkle {
+  from {
+    opacity: 0.35;
+  }
+}
+@keyframes chs-nibble {
+  0% {
+    transform: rotate(0) translateX(0);
+  }
+  50% {
+    transform: rotate(-5deg) translateX(-1px);
+  }
+  100% {
+    transform: rotate(4deg) translateX(1px);
+  }
+}
+@keyframes chs-drop {
+  from {
+    transform: translateY(-14px) scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes chs-order {
+  to {
+    transform: translateY(-3px) scale(1.08);
+  }
+}
+@keyframes chs-hop {
+  to {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+@keyframes chs-pull {
+  from {
+    transform: perspective(520px) translate(130%, 30%) rotateY(50deg) rotateZ(24deg);
+  }
+}
+@keyframes chs-phone-rage {
+  from {
+    translate: -1px 1px;
+    rotate: -0.8deg;
+  }
+  to {
+    translate: 1px -1px;
+    rotate: 0.8deg;
+  }
+}
+@keyframes chs-surge {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes chs-bub-x {
+  from {
+    transform: translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(18px) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes chs-mist {
+  from {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes chs-msg-in {
+  from {
+    transform: scale(0.4) translateY(8px);
+    opacity: 0;
+  }
+}
+@keyframes chs-type {
+  from {
+    max-width: 0;
+  }
+}
+@keyframes chs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes chs-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes chs-bub {
+  from {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-22px) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes chs-flame {
+  from {
+    transform: scale(0.92, 0.86) skewX(-5deg);
+  }
+  to {
+    transform: scale(1.06, 1.12) skewX(5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing boils, shakes, hops or slides; the bars and the juice jump to where they are. */
+  .chaos .chs-stage *,
+  .chaos .chs-stage {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* The hunt: nothing wobbles, whips, flies or hops (Find.tsx skips the hop and the flock too), and the next place is a plain cut. */
+  .chaos .chs-find * {
+    animation: none !important;
+  }
+  .chaos .chs-place,
+  .chaos .chs-place.out {
+    filter: none;
+  }
+  .chaos .chs-place.out {
+    visibility: hidden;
+  }
+  .chaos .chs-whip,
+  .chaos .chs-fly,
+  .chaos .chs-took-rays {
+    display: none;
+  }
+  .chaos .chs-count,
+  .chaos .chs-took-n,
+  .chaos .chs-took-all {
+    animation: none;
+  }
+  .chaos .chs-prod:active:not(:disabled) {
+    transform: none;
+  }
+}

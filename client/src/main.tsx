@@ -6,8 +6,8 @@ import { startSync } from './net/sync';
 import './styles.css';
 
 // Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2) opens Tal's Sticker Factory on a demo save,
-// and `#play-evileye` (also -fresh, -rich, -t2) Yanna's Evil Eye Removal.
-const demo = import.meta.env.DEV && /^#play-(stickers|evileye)/.test(location.hash);
+// `#play-evileye` (also -fresh, -rich, -t2) Yanna's Evil Eye Removal, and `#play-chaos` (same four) Idan's Chaos Factory.
+const demo = import.meta.env.DEV && /^#play-(stickers|evileye|chaos)/.test(location.hash);
 if (demo) {
   // Block every save write, so a real save is never touched.
   const real = Storage.prototype.setItem;
@@ -17,7 +17,12 @@ if (demo) {
 }
 startGame();
 if (demo) {
-  if (location.hash.startsWith('#play-evileye'))
+  if (location.hash.startsWith('#play-chaos'))
+    void import('./minigames/chaos/demo').then((m) => {
+      replaceState(m.demoState(location.hash));
+      go('chaos');
+    });
+  else if (location.hash.startsWith('#play-evileye'))
     void import('./minigames/evileye/demo').then((m) => {
       replaceState(m.demoState(location.hash));
       go('evileye');

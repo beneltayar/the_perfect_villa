@@ -74,6 +74,7 @@ Everyone gets the same experience, in the same order:
 | 12 | **Roni: Grape Leaves** | Villa stage 11 |
 | 13 | **Tal: Sticker Factory** | Villa stage 12 |
 | 14 | **Yanna: Evil Eye Removal** | Villa stage 13 |
+| 15 | **Idan: Chaos Factory** | Villa stage 14 |
 | 6+ | Future friends | Later, at progress gates that keep getting further apart |
 
 Unlocks come from Hub Upgrades (§8.1), not from time spent. Each new mini game gets a short in-context tutorial, and
@@ -579,7 +580,76 @@ A PC-building puzzle instead of a generator list.
   (offline efficiency), Salt Stockpile (offline time).
 - **Exports:** the standard lifetime export.
 
-### 5.15 Future slots (2)
+### 5.15 Idan: Chaos Factory (eat, argue, repeat) · **Chaos** · blood-pressure red · *unlocks 15th*
+
+- **Core loop:** Idan eats protein all day and turns it into Chaos by driving up everyone's
+  blood pressure. The screen is his kitchen: a tall **fridge, standing open**, and he eats
+  everything in it by himself: every item at its own pace, with its own bar, and it pays Chaos
+  for as long as there is some of it left. When an item **runs out, tap it to reorder**: it's
+  back at once. With a full fridge that is a lot of tapping.
+- **The fridge:** nine items, the drinks in the door and the rest on three shelves, nothing
+  quite lined up. Bought in order, each worth ×4 the last: Hummus Achla (free), Pro Drink 25g
+  Protein, Challah with Mayo and Egg, Pro Drink 40g Protein, White Monster, Box of Halva; then
+  (tier 2) Supplements, a Cheesecake Factory Slice and the golden Hummus Pro 100g Protein,
+  which burns with a golden fire. A place that's still empty shows the item's shape, and the
+  next one's shape carries its price; the golden one is only a question mark until it is his.
+  Bites show on an item as it goes.
+- **Focus:** the fridge and the phone share the screen, and the eye is on one of them at a
+  time, as through a camera: touch the phone and the fridge and the room go soft behind it;
+  touch the fridge and the phone does. A touch on the blurred one still does what it touched.
+- **Finding an item:** buying one doesn't stock it: nobody knows where anything is. It's a
+  **hunt through drawn places**, one screen each, each drawn like the kind of shop it is: an
+  AM:PM wall of fridges, a Tiv Taam shelf and deli counter, a kiosk crammed to the ceiling, a
+  health shop, the iHerb website, the Wolt app. In each, spot the item among lookalikes (the
+  wrong colour, the wrong label) and tap it. He takes all of it (a big "+42" bursts out and
+  flies into the basket), so on to the next place, and the camera whips over to it in a blur:
+  two places for the first item, up to five for the last. A wrong pick costs nothing, and
+  there is no clock. The golden hummus is on no shelf until it is the one being hunted.
+- **The phone:** pulled over at an angle, with Idan's thumb on Send. The whole phone is the
+  button. Every press types a message in a blink, sends it, and pours red juice into the Send
+  button (it drains when you stop). **Full, it catches fire: every bite pays ×2 for as long as
+  you keep pressing.** The fire has under a second in it, and a press tops it up, so about two
+  presses a second keep it going; stop and it's out, with half the juice left. While it burns
+  the chat fills with how the fight goes (a 9-minute voice note, somebody muting the group),
+  never with what anyone thinks. What he types is a fixed list: how a fight sounds, plus his
+  own lines for each arena, word for word, and he will send the same one two or three times.
+  At World Level he uses the lines from every arena.
+- **Arenas:** Geography Class (Rinat, the geography teacher; the group chat is Amal), Cyber Defender
+  Course (the officer), South America (the Lahatz Dam group); then (tier 2) Hightech (Ido) and
+  World Level (the whole world). Each is about ×1.5, with its own backdrop (an army classroom
+  with a network on the whiteboard, a turquoise mountain lake under a glacier, a warm oak and
+  terracotta open space, a wood-panelled office with two flags) and its own look: an army
+  shirt and a strong moustache, a poncho, a company hoodie and a beard, a suit and a bigger
+  beard.
+- **The top bar** says whose blood pressure it is, on a gauge that is a glass tube filling
+  with blood exactly as the Send button does (with the reading beside it: 120/80 and up), then
+  what the fridge makes a second, and right after it what that is multiplied by: a red ×1, or
+  the fire's ×2 and up. Chaos itself is a small purple monster (👾); its numbers stay red.
+- **Idan himself** is the blue-pen doodle a friend once drew of him: only the pen lines of his
+  head, chest and arms, cut out of the page and come to life. Three frames of the same lines,
+  each bent a little differently, so he never holds still. The clothes are coloured in on top,
+  as with a marker. His mouth works while he eats, his
+  jaw drops and his brows come down while the button burns. About every 40 presses he starts a
+  sentence ("Yoamashit...") and never finishes it.
+- **Upgrades (gentle):** Bigger Bites (+25% a bite), Bigger Fridge (every shelf holds 30% more,
+  so it lasts longer), Voice Notes (the button fills in fewer presses); tier 2 adds Forward to
+  All Groups (the fire pays more) and **More Protein in the Name**: three levels of ×1.5 that
+  put Creatine, then Protein, then Very in front of everything in the fridge.
+- **Speed and automation:** **Bulking Season** (Snacking → Bulking → Dirty Bulk → Competitive
+  Eater) makes him eat faster: everything pays faster and runs out sooner. The **Tiv Taam
+  Weekly Order** reorders an empty shelf by itself after a wait (10 s, then 6, then 3), offline
+  too; without it an empty shelf stays empty. A tap is always at once, so being there beats
+  Tiv Taam, and the fire is only ever by hand.
+- **Endless sink:** **Protein per Serving** opens when the fridge is full: +10% a level with
+  milestone doublings, shown as a percentage that starts at 25% and passes 100%.
+- **Tiers:** 1. *Local Chaos* (villa stage 14, Hang the Hamsa Gate). 2. *World-Level Chaos*
+  (villa stage 15, Install the Protein Fridge).
+- **Global upgrades:** Employee of the Month (Villa Coins), Chevrolet Camaro (offline
+  efficiency), PassportCard Insurance (offline time).
+- **Exports:** the standard lifetime export, and one deal: the **Channel 14 Subscription**
+  (×1.5 per level here, and ×1.5 to Eli's Cabbage Farm).
+
+### 5.16 Future slots (1)
 
 Reserved for the rest of the group. Each one must follow the template above (including
 at least 4 tiers with new mechanics), declare its exports and imports, and fit the
@@ -610,7 +680,8 @@ for juggling comes from the shape of the economy:
 - **Every mini game must export to at least 2** others and **import from at least 1**.
   The matrix is a data table, so new mini games plug straight in.
 - **Deals.** A mini game can also sell a boost to one particular game: Tal's Office Supplies
-  for Daniella Corp multiply Daniella's Law Firm ×1.5 per level. A deal sits on top of the
+  for Daniella Corp multiply Daniella's Law Firm ×1.5 per level, and Idan's Channel 14
+  Subscription does the same for Eli's Cabbage Farm. A deal sits on top of the
   other game's strongest-8 imports (§8), so it stays as gentle as an internal upgrade.
 
 | From \ To      | Otaku Shop       | Casino           | Battlestation     | Influencer Hub   | Gallery          | Villa   |

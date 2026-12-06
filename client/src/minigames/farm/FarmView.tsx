@@ -46,6 +46,7 @@ import {
   type TapResult,
 } from './logic';
 import { EliSvg } from './EliSvg';
+import { CHANNEL_MULT } from '../chaos/config';
 import { clunkSound, comboSound, digSound, giantSound, harvestSound, munchSound, plantSound, rainSound, waterSound } from './sfx';
 import { BoostCard } from '../../ui/BoostCard';
 import { GameTitle } from '../../ui/HowTo';
@@ -198,6 +199,11 @@ function EliCard() {
       <div class="muted small">
         Fed {f.eli} times{next ? ` · next ×2 at ${next}` : ''}
       </div>
+      {s.unlocked.includes('chaos') && s.games.chaos.channel > 0 && (
+        <div class="small" style={{ color: '#4ade80', marginTop: 4 }}>
+          📺 Idan's Channel 14: every crop ×{fmt(CHANNEL_MULT ** s.games.chaos.channel)}
+        </div>
+      )}
     </div>
   );
 }
