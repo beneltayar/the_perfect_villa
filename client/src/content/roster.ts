@@ -1,5 +1,5 @@
-export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party' | 'law' | 'travel' | 'kitchen' | 'stickers' | 'evileye';
-export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes' | 'fees' | 'marks' | 'rolls' | 'sent' | 'blessings';
+export type MinigameId = 'otaku' | 'casino' | 'battlestation' | 'influencer' | 'gallery' | 'farm' | 'shisha' | 'space' | 'party' | 'law' | 'travel' | 'kitchen' | 'stickers' | 'evileye' | 'chaos';
+export type CurrencyId = 'villa' | 'sakura' | 'chips' | 'bits' | 'followers' | 'inspiration' | 'cabbage' | 'puffs' | 'miles' | 'vibes' | 'fees' | 'marks' | 'rolls' | 'sent' | 'blessings' | 'chaos';
 
 export interface CurrencyMeta {
   id: CurrencyId;
@@ -24,6 +24,7 @@ export const CURRENCIES: Record<CurrencyId, CurrencyMeta> = {
   rolls: { id: 'rolls', name: 'Rolls', color: '#a3b84a', icon: '🫔' },
   sent: { id: 'sent', name: 'Stickers Sent', color: '#4ade80', icon: '💬' },
   blessings: { id: 'blessings', name: 'Blessings', color: '#5b8cff', icon: '🧿' },
+  chaos: { id: 'chaos', name: 'Chaos', color: '#ff4d4d', icon: '👾' },
 };
 
 export interface MinigameMeta {
@@ -163,6 +164,15 @@ export const ROSTER: MinigameMeta[] = [
     currency: 'blessings',
     icon: '🧿',
     tagline: 'Salt on the stove never lies.',
+    playable: true,
+  },
+  {
+    id: 'chaos',
+    friend: 'Idan',
+    name: 'Chaos Factory',
+    currency: 'chaos',
+    icon: '👾',
+    tagline: 'He converts protein to chaos.',
     playable: true,
   },
 ];

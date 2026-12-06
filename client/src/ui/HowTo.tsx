@@ -62,6 +62,9 @@ export function GameTitle({ game, children }: { game: string; children: Componen
   );
 }
 
+/** Starts a game's tour from somewhere other than its title (a spare "?" where the title is scrolled away). */
+export const startTour = (game: string): void => setTour({ game, i: 0 });
+
 /** The tour's card and arrow, over whichever game is open. Leaving the game, or a tutorial card showing up, ends it. */
 export function HowToTour() {
   const s = useGame();

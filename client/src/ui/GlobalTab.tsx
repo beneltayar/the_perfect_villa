@@ -14,7 +14,7 @@ export function GlobalTab({ game, blurb }: { game: MinigameId; blurb: string }) 
         const maxed = isMaxed(s, g);
         const cost = globalCostOf(g, level);
         return (
-          <div class="card upgrade global" key={g.id}>
+          <div class="card upgrade global" key={g.id} data-id={g.id}>
             <div class="card-head">
               <span class="big-icon">{g.icon}</span>
               <div class="grow">

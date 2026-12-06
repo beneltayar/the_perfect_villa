@@ -24,7 +24,7 @@ export interface HubStage {
 // stage 3 ≈ 1 / 2 h, stage 4 ≈ 2.3 / 4.5 h, stage 5 ≈ 4 / 8.5 h, stage 6 ≈ 6 / 13.5 h,
 // stage 7 ≈ 8.5 / 18 h, stage 8 ≈ 11 / 23 h, stage 9 ≈ 15.5 / 31 h,
 // stage 10 ≈ 21 / 31.5 h, stage 11 ≈ 27 / 40 h, stage 12 ≈ 34.5 / 50 h,
-// stage 13 ≈ 43 / 62.5 h, stage 14 ≈ 53 / 77 h.
+// stage 13 ≈ 43 / 62.5 h, stage 14 ≈ 53 / 77 h, stage 15 ≈ 64.5 / 90 h.
 export const HUB_STAGES: HubStage[] = [
   {
     id: 'lot',
@@ -208,7 +208,20 @@ export const HUB_STAGES: HubStage[] = [
     unlockTiers: { evileye: 2 },
     offlineEff: 0.14,
     offlineCapSec: 12 * 3600,
-    unlockText: 'Evil Eye Removal: Spirits & Dybbuks',
+    unlockGames: ['chaos'],
+    unlockText: "Evil Eye Removal: Spirits & Dybbuks · Idan's Chaos Factory",
+  },
+  {
+    id: 'fridge',
+    name: 'Install the Protein Fridge',
+    icon: '🧊',
+    desc: 'Idan insisted. A walk-in fridge, protein bottles on every shelf.',
+    cost: { villa: 1.5e142, sakura: 2e104, chips: 3e103, bits: 1e110, followers: 3e120, inspiration: 5e122, cabbage: 3e125, puffs: 5e125, miles: 3e127, vibes: 6e110, fees: 1e111, marks: 3e110, rolls: 1.5e110, sent: 2.5e113, blessings: 4e105, chaos: 1e102 },
+    mult: 20,
+    unlockTiers: { chaos: 2 },
+    offlineEff: 0.15,
+    offlineCapSec: 13 * 3600,
+    unlockText: 'Chaos Factory: World-Level Chaos',
   },
 ];
 
