@@ -4619,6 +4619,56 @@ main {
   color: #5b6178;
 }
 
+/* Every sticker made: the key turns into Edit, which shows all of them in place of the chat. */
+.stickers .stk-edit b {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.stickers .stk-edit.on {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+.stickers .stk-album {
+  flex: 1 1 0px;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 10px 10px;
+  background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+.stickers .stk-album-pack {
+  display: block;
+  margin: 2px 0 4px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.stickers .stk-album-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.stickers .stk-album-item {
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #ffffff12;
+  cursor: pointer;
+}
+.stickers .stk-album-item.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.stickers .stk-album-item .stk-img {
+  width: 100%;
+  height: 100%;
+}
+/* Every suit bought: a tap on the backdrop changes it. */
+.stickers .stk-hero.pick {
+  cursor: pointer;
+}
+
 /* Number pops and the Spam Session's stickers: a click-through layer on <body> (ui/fxLayer.ts). */
 .stk-fx {
   position: fixed;
@@ -6404,63 +6454,13 @@ body:has(.howto) .chaos .chs-stage {
   flex: none;
 }
 
-/* Protein per Serving, once everything else is bought: a bar right under the kitchen, scrolled into view with it. */
+/* Protein per Serving, once everything else is bought: the usual upgrade card, right under the
+   kitchen. When the kitchen scrolls into view, the card's title peeks out above the nav. */
 .chaos .chs-stage.serving {
-  margin-bottom: 56px;
-  scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 56px);
+  scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 64px);
 }
 .chaos .chs-serving {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 46px;
-  padding: 0 6px 0 10px;
-  border: 1.5px solid #f59e0b;
-  border-radius: 12px;
-  background: linear-gradient(100deg, #451a03, #78350f);
-  color: #fef3c7;
-}
-.chaos .chs-serving.can {
-  border-color: #fde047;
-  box-shadow: 0 0 12px #facc1588;
-}
-.chaos .chs-serving-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.15;
-}
-.chaos .chs-serving-info b {
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.chaos .chs-serving-info span {
-  font-size: 11px;
-  opacity: 0.8;
-  white-space: nowrap;
-}
-.chaos .chs-serving-amt {
-  flex: none;
-  padding: 6px 8px;
-  border: 1px solid #fde04788;
-  border-radius: 8px;
-  background: #0003;
-  color: inherit;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-}
-.chaos .chs-serving .btn.buy {
-  flex: none;
-  padding: 4px 10px;
+  margin-top: 8px;
 }
 
 /* Idan in his arena (art/Scene.tsx draws what stands in front of the wall or the sky). */
@@ -6471,6 +6471,10 @@ body:has(.howto) .chaos .chs-stage {
   border-radius: 12px;
   border: 1px solid #ffffff1a;
   background: linear-gradient(#d9e8c6, #c3d9a8);
+}
+/* Every arena bought: a tap on the backdrop switches between them. */
+.chaos .chs-hero.pick {
+  cursor: pointer;
 }
 .chaos .chs-hero.arena-cyber {
   background: linear-gradient(#efecdb, #e2dec9);

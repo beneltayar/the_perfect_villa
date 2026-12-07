@@ -496,7 +496,9 @@ A PC-building puzzle instead of a generator list.
 - **The studio:** a new sticker arrives ruined four ways. One button lights up at a time
   (Warp it, Make it AI, More offensive, Shittier): smash it a few times, then the next, before
   the time runs out. Then the same four become sliders, to ruin it again your own way, and
-  Save puts it in the pack. The sliders are a toy: they never change earnings.
+  Save puts it in the pack. The sliders are a toy: they never change earnings. Once every
+  sticker is made, the New sticker key becomes **Edit**: all of Tal's stickers, pack by pack,
+  in place of the chat, and a tap on one brings its sliders back.
 - **Packs:** 20 cartoon stickers of the other friends in four packs (Good Morning, Spicy;
   tier 2: Roast Night, Daniella Said No), each sticker worth ×3 the last. A pack opens once
   enough stickers were sent.
@@ -510,7 +512,8 @@ A PC-building puzzle instead of a generator list.
   boost button: a session is earned by tapping, not by waiting out a cooldown.
 - **Upgrades (gentle):** Iron Dome Food (+25% per tap per level), Overflexibility (two-handed
   sending: one more sticker per tap), Bolder Fashion Choices (six suits, about ×1.5 each, every
-  one with its own backdrop behind Tal, and the phone's wallpaper in the same colours), Group
+  one with its own backdrop behind Tal, and the phone's wallpaper in the same colours; with all
+  six bought, a tap on the backdrop puts him back in any of them, for the look only), Group
   Admin (longer sessions, and messages worth more); tier 2 adds the Sticker Antenna (×1.5 per
   level) and Broadcast Lists (stronger sessions).
 - **Automation:** the **WhatsApp API** Sticker Bot (Starter → Enterprise) sends by itself,
@@ -620,7 +623,8 @@ A PC-building puzzle instead of a generator list.
   with a network on the whiteboard, a turquoise mountain lake under a glacier, a warm oak and
   terracotta open space, a wood-panelled office with two flags) and its own look: an army
   shirt and a strong moustache, a poncho, a company hoodie and a beard, a suit and a bigger
-  beard.
+  beard. With all five bought, a tap on the backdrop shows any of them again (backdrop, look,
+  target, group chat and its lines); the pay stays at World Level.
 - **The top bar** says whose blood pressure it is, on a gauge that is a glass tube filling
   with blood exactly as the Send button does (with the reading beside it: 120/80 and up), then
   what the fridge makes a second, and right after it what that is multiplied by: a red ×1, or
@@ -640,7 +644,8 @@ A PC-building puzzle instead of a generator list.
   Weekly Order** reorders an empty shelf by itself after a wait (10 s, then 6, then 3), offline
   too; without it an empty shelf stays empty. A tap is always at once, so being there beats
   Tiv Taam, and the fire is only ever by hand.
-- **Endless sink:** **Protein per Serving** opens when the fridge is full: +10% a level with
+- **Endless sink:** **Protein per Serving** opens once the fridge, every Upgrade and the
+  factory's Globals are bought, as an upgrade card right under the kitchen: +10% a level with
   milestone doublings, shown as a percentage that starts at 25% and passes 100%.
 - **Tiers:** 1. *Local Chaos* (villa stage 14, Hang the Hamsa Gate). 2. *World-Level Chaos*
   (villa stage 15, Install the Protein Fridge).

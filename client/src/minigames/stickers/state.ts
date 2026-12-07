@@ -28,6 +28,8 @@ export interface StickersState {
   plan: number;
   fashion: number;
   office: number;
+  /** Once every suit is bought, the one Tal wears (a tap on the backdrop picks it). Missing: the last. */
+  look?: number;
   upg: Record<StkUpgId, number>;
   spam: Boost;
   /** The spam meter, in taps: every tap fills it, and it drains while you aren't tapping. */

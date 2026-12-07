@@ -13,6 +13,8 @@ export interface ChaosState {
   bulk: number;
   tiv: number;
   arena: number;
+  /** Once every arena is bought, the one on show (a tap on the backdrop picks it). Missing: the last. */
+  look?: number;
   /** Channel 14 Subscription and the Creatine / Protein / Very words: levels. */
   channel: number;
   word: number;

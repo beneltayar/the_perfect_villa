@@ -63,7 +63,7 @@ import { ItemArt } from './art/ItemArt';
 import { Flames, Plane, Surge, Thumb, Wave } from './art/Phone';
 import { Scene } from './art/Scene';
 import { clearFx, popText } from './ui/fx';
-import { buySound, chatSound, deliverySound, emptySound, fireOutSound, lineSound, munchSound, outSound, pressSound, sessionSound } from './ui/sfx';
+import { buySound, chatSound, deliverySound, emptySound, fireOutSound, lineSound, munchSound, outSound, pressSound, sessionSound, whipSound } from './ui/sfx';
 
 const COLOR = CURRENCIES.chaos.color;
 type S = ReturnType<typeof useGame>;
@@ -220,20 +220,30 @@ function FridgeTab() {
   }, [guided, !!p.draft]);
 
   return (
-    <div ref={stage} class={'chs-stage' + (guided ? ' guided' : '') + (fire ? ' fire' : '') + (p.draft ? ' hunting' : '') + (servingOpen(s) ? ' serving' : '')}>
-      <div ref={hero} class="chs-hero-wrap">
-        <Hero s={s} line={line} />
-      </div>
-      <div class={'chs-floor f-' + focus}>
-        <RoomArt />
-        <Fridge s={s} onFocus={() => setFocus('fridge')} />
-        <Phone s={s} onPress={onPress} onFocus={() => setFocus('phone')} />
+    <>
+      <div ref={stage} class={'chs-stage' + (guided ? ' guided' : '') + (fire ? ' fire' : '') + (p.draft ? ' hunting' : '') + (servingOpen(s) ? ' serving' : '')}>
+        <div ref={hero} class="chs-hero-wrap">
+          <Hero s={s} line={line} />
+        </div>
+        <div class={'chs-floor f-' + focus}>
+          <RoomArt />
+          <Fridge s={s} onFocus={() => setFocus('fridge')} />
+          <Phone s={s} onPress={onPress} onFocus={() => setFocus('phone')} />
+        </div>
+        {p.draft && itemDef(p.draft) && <Find key={p.draft} id={p.draft} s={s} />}
       </div>
       {servingOpen(s) && <Serving s={s} />}
-      {p.draft && itemDef(p.draft) && <Find key={p.draft} id={p.draft} s={s} />}
-    </div>
+    </>
   );
 }
+
+/** Every arena bought: from then on a tap on the backdrop picks which one is on show. */
+const allArenas = (s: S): boolean => s.games.chaos.arena >= ARENAS.length - 1;
+/** The arena on show: the newest one, or once all are bought, the one picked. Only the look changes, never the pay. */
+const shownArena = (s: S) => {
+  const p = s.games.chaos;
+  return ARENAS[allArenas(s) && p.look != null ? Math.min(Math.max(0, p.look), p.arena) : p.arena].id;
+};
 
 /**
  * Idan, where every game shows its friend: in front of his arena's backdrop, dressed for it, with
@@ -243,13 +253,27 @@ function FridgeTab() {
 function Hero({ s, line }: { s: S; line: string | null }) {
   const p = s.games.chaos;
   const fire = fireLive(s);
-  const arena = ARENAS[p.arena].id;
+  const arena = shownArena(s);
   const text = ARENA_TEXT[arena];
   const fill = fire ? 1 : p.juice;
   const rate = rateNow(s);
   const mult = fire ? fireMult(s) : 1;
+  const pick = allArenas(s);
+  // Every arena bought: a tap on the backdrop (not on the gauge or the mute button) shows the next one.
+  const switchArena = (e: MouseEvent) => {
+    if (!pick || (e.target as Element).closest('.chs-hero-info, button')) return;
+    wakeAudio();
+    let to = 0;
+    act((st) => {
+      const c = st.games.chaos;
+      to = c.look = ((c.look ?? c.arena) + 1) % ARENAS.length;
+    });
+    whipSound();
+    const t = ARENA_TEXT[ARENAS[to].id];
+    popText(e.clientX, e.clientY - 30, `${t.icon} ${t.name}`);
+  };
   return (
-    <div class={`chs-hero arena-${arena}` + (fire ? ' live' : '')}>
+    <div class={`chs-hero arena-${arena}` + (fire ? ' live' : '') + (pick ? ' pick' : '')} title={pick ? 'Tap the backdrop to switch arenas' : undefined} onClick={switchArena}>
       <Scene arena={arena} />
       <div class="chs-idan">
         <Idan arena={arena} mood={fire ? 'shout' : rate.gt(0) ? 'chew' : 'calm'} />
@@ -472,28 +496,32 @@ function Serving({ s }: { s: S }) {
   const cost = servingCost(s, n);
   const poor = s.currencies.chaos.lt(cost);
   const milestone = nextMilestone(p.serving);
+  // The same card as every upgrade, just here under the kitchen instead of in Upgrades.
   return (
-    <div class={'chs-serving' + (poor ? '' : ' can')}>
-      <div class="chs-serving-info">
-        <b>📊 Protein per Serving {servingPct(p.serving)}%</b>
-        <span>
-          Every bite ×{fmt(servingMult(p.serving))}
-          {milestone ? ` · ×2 at Lv ${milestone}` : ''}
-        </span>
-      </div>
-      <button
-        class="chs-serving-amt"
-        title="How many levels a tap buys"
-        onClick={() =>
-          act((st) => {
-            const c = st.games.chaos;
-            c.buyAmt = AMTS[(AMTS.indexOf(c.buyAmt) + 1) % AMTS.length];
-          })
-        }
+    <div class="chs-serving">
+      <ShopCard
+        icon="📊"
+        title={`Protein per Serving: ${servingPct(p.serving)}%`}
+        chip={p.serving ? `Lv ${p.serving}` : undefined}
+        desc={`The average protein in everything Idan eats. Past 100% is fine. Every bite ×${fmt(servingMult(p.serving))}: +10% a level${milestone ? `, and double at level ${milestone}` : ''}.`}
       >
-        {p.buyAmt === 'max' ? 'Max' : `×${p.buyAmt}`}
-      </button>
-      <BuyButton s={s} cur="chaos" cost={cost} disabled={poor} onClick={() => act((st) => buyServing(st)) && buySound()} label={`+${PCT_STEP * n}%`} />
+        <div class="seg chs-amt">
+          {AMTS.map((a) => (
+            <button
+              key={String(a)}
+              class={'seg-btn' + (p.buyAmt === a ? ' active' : '')}
+              onClick={() =>
+                act((st) => {
+                  st.games.chaos.buyAmt = a;
+                })
+              }
+            >
+              {a === 'max' ? 'Max' : `×${a}`}
+            </button>
+          ))}
+        </div>
+        <BuyButton s={s} wide cur="chaos" cost={cost} disabled={poor} onClick={() => act((st) => buyServing(st)) && buySound()} label={`+${n} level${n > 1 ? 's' : ''} (+${PCT_STEP * n}% protein)`} />
+      </ShopCard>
     </div>
   );
 }
@@ -515,7 +543,7 @@ interface Msg {
 function Phone({ s, onPress, onFocus }: { s: S; onPress: (presses: number) => void; onFocus: () => void }) {
   const p = s.games.chaos;
   const fire = fireLive(s);
-  const arena = ARENAS[p.arena].id;
+  const arena = shownArena(s);
   const any = ownedIds(s).length > 0;
   const seq = useRef(0);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -532,7 +560,7 @@ function Phone({ s, onPress, onFocus }: { s: S; onPress: (presses: number) => vo
       return cur;
     }
     again.current = 0;
-    const own = arenaLines(ARENAS[getState().games.chaos.arena].id).filter((t) => t !== cur);
+    const own = arenaLines(shownArena(getState())).filter((t) => t !== cur);
     return pick(own.length && Math.random() < SPAM_OWN ? own : SPAM_LINES.filter((t) => t !== cur));
   };
   const thumb = useRef<HTMLSpanElement>(null);
@@ -543,7 +571,7 @@ function Phone({ s, onPress, onFocus }: { s: S; onPress: (presses: number) => vo
     if (!fire) return;
     let last = '';
     const iv = setInterval(() => {
-      const pool = [...SESSION_COMMON, ...SESSION_ARENA[ARENAS[getState().games.chaos.arena].id]].filter((x) => x !== last);
+      const pool = [...SESSION_COMMON, ...SESSION_ARENA[shownArena(getState())]].filter((x) => x !== last);
       last = pick(pool);
       say({ text: last, sys: true });
       chatSound();
@@ -659,7 +687,7 @@ function UpgradesTab() {
           <div class="maxed">MAX</div>
         )}
       </ShopCard>
-      <ShopCard icon={here.icon} title={`Arena: ${here.name}`} desc={`Every bite ×${ARENAS[p.arena].mult}. Raising the blood pressure of: ${here.target}. Every arena has its own backdrop and look (now: ${here.look}).`}>
+      <ShopCard icon={here.icon} title={`Arena: ${here.name}`} desc={`Every bite ×${ARENAS[p.arena].mult}. Raising the blood pressure of: ${here.target}. Every arena has its own backdrop and look (now: ${here.look}).${arena ? '' : ' All bought: tap the backdrop to switch between them.'}`}>
         {!arena ? (
           <div class="maxed">MAX</div>
         ) : arena.tier > tier ? (
