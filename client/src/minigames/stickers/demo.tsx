@@ -3,10 +3,11 @@ import { syncUnlocks } from '../../engine/hub';
 import { newGame, type GameState } from '../../engine/state';
 import { HUB_STAGES } from '../../content/hubStages';
 import { tutorialSteps } from '../../content/tutorial';
-import { CARTOONS, SPAM_TAPS, STK_UNIT } from './config';
+import { CARTOONS, FASHION, OFFICE, SPAM_TAPS, STK_UNIT } from './config';
+import { ALL_STICKERS } from './logic';
 
 /**
- * Dev-only demo saves (#play-stickers, -fresh, -rich, -leak, -t2), so the factory can be tried without
+ * Dev-only demo saves (#play-stickers, -fresh, -rich, -leak, -t2, -done: every sticker and suit), so the factory can be tried without
  * playing 27 hours to reach it. main.tsx blocks every save write in this mode, so a real save is never touched.
  */
 export function demoState(hash: string): GameState {
@@ -42,6 +43,15 @@ export function demoState(hash: string): GameState {
   p.taps = 120;
   p.meter = SPAM_TAPS - 12;
   if (hash.includes('leak')) p.leak = 1;
+  if (hash.includes('done')) {
+    // Finished: every sticker made (a few bent in the studio), every suit and office supply bought.
+    s.hubLevel = HUB_STAGES.length;
+    syncUnlocks(s);
+    ALL_STICKERS.forEach((d, i) => (p.owned[d.id] = i % 4 === 1 ? { fx: { w: i % 11, a: 3, o: (i * 3) % 11, s: 2, seed: i } } : {}));
+    p.leak = 2;
+    p.fashion = FASHION.length - 1;
+    p.office = OFFICE.length;
+  }
   // Plenty to spend; the lifetime total opens the Spicy pack, and in -leak and -t2 it's past the leak.
   s.currencies.sent = D(1e92);
   s.lifetime.sent = D(STK_UNIT).mul(hash.includes('leak') || hash.includes('t2') ? 1e20 : 1e10);

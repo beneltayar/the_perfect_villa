@@ -6,7 +6,7 @@ import { startSync } from './net/sync';
 import { registerServiceWorker } from './net/push';
 import './styles.css';
 
-// Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2) opens Tal's Sticker Factory on a demo save,
+// Dev only: `#play-stickers` (also -fresh, -rich, -leak, -t2, -done) opens Tal's Sticker Factory on a demo save,
 // `#play-evileye` (also -fresh, -rich, -t2) Yanna's Evil Eye Removal, and `#play-chaos` (same four) Idan's Chaos Factory.
 const demo = import.meta.env.DEV && /^#play-(stickers|evileye|chaos)/.test(location.hash);
 if (demo) {

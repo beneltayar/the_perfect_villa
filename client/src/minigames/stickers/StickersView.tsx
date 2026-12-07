@@ -13,6 +13,7 @@ import { act, gameTab, getState, setGameTab, useGame } from '../../ui/store';
 import { FASHION, FX_KEYS, MSG_SEC, OFFICE, OFFICE_MULT, PLANS, SPAM_TAPS, STK_UPGRADES, TIER_NAMES, packDef, type FxKey } from './config';
 import { FRIENDS, GROUP_NAME, HELP, INTERNET_LABELS, LEAK_DANIELLA, LEAK_NEWS, PHOTO_STUDIO, QUOTE_LEAK, STOP_IT, STUDIO, TAL_QUOTES, friendOf } from './lines';
 import {
+  ALL_STICKERS,
   ackLeak,
   aiRate,
   aiTaps,
@@ -240,6 +241,9 @@ function ChatTab() {
   const s = useGame();
   const p = s.games.stickers;
   const live = spamLive(s);
+  // Every sticker made: Edit opens all of them in place of the chat, and a tap on one opens its sliders.
+  const [album, setAlbum] = useState(false);
+  const [retune, setRetune] = useState<string | null>(null);
 
   // The bot's sends and the Spam Session show up on the screen; now and then somebody asks Tal to stop.
   useEffect(() => {
@@ -386,21 +390,38 @@ function ChatTab() {
       <div ref={stage} class={'stk-stage' + (guided ? ' guided' : '')}>
         <div
           ref={phone}
-          class={`stk-phone scene-${FASHION[p.fashion].id}` + (live ? ' spam' : '') + (sendSec(p.upg.internet) ? '' : ' fast') + (loadSec(p.upg.internet) ? '' : ' fastest')}
+          class={`stk-phone scene-${shownOutfit(s)}` + (live ? ' spam' : '') + (sendSec(p.upg.internet) ? '' : ' fast') + (loadSec(p.upg.internet) ? '' : ' fastest')}
           style={{ '--send': `${sendSec(p.upg.internet)}s`, '--load': `${loadSec(p.upg.internet)}s` }}
         >
           <div class="stk-frame">
             <div class="stk-screen">
-              <Feed />
+              {album ? <Album s={s} sel={retune} onPick={setRetune} /> : <Feed />}
               {p.draft && stickerDef(p.draft) && <Editor key={p.draft} id={p.draft} s={s} />}
-              <InputLine s={s} />
-              <StickerLine s={s} />
+              {album && retune && <Retune key={retune} id={retune} s={s} onDone={() => setRetune(null)} />}
+              {/* The album needs the room more than the message box does. */}
+              {!album && <InputLine s={s} />}
+              <StickerLine
+                s={s}
+                album={album}
+                onAlbum={() => {
+                  setAlbum((a) => !a);
+                  setRetune(null);
+                }}
+              />
             </div>
           </div>
         </div>
       </div>
     </>
   );
+}
+
+/** Every suit bought: from then on a tap on the backdrop picks which one he wears. */
+const allSuits = (s: S): boolean => s.games.stickers.fashion >= FASHION.length - 1;
+/** The suit on show (and its backdrop and phone colours): the newest, or once all are bought, the one picked. The pay never changes. */
+function shownOutfit(s: S) {
+  const p = s.games.stickers;
+  return FASHION[allSuits(s) && p.look != null ? Math.min(Math.max(0, p.look), p.fashion) : p.fashion].id;
 }
 
 /** Tal's faces, in the order a tap on him goes through them; the last one is the avocado. */
@@ -417,8 +438,21 @@ function Hero({ s, spare, onRinger }: { s: S; spare: boolean; onRinger: (mode: R
   const live = boostLive(b);
   const [, redraw] = useState(0);
   const help = useHelp();
-  const outfit = FASHION[p.fashion].id;
+  const outfit = shownOutfit(s);
   const now = live ? 'frenzy' : FACES[face];
+  const pick = allSuits(s);
+  // Every suit bought: a tap on the backdrop (not on Tal or the meter) puts him in the next one.
+  const switchSuit = (e: MouseEvent) => {
+    if (!pick || (e.target as Element).closest('.stk-tal, .stk-hero-info, button')) return;
+    wakeAudio();
+    let to = 0;
+    act((st) => {
+      const t = st.games.stickers;
+      to = t.look = ((t.look ?? t.fashion) + 1) % FASHION.length;
+    });
+    buySound();
+    popText(e.clientX, e.clientY - 30, `${FASHION[to].icon} ${FASHION[to].name}`);
+  };
   let text = `Tap fast to fill it. Full: every send ×${spamMult(s)} for ${spamSec(s)}s.`;
   if (live) text = `Spamming! Every send ×${spamMult(s)} · ${Math.ceil(b.t)}s`;
   else if (b.cd > 0) text = `Tal's thumbs need a break · ${Math.ceil(b.cd)}s`;
@@ -426,7 +460,7 @@ function Hero({ s, spare, onRinger }: { s: S; spare: boolean; onRinger: (mode: R
   const floor = meterFloor(s) / SPAM_TAPS;
   const fill = live || b.cd > 0 ? 0 : p.meter / SPAM_TAPS;
   return (
-    <div class={`boost-card spam-card stk-hero scene-${outfit}` + (live ? ' live' : '')}>
+    <div class={`boost-card spam-card stk-hero scene-${outfit}` + (live ? ' live' : '') + (pick ? ' pick' : '')} title={pick ? 'Tap the backdrop to change his suit' : undefined} onClick={switchSuit}>
       <Scene outfit={outfit} />
       <button
         class="stk-tal"
@@ -686,6 +720,94 @@ function Editor({ id, s }: { id: string; s: S }) {
   );
 }
 
+/** Every sticker Tal made, pack by pack, in place of the chat (Edit opens it once all are made). */
+function Album({ s, sel, onPick }: { s: S; sel: string | null; onPick: (id: string) => void }) {
+  const p = s.games.stickers;
+  const mine = ALL_STICKERS.filter((d) => p.owned[d.id]);
+  const packs = [...new Set(mine.map((d) => d.pack))];
+  // The sliders take some of the room: keep the sticker being edited in sight.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (sel) box.current?.querySelector('.stk-album-item.on')?.scrollIntoView({ block: 'nearest' });
+  }, [sel]);
+  return (
+    <div ref={box} class="stk-album">
+      <div class="stk-sys">
+        <span>All of Tal's stickers · {mine.length}</span>
+      </div>
+      {packs.map((id) => (
+        <section key={id}>
+          <b class="stk-album-pack">
+            {packDef(id).icon} {packDef(id).name}
+          </b>
+          <div class="stk-album-grid">
+            {mine
+              .filter((d) => d.pack === id)
+              .map((d) => (
+                <button key={d.id} class={'stk-album-item' + (sel === d.id ? ' on' : '')} aria-label="Edit this sticker" onClick={() => onPick(d.id)}>
+                  <StickerImg id={d.id} fx={p.owned[d.id].fx} />
+                </button>
+              ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** A made sticker's four sliders again, as the studio left them: move them and Save. Only the look changes. */
+function Retune({ id, s, onDone }: { id: string; s: S; onDone: () => void }) {
+  const leaked = isLeaked(id);
+  const [fx, setFx] = useState<StickerFx>(() => s.games.stickers.owned[id]?.fx ?? DEFAULT_FX);
+  const slot = leakSlot(id);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (leaked && canvas.current) drawPhoto(canvas.current, slot, fx, false);
+  }, [fx]);
+  const save = () => {
+    wakeAudio();
+    act((st) => {
+      const own = st.games.stickers.owned[id];
+      if (own) own.fx = fx;
+    });
+    madeSound();
+    onDone();
+  };
+  return (
+    <div class="stk-editor stk-retune">
+      <div class="stk-preview">{leaked ? <canvas ref={canvas} class="stk-art" width="384" height="384" role="img" aria-label="The sticker, bent by the sliders" /> : <StickerArt id={id} fx={fx} />}</div>
+      <div class="stk-edit-side">
+        <div class="stk-grid">
+          {FX_KEYS.map((k) => {
+            const name = leaked ? PHOTO_STUDIO[k] : STUDIO[k];
+            const twoWay = leaked && k !== 's';
+            return (
+              <label key={k} class={'stk-slider' + (twoWay ? ' two-way' : '')}>
+                <span>
+                  {name.icon} {name.label}
+                  {twoWay && fx[k] !== 0 && ` ${fx[k] > 0 ? '+' : ''}${fx[k]}`}
+                </span>
+                <input type="range" min={twoWay ? -10 : 0} max="10" step="1" value={fx[k]} onInput={(e) => setFx((f) => ({ ...f, [k]: Number(e.currentTarget.value) }))} />
+              </label>
+            );
+          })}
+        </div>
+        <div class="stk-edit-btns">
+          <button class="btn small" title="Surprise me" aria-label="Random sliders" onClick={() => setFx(leaked ? randomPhotoFx() : randomFx())}>
+            🎲
+          </button>
+          <button class="btn small" onClick={onDone}>
+            Cancel
+          </button>
+          <button class="btn small primary stk-save" onClick={save}>
+            Save ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * The message box and the send button. The box is Tal's message: its border fills up by itself, and
  * when it's full the box glows and one press sends a line of his (he types it right here), worth a
@@ -740,7 +862,7 @@ function InputLine({ s }: { s: S }) {
 const noMenu = (e: Event) => e.preventDefault();
 
 /** Two squares: New sticker, then the sticker itself. Every press on it sends it and shows another. */
-function StickerLine({ s }: { s: S }) {
+function StickerLine({ s, album, onAlbum }: { s: S; album: boolean; onAlbum: () => void }) {
   const p = s.games.stickers;
   const help = useHelp();
   const id = nextSendId(s);
@@ -763,22 +885,31 @@ function StickerLine({ s }: { s: S }) {
   const poor = !!next && s.currencies.sent.lt(next.cost);
   let note = '';
   if (p.draft) note = 'Finish the new sticker first.';
-  else if (!next) note = 'Every sticker made!';
+  else if (!next) note = album ? 'Tap a sticker to ruin it again.' : 'Every sticker made!';
   else if (!next.open && pack) note = `🔒 ${pack.icon} ${pack.name} ${tierOf(s) < pack.tier ? 'opens with the next villa stage.' : `opens at ${fmt(units(pack.at))} 💬 sent.`}`;
+  const done = !next && !p.draft;
   return (
     <div class="stk-line">
-      <button
-        class={'stk-key stk-new' + (next?.open && !poor ? ' can' : '') + tut(s, 'stk-new') + pointed(help, 'stk-new')}
-        disabled={!next || !next.open || poor}
-        aria-label="Create a new sticker"
-        onClick={() => {
-          wakeAudio();
-          if (act((st) => createSticker(st))) buySound();
-        }}
-      >
-        <b>{next && !next.open ? '🔒' : next ? '＋' : p.draft ? '⏳' : '✓'}</b>
-        <span>{next?.open ? (next.cost.gt(0) ? `${fmt(next.cost)} 💬` : 'New sticker') : pack ? pack.icon : ''}</span>
-      </button>
+      {done ? (
+        // Every sticker made: the key opens all of them instead.
+        <button class={'stk-key stk-new stk-edit' + (album ? ' on' : '')} aria-label={album ? 'Back to the chat' : 'See and edit every sticker'} onClick={onAlbum}>
+          <b>{album ? '💬' : '✏️'}</b>
+          <span>{album ? 'Back to chat' : 'Edit'}</span>
+        </button>
+      ) : (
+        <button
+          class={'stk-key stk-new' + (next?.open && !poor ? ' can' : '') + tut(s, 'stk-new') + pointed(help, 'stk-new')}
+          disabled={!next || !next.open || poor}
+          aria-label="Create a new sticker"
+          onClick={() => {
+            wakeAudio();
+            if (act((st) => createSticker(st))) buySound();
+          }}
+        >
+          <b>{next && !next.open ? '🔒' : next ? '＋' : '⏳'}</b>
+          <span>{next?.open ? (next.cost.gt(0) ? `${fmt(next.cost)} 💬` : 'New sticker') : pack ? pack.icon : ''}</span>
+        </button>
+      )}
       <button
         class={'stk-key' + tut(s, 'stk-sticker') + pointed(help, 'stk-sticker')}
         disabled={!id}
@@ -833,7 +964,7 @@ function UpgradesTab() {
           <div class="maxed">MAX</div>
         )}
       </ShopCard>
-      <ShopCard icon={FASHION[p.fashion].icon} title={`Bolder Fashion Choices: ${FASHION[p.fashion].name}`} desc={`Every send ×${FASHION[p.fashion].mult}. Every suit comes with its own backdrop.`}>
+      <ShopCard icon={FASHION[p.fashion].icon} title={`Bolder Fashion Choices: ${FASHION[p.fashion].name}`} desc={`Every send ×${FASHION[p.fashion].mult}. Every suit comes with its own backdrop.${look ? '' : ' All bought: tap the backdrop to change suits.'}`}>
         {!look ? (
           <div class="maxed">MAX</div>
         ) : look.tier > tier ? (
